@@ -29,7 +29,11 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_APP_URL || "https://basar-alpha.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "BASAR Group | বাছার গ্রুপ - মানবসেবা ও সমাজকল্যাণ",
     template: "%s | BASAR Group",
@@ -52,7 +56,37 @@ export const metadata: Metadata = {
     "Social NGO Bangladesh",
   ],
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/basar-logo.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-icon.png",
+  },
+  openGraph: {
+    type: "website",
+    locale: "bn_BD",
+    url: siteUrl,
+    siteName: "BASAR Group",
+    title: "BASAR Group | বাছার গ্রুপ - মানবসেবা ও সমাজকল্যাণ",
+    description:
+      "শিক্ষা, মানবসেবা, প্রযুক্তি দক্ষতা ও রেডি-টু-কুক সেবার সমন্বয়ে উত্তর বালাশুর, শ্রীনগর, মুন্সীগঞ্জের সবার জন্য আধুনিক প্ল্যাটফর্ম।",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 620,
+        alt: "BASAR Group — Learn. Earn. Empower.",
+        type: "image/png",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BASAR Group | বাছার গ্রুপ - মানবসেবা ও সমাজকল্যাণ",
+    description:
+      "শিক্ষা, মানবসেবা, প্রযুক্তি দক্ষতা ও রেডি-টু-কুক সেবার সমন্বয়ে সবার জন্য আধুনিক প্ল্যাটফর্ম।",
+    images: ["/og-image.png"],
   },
 };
 
