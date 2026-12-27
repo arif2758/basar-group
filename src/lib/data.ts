@@ -14,7 +14,7 @@ export const departments = [
     titleBn: 'BASAR গ্রন্থাগার',
     titleEn: 'BASAR Library',
     icon: 'FiBookOpen',
-    route: '/library',
+    route: '/granthagar',
     highlights: [
       'বই ও রিসোর্সের বিশাল সংগ্রহ',
       '30 মিনিটে বই ডেলিভারি সার্ভিস',
@@ -40,7 +40,7 @@ export const departments = [
     titleBn: 'BASAR Super Shop',
     titleEn: 'BASAR Super Shop',
     icon: 'FiShoppingBag',
-    route: '/shop',
+    route: '/super-shop',
     highlights: [
       'ন্যায্য মূল্যে মানসম্পন্ন পণ্য',
       'দেশীয় ও আমদানিকৃত পণ্য',
@@ -98,29 +98,29 @@ export const upcomingProjects = [
   {
     id: 1,
     title: 'IT Park সোলার ইনস্টলেশন',
-    month: 'মার্চ 2025',
+    month: 'জানুয়ারি 2027',
     description: 'IT Park-কে শক্তি-সাশ্রয়ী করতে Solar Panel স্থাপন',
     target: '৳50,000'
   },
   {
     id: 2,
     title: 'গ্রন্থাগার সম্প্রসারণ',
-    month: 'এপ্রিল 2025',
+    month: 'ফেব্রুয়ারি 2027',
     description: 'নতুন পড়ার স্থান এবং Digital Learning Zone যোগ',
     target: '৳75,000'
   },
   {
     id: 3,
     title: 'Foundation শীত অভিযান',
-    month: 'ডিসেম্বর 2024',
+    month: 'ডিসেম্বর 2026',
     description: 'প্রয়োজনগ্রস্ত পরিবারগুলোকে গরম কাপড় ও কম্বল প্রদান',
     target: '৳30,000'
   },
   {
     id: 4,
     title: 'Super Shop সম্প্রসারণ',
-    month: 'মে 2025',
-    description: 'পার্শ্ববর্তী এলাকায় নতুন শাখা খোলা',
+    month: 'এপ্রিল 2027',
+    description: 'পার্শ্ববর্তী এলাকায় রেডি-টু-কুক সেবা সম্প্রসারণ',
     target: '৳1,20,000'
   }
 ];
@@ -139,24 +139,24 @@ export const features = [
     icon: 'FiUsers',
     title: 'সদস্যপদ',
     description: '100৳ ফেরতযোগ্য সদস্যপদ ফি',
-    link: '/membership'
+    link: '/granthagar/membership'
   },
   {
     icon: 'FiClock',
     title: 'দ্রুত ডেলিভারি',
     description: '30 মিনিটে বই ডেলিভারি সার্ভিস',
-    link: '/library#delivery'
+    link: '/granthagar'
   },
   {
     icon: 'FiAward',
     title: 'মাসিক Quiz',
     description: 'পুরস্কারসহ Quiz প্রতিযোগিতা',
-    link: '/library#quiz'
+    link: '/granthagar#monthly-quiz'
   },
   {
     icon: 'FiBriefcase',
     title: 'স্থানীয় চাকরি',
     description: 'কর্মসংস্থান ও ডেলিভারি সুযোগ',
-    link: '/it-park#jobs'
+    link: '/it-park/jobs'
   }
 ];

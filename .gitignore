@@ -70,4 +70,9 @@ gadgeter-hub/
 mest-sample/
 tanjumart/
 /presentation-assets/
- 
+
+# Dev-only scripts, scratch & local agent files
+/src/scripts/
+/scratch/
+AGENTS.md
+CLAUDE.md

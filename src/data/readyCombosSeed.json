@@ -1,0 +1,991 @@
+[
+  {
+    "title": "রুই + সবজি ফ্যামিলি কম্বো",
+    "slug": "rui-veg-dinner-combo",
+    "sku": "CMB-RUI-VEG-001",
+    "shortDesc": "১ কেজি কাটা রুই মাছ + ৫০০g আলু-পটল ঝোল কাট + ৫০০g পেঁয়াজ-টমেটো-মরিচ মিক্স।",
+    "description": "এক প্যাকেই এক বেলার পূর্ণাঙ্গ পারিবারিক রান্না! কোনো বাজারে যাওয়া বা কাটাবাছার ঝামেলা ছাড়াই সরাসরি রান্না শুরু করুন।",
+    "regularPrice": 620,
+    "salePrice": 510,
+    "stockQuantity": 20,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904645/pangas1-1_euzpc1.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904645/pangas1-1_euzpc1.webp",
+        "alt": "রুই সবজি ফ্যামিলি কম্বো",
+        "order": 0
+      },
+      {
+        "url": "https://images.pexels.com/photos/1400172/pexels-photo-1400172.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "রেডি সবজি প্যাক",
+        "order": 1
+      }
+    ],
+    "status": "published",
+    "productType": "combo_package",
+    "subCategory": "ফ্যামিলি কম্বো",
+    "unitLabel": "২ কেজি কম্বো",
+    "prepBadge": "ফিশ + ভেজি কম্বো",
+    "weight": 2000,
+    "packOptions": [
+      {
+        "label": "২ কেজি ফ্যামিলি কম্বো",
+        "weightGrams": 2000,
+        "regularPrice": 620,
+        "salePrice": 510,
+        "stockQuantity": 20
+      },
+      {
+        "label": "৩ কেজি বড় কম্বো",
+        "weightGrams": 3000,
+        "regularPrice": 890,
+        "salePrice": 740,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "মাছের কাটিং",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ ঝোল পিস",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ফ্রাই কাট (পাতলা)",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড় পিস",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "অতিরিক্ত সুবিধা",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "মাছ হলুদ-লবণ ম্যারিনেট",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "comboItems": [
+      {
+        "name": "তাজা রুই মাছ (কাটা ও ধোয়া)",
+        "defaultQty": "১ কেজি",
+        "isOptional": false,
+        "selectedByDefault": true
+      },
+      {
+        "name": "আলু-পটল ঝোল কাট",
+        "defaultQty": "৫০০ গ্রাম",
+        "isOptional": false,
+        "selectedByDefault": true
+      },
+      {
+        "name": "টমেটো-পেঁয়াজ-মরিচ মিক্স",
+        "defaultQty": "৫০০ গ্রাম",
+        "isOptional": false,
+        "selectedByDefault": true
+      }
+    ],
+    "freshnessMeta": {
+      "source": "তাজা সকালের বাজার",
+      "packagingType": "Airtight Box",
+      "shelfLifeDays": 1,
+      "netWeightNote": "মাছ ও সবজি আলাদা আলাদা ফুড-গ্রেড বক্সে প্যাক করা।",
+      "storageInstruction": "মাছ ও সবজি আলাদাভাবে ফ্রিজে রাখুন।",
+      "suitableFor": [
+        "পারিবারিক রান্না",
+        "মাছের ঝোল"
+      ],
+      "processingTimeMins": 35,
+      "cookDifficulty": "সহজ"
+    },
+    "tags": [
+      "কম্বো",
+      "ফ্যামিলি",
+      "combo-package",
+      "ফিশ+ভেজি"
+    ],
+    "features": [
+      "এক অর্ডারেই সম্পূর্ণ রান্নার প্রস্তুতি",
+      "আলাদা কেনার চেয়ে ৳১১০+ সাশ্রয়",
+      "সেম-ডে টাইম স্লট ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মোট ওজন",
+        "value": "২ কেজি কম্বো"
+      },
+      {
+        "key": "পরিবেশন",
+        "value": "৪–৫ জন"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.9,
+      "count": 88
+    }
+  },
+  {
+    "title": "সাপ্তাহিক ফিশ ফ্যামিলি প্যাক",
+    "slug": "weekly-fish-family-combo",
+    "sku": "CMB-FISH-WK-002",
+    "shortDesc": "সপ্তাহের ৪ দিন নিশ্চিন্তে রান্না: রুই, চিংড়ি, তেলাপিয়া ও ছোট মাছ (মোট ২.৫ কেজি)।",
+    "description": "পুরো সপ্তাহের বাজারের ঝামেলা শেষ! ৪ ধরনের জনপ্রিয় মাছ আলাদা আলাদা ৫০০g–১kg প্যাকে কাটা ও ধোয়া অবস্থায় পৌঁছে যাবে আপনার দরজায়।",
+    "regularPrice": 1280,
+    "salePrice": 1050,
+    "stockQuantity": 15,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904649/pangas2-2_xawapm.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904649/pangas2-2_xawapm.webp",
+        "alt": "সাপ্তাহিক ফিশ ফ্যামিলি প্যাক",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "combo_package",
+    "subCategory": "সাপ্তাহিক প্যাক",
+    "unitLabel": "২.৫ কেজি প্যাক",
+    "prepBadge": "ফ্রি ডেলিভারি",
+    "weight": 2500,
+    "packOptions": [
+      {
+        "label": "২.৫ কেজি সাপ্তাহিক প্যাক",
+        "weightGrams": 2500,
+        "regularPrice": 1280,
+        "salePrice": 1050,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "পছন্দের কাটিং",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "রেগুলার ফ্যামিলি কাট",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট পিস (বাচ্চাদের উপযোগী)",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "comboItems": [
+      {
+        "name": "রুই মাছ (কাটা ও ধোয়া)",
+        "defaultQty": "১ কেজি",
+        "isOptional": false,
+        "selectedByDefault": true
+      },
+      {
+        "name": "তেলাপিয়া / পাঙ্গাস",
+        "defaultQty": "৫০০ গ্রাম",
+        "isOptional": false,
+        "selectedByDefault": true
+      },
+      {
+        "name": "চিংড়ি (পরিষ্কার করা)",
+        "defaultQty": "৫০০ গ্রাম",
+        "isOptional": false,
+        "selectedByDefault": true
+      },
+      {
+        "name": "দেশি ছোট মাছ (টেংরা/পাঁচমিশালি)",
+        "defaultQty": "৫০০ গ্রাম",
+        "isOptional": false,
+        "selectedByDefault": true
+      }
+    ],
+    "freshnessMeta": {
+      "source": "সিলেক্টেড ডেইলি ক্যাচ",
+      "packagingType": "Vacuum Seal",
+      "shelfLifeDays": 5,
+      "netWeightNote": "প্রতিটি মাছ আলাদা ভ্যাকুয়াম প্যাকে লেবেলসহ দেওয়া হয়।",
+      "storageInstruction": "ডিপ ফ্রিজে ৫–৭ দিন অনায়াসে সংরক্ষণ করা যাবে।",
+      "suitableFor": [
+        "সাপ্তাহিক মিল প্ল্যান",
+        "ঝোল",
+        "ভাজা",
+        "কারি"
+      ],
+      "processingTimeMins": 60,
+      "cookDifficulty": "সহজ"
+    },
+    "tags": [
+      "সাপ্তাহিক",
+      "ফ্যামিলি প্যাক",
+      "combo-package"
+    ],
+    "features": [
+      "ফ্রি ডেলিভারি (৳১০০০+ অর্ডারে)",
+      "৳২৩০ সাশ্রয় + আলাদা ভ্যাকুয়াম প্যাক",
+      "সরাসরি ডিপ ফ্রিজে সংরক্ষণযোগ্য"
+    ],
+    "specifications": [
+      {
+        "key": "মোট ওজন",
+        "value": "২.৫ কেজি (৪ আইটেম)"
+      },
+      {
+        "key": "ডেলিভারি",
+        "value": "ফ্রি সেম-ডে ডেলিভারি"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.9,
+      "count": 72
+    }
+  },
+  {
+    "title": "সাপ্তাহিক শাক-সবজি বাজার প্যাক",
+    "slug": "weekly-veg-family-combo",
+    "sku": "CMB-VEG-WK-003",
+    "shortDesc": "পালং শাক, লাল শাক, আলু-পটল, মিক্স কারি, গাজর-আলু ও পেঁয়াজ-মরিচ মিক্স (মোট ৩ কেজি)।",
+    "description": "পুরো সপ্তাহের স্বাস্থ্যকর সবজি—বাছাই, খোসা ছাড়ানো ও ধোয়া অবস্থায় আলাদা এয়ারটাইট প্যাকে। প্রতিদিনের রান্না হবে দ্বিগুণ দ্রুত।",
+    "regularPrice": 520,
+    "salePrice": 430,
+    "stockQuantity": 20,
+    "thumbnail": "https://images.pexels.com/photos/1400172/pexels-photo-1400172.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/1400172/pexels-photo-1400172.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "সাপ্তাহিক শাক-সবজি বাজার প্যাক",
+        "order": 0
+      },
+      {
+        "url": "https://images.pexels.com/photos/576831/pexels-photo-576831.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "তাজা পালং শাক",
+        "order": 1
+      }
+    ],
+    "status": "published",
+    "productType": "combo_package",
+    "subCategory": "সাপ্তাহিক প্যাক",
+    "unitLabel": "৩ কেজি প্যাক",
+    "prepBadge": "৬টি রেডি প্যাক",
+    "weight": 3000,
+    "packOptions": [
+      {
+        "label": "৩ কেজি সাপ্তাহিক প্যাক",
+        "weightGrams": 3000,
+        "regularPrice": 520,
+        "salePrice": 430,
+        "stockQuantity": 20
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cleaningStyle",
+        "label": "প্যাকেজিং পছন্দ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "হালকা ধোয়া (দীর্ঘদিন সতেজ)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "লবণ-পানিতে সম্পূর্ণ ধোয়া",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "comboItems": [
+      {
+        "name": "পালং শাক (বাছাই)",
+        "defaultQty": "৫০০ গ্রাম",
+        "isOptional": false,
+        "selectedByDefault": true
+      },
+      {
+        "name": "লাল শাক (বাছাই)",
+        "defaultQty": "৫০০ গ্রাম",
+        "isOptional": false,
+        "selectedByDefault": true
+      },
+      {
+        "name": "আলু-পটল ঝোল কাট",
+        "defaultQty": "৫০০ গ্রাম",
+        "isOptional": false,
+        "selectedByDefault": true
+      },
+      {
+        "name": "মিক্সড সবজি কারি",
+        "defaultQty": "৫০০ গ্রাম",
+        "isOptional": false,
+        "selectedByDefault": true
+      },
+      {
+        "name": "গাজর-আলু ভাজি প্যাক",
+        "defaultQty": "৫০০ গ্রাম",
+        "isOptional": false,
+        "selectedByDefault": true
+      },
+      {
+        "name": "টমেটো-পেঁয়াজ-মরিচ মিক্স",
+        "defaultQty": "৫০০ গ্রাম",
+        "isOptional": false,
+        "selectedByDefault": true
+      }
+    ],
+    "freshnessMeta": {
+      "source": "স্থানীয় কৃষক",
+      "packagingType": "Airtight Box",
+      "shelfLifeDays": 3,
+      "netWeightNote": "কোনো নষ্ট পাতা বা খোসা নেই—সম্পূর্ণ নিট ওজন।",
+      "storageInstruction": "শাক আগে ও কাটা সবজি এয়ারটাইট বক্সে ফ্রিজে রাখুন।",
+      "suitableFor": [
+        "সাপ্তাহিক বাজার",
+        "ভাজি",
+        "ঝোল",
+        "নিরামিষ"
+      ],
+      "processingTimeMins": 30,
+      "cookDifficulty": "সহজ"
+    },
+    "tags": [
+      "সাপ্তাহিক",
+      "শাক-সবজি",
+      "combo-package"
+    ],
+    "features": [
+      "৬টি আলাদা ৫০০ গ্রাম রেডি প্যাক",
+      "আলাদা কেনার চেয়ে ৳৯০ সাশ্রয়",
+      "কর্মজীবী পরিবারের জন্য সেরা সমাধান"
+    ],
+    "specifications": [
+      {
+        "key": "মোট ওজন",
+        "value": "৩ কেজি (৬ প্যাক)"
+      },
+      {
+        "key": "সেরা সময়",
+        "value": "৩–৫ দিনের রান্না"
+      }
+    ],
+    "featured": false,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.9,
+      "count": 96
+    }
+  },
+  {
+    "title": "ইজি কুক ব্যাচেলর কম্বো",
+    "slug": "easy-cook-bachelor-combo",
+    "sku": "CMB-EASY-004",
+    "shortDesc": "৫০০g পাঙ্গাস/তেলাপিয়া (ফ্রাই কাট) + ৫০০g মিক্স সবজি + ৫০০g পেঁয়াজ-টমেটো-মরিচ মিক্স।",
+    "description": "অফিস ফেরত ১৫–২০ মিনিটেই স্বাস্থ্যকর ঘরোয়া খাবার! ব্যাচেলর বা ব্যস্ত কাপলদের জন্য নিখুঁত পরিমাণে প্রস্তুত কম্বো।",
+    "regularPrice": 410,
+    "salePrice": 345,
+    "stockQuantity": 25,
+    "thumbnail": "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "ইজি কুক ব্যাচেলর কম্বো",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "combo_package",
+    "subCategory": "ফ্যামিলি কম্বো",
+    "unitLabel": "১.৫ কেজি কম্বো",
+    "prepBadge": "১৫ মিনিটে রান্না",
+    "weight": 1500,
+    "packOptions": [
+      {
+        "label": "১.৫ কেজি ইজি কম্বো",
+        "weightGrams": 1500,
+        "regularPrice": 410,
+        "salePrice": 345,
+        "stockQuantity": 25
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "addon",
+        "label": "অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ ম্যারিনেট (মাছ)",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "comboItems": [
+      {
+        "name": "কাটা তেলাপিয়া/পাঙ্গাস",
+        "defaultQty": "৫০০ গ্রাম",
+        "isOptional": false,
+        "selectedByDefault": true
+      },
+      {
+        "name": "মিক্সড সবজি কারি প্যাক",
+        "defaultQty": "৫০০ গ্রাম",
+        "isOptional": false,
+        "selectedByDefault": true
+      },
+      {
+        "name": "টমেটো-পেঁয়াজ-মরিচ মিক্স",
+        "defaultQty": "৫০০ গ্রাম",
+        "isOptional": false,
+        "selectedByDefault": true
+      }
+    ],
+    "freshnessMeta": {
+      "source": "তাজা সকালের বাজার",
+      "packagingType": "Airtight Box",
+      "shelfLifeDays": 2,
+      "netWeightNote": "বটি-ছুরি ছাড়াই সরাসরি রান্নার জন্য প্রস্তুত।",
+      "storageInstruction": "ফ্রিজে ০–৪° সে. তাপমাত্রায় রাখুন।",
+      "suitableFor": [
+        "ব্যাচেলর",
+        "অফিস লাঞ্চ",
+        "দ্রুত রান্না"
+      ],
+      "processingTimeMins": 20,
+      "cookDifficulty": "সহজ"
+    },
+    "tags": [
+      "ব্যাচেলর",
+      "ইজি কুক",
+      "combo-package"
+    ],
+    "features": [
+      "বটি বা কাটিং বোর্ড ছাড়াই রান্না",
+      "একসাথে ২–৩ বেলার খাবার তৈরি"
+    ],
+    "specifications": [
+      {
+        "key": "মোট ওজন",
+        "value": "১.৫ কেজি"
+      },
+      {
+        "key": "পরিবেশন",
+        "value": "২–৩ বেলা"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.8,
+      "count": 59
+    }
+  },
+  {
+    "title": "সাস্রয়ী সাপ্তাহিক বাজার",
+    "slug": "weekly-eco-nx",
+    "sku": "FP-PKG-NX-W1",
+    "shortDesc": "৩-৪ জনের একটি ছোট পরিবারের সপ্তাহের মাছের চাহিদা মেটাতে সেরা বাজেট প্যাকেজ।",
+    "description": "৩-৪ জনের একটি ছোট পরিবারের সপ্তাহের মাছের চাহিদা মেটাতে সেরা বাজেট প্যাকেজ।",
+    "regularPrice": 1500,
+    "salePrice": 1251,
+    "stockQuantity": 20,
+    "thumbnail": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=800&auto=format&fit=crop",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=800&auto=format&fit=crop",
+        "alt": "সাস্রয়ী সাপ্তাহিক বাজার",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "combo_package",
+    "subCategory": "সাপ্তাহিক প্যাক",
+    "unitLabel": "2.5 কেজি প্যাক",
+    "prepBadge": "সাপ্তাহিক প্যাক",
+    "weight": 2500,
+    "packOptions": [
+      {
+        "label": "2.5 কেজি সাপ্তাহিক প্যাক",
+        "weightGrams": 2500,
+        "regularPrice": 1500,
+        "salePrice": 1251,
+        "stockQuantity": 20
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "পছন্দের কাটিং",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ ঝোল পিস",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "বড় পিস",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "ফ্রাই কাট",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "comboItems": [
+      {
+        "name": "রুই মাছ",
+        "defaultQty": "1 কেজি",
+        "isOptional": false,
+        "selectedByDefault": true
+      },
+      {
+        "name": "তেলাপিয়া",
+        "defaultQty": "1 কেজি",
+        "isOptional": true,
+        "selectedByDefault": true
+      },
+      {
+        "name": "সিং মাছ",
+        "defaultQty": "500 গ্রাম",
+        "isOptional": true,
+        "selectedByDefault": true
+      }
+    ],
+    "freshnessMeta": {
+      "source": "FishPoint সিলেক্টেড কালেকশন",
+      "packagingType": "Vacuum Seal",
+      "shelfLifeDays": 7,
+      "netWeightNote": "প্রতিটি মাছ আলাদা ভ্যাকুয়াম প্যাকে লেবেলসহ দেওয়া হয়।",
+      "storageInstruction": "ডিপ ফ্রিজে সংরক্ষণ করুন এবং রান্নার আগে স্বাভাবিক তাপমাত্রায় আনুন।",
+      "suitableFor": [
+        "সাপ্তাহিক বাজার",
+        "ফ্যামিলি"
+      ],
+      "processingTimeMins": 60,
+      "cookDifficulty": "সহজ"
+    },
+    "tags": [
+      "combo-package",
+      "fishpoint",
+      "weekly"
+    ],
+    "features": [
+      "আলাদা কেনার চেয়ে 17%+ সাশ্রয়",
+      "ফ্রি সেম-ডে ডেলিভারি (৳১০০০+ অর্ডারে)",
+      "প্রতিটি মাছ কাটা, ধোয়া ও আলাদা প্যাক"
+    ],
+    "specifications": [
+      {
+        "key": "প্যাকেজ ধরন",
+        "value": "সাপ্তাহিক"
+      },
+      {
+        "key": "মোট ওজন",
+        "value": "2.5 কেজি"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.9,
+      "count": 64
+    }
+  },
+  {
+    "title": "আল্টিমেট মাসিক বাজার",
+    "slug": "ultimate-bazar-nx",
+    "sku": "FP-PKG-NX-M2",
+    "shortDesc": "সব ধরণের প্রিমিয়াম মাছের সমাহারে আমাদের সবচেয়ে বড় এবং সেরা মাসিক প্যাকেজ।",
+    "description": "সব ধরণের প্রিমিয়াম মাছের সমাহারে আমাদের সবচেয়ে বড় এবং সেরা মাসিক প্যাকেজ।",
+    "regularPrice": 12000,
+    "salePrice": 9504,
+    "stockQuantity": 20,
+    "thumbnail": "https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?q=80&w=800&auto=format&fit=crop",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?q=80&w=800&auto=format&fit=crop",
+        "alt": "আল্টিমেট মাসিক বাজার",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "combo_package",
+    "subCategory": "মাসিক প্যাকেজ",
+    "unitLabel": "10 কেজি প্যাক",
+    "prepBadge": "মাসিক বাজার",
+    "weight": 10000,
+    "packOptions": [
+      {
+        "label": "10 কেজি মাসিক প্যাক",
+        "weightGrams": 10000,
+        "regularPrice": 12000,
+        "salePrice": 9504,
+        "stockQuantity": 20
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "পছন্দের কাটিং",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ ঝোল পিস",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "বড় পিস",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "ফ্রাই কাট",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "comboItems": [
+      {
+        "name": "রুই বড়",
+        "defaultQty": "5 কেজি",
+        "isOptional": false,
+        "selectedByDefault": true
+      },
+      {
+        "name": "বাগদা চিংড়ি",
+        "defaultQty": "2 কেজি",
+        "isOptional": true,
+        "selectedByDefault": true
+      },
+      {
+        "name": "বড় ইলিশ",
+        "defaultQty": "3 কেজি",
+        "isOptional": true,
+        "selectedByDefault": true
+      }
+    ],
+    "freshnessMeta": {
+      "source": "FishPoint সিলেক্টেড কালেকশন",
+      "packagingType": "Vacuum Seal",
+      "shelfLifeDays": 14,
+      "netWeightNote": "প্রতিটি মাছ আলাদা ভ্যাকুয়াম প্যাকে লেবেলসহ দেওয়া হয়।",
+      "storageInstruction": "ডিপ ফ্রিজে সংরক্ষণ করুন এবং রান্নার আগে স্বাভাবিক তাপমাত্রায় আনুন।",
+      "suitableFor": [
+        "মাসিক বাজার",
+        "ফ্যামিলি"
+      ],
+      "processingTimeMins": 60,
+      "cookDifficulty": "সহজ"
+    },
+    "tags": [
+      "combo-package",
+      "fishpoint",
+      "monthly"
+    ],
+    "features": [
+      "আলাদা কেনার চেয়ে 21%+ সাশ্রয়",
+      "ফ্রি সেম-ডে ডেলিভারি (৳১০০০+ অর্ডারে)",
+      "প্রতিটি মাছ কাটা, ধোয়া ও আলাদা প্যাক"
+    ],
+    "specifications": [
+      {
+        "key": "প্যাকেজ ধরন",
+        "value": "মাসিক"
+      },
+      {
+        "key": "মোট ওজন",
+        "value": "10 কেজি"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.9,
+      "count": 64
+    }
+  },
+  {
+    "title": "মাসিক সাশ্রয় বাজার",
+    "slug": "monthly-eco-nx",
+    "sku": "FP-PKG-NX-M1",
+    "shortDesc": "পুরো মাসের মাছের ঝামেলা থেকে মুক্তি পেতে স্মার্ট পরিবারের জন্য সাশ্রয়ী প্যাকেজ।",
+    "description": "পুরো মাসের মাছের ঝামেলা থেকে মুক্তি পেতে স্মার্ট পরিবারের জন্য সাশ্রয়ী প্যাকেজ।",
+    "regularPrice": 5500,
+    "salePrice": 4499,
+    "stockQuantity": 20,
+    "thumbnail": "https://images.unsplash.com/photo-1553659971-f01207815844?q=80&w=800&auto=format&fit=crop",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1553659971-f01207815844?q=80&w=800&auto=format&fit=crop",
+        "alt": "মাসিক সাশ্রয় বাজার",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "combo_package",
+    "subCategory": "মাসিক প্যাকেজ",
+    "unitLabel": "8 কেজি প্যাক",
+    "prepBadge": "মাসিক বাজার",
+    "weight": 8000,
+    "packOptions": [
+      {
+        "label": "8 কেজি মাসিক প্যাক",
+        "weightGrams": 8000,
+        "regularPrice": 5500,
+        "salePrice": 4499,
+        "stockQuantity": 20
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "পছন্দের কাটিং",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ ঝোল পিস",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "বড় পিস",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "ফ্রাই কাট",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "comboItems": [
+      {
+        "name": "রুই মাছ",
+        "defaultQty": "4 কেজি",
+        "isOptional": false,
+        "selectedByDefault": true
+      },
+      {
+        "name": "কাতলা মাছ",
+        "defaultQty": "2 কেজি",
+        "isOptional": true,
+        "selectedByDefault": true
+      },
+      {
+        "name": "তেলাপিয়া",
+        "defaultQty": "2 কেজি",
+        "isOptional": true,
+        "selectedByDefault": true
+      }
+    ],
+    "freshnessMeta": {
+      "source": "FishPoint সিলেক্টেড কালেকশন",
+      "packagingType": "Vacuum Seal",
+      "shelfLifeDays": 14,
+      "netWeightNote": "প্রতিটি মাছ আলাদা ভ্যাকুয়াম প্যাকে লেবেলসহ দেওয়া হয়।",
+      "storageInstruction": "ডিপ ফ্রিজে সংরক্ষণ করুন এবং রান্নার আগে স্বাভাবিক তাপমাত্রায় আনুন।",
+      "suitableFor": [
+        "মাসিক বাজার",
+        "ফ্যামিলি"
+      ],
+      "processingTimeMins": 60,
+      "cookDifficulty": "সহজ"
+    },
+    "tags": [
+      "combo-package",
+      "fishpoint",
+      "monthly"
+    ],
+    "features": [
+      "আলাদা কেনার চেয়ে 18%+ সাশ্রয়",
+      "ফ্রি সেম-ডে ডেলিভারি (৳১০০০+ অর্ডারে)",
+      "প্রতিটি মাছ কাটা, ধোয়া ও আলাদা প্যাক"
+    ],
+    "specifications": [
+      {
+        "key": "প্যাকেজ ধরন",
+        "value": "মাসিক"
+      },
+      {
+        "key": "মোট ওজন",
+        "value": "8 কেজি"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.9,
+      "count": 64
+    }
+  },
+  {
+    "title": "ফ্যামিলি ফিষ্ট",
+    "slug": "family-feast-nx",
+    "sku": "FP-PKG-NX-W2",
+    "shortDesc": "সব ধরণের ফ্রেশ মাছের কম্বিনেশনে আপনার পুরো সপ্তাহের মাছের বাজার।",
+    "description": "সব ধরণের ফ্রেশ মাছের কম্বিনেশনে আপনার পুরো সপ্তাহের মাছের বাজার।",
+    "regularPrice": 3200,
+    "salePrice": 2600,
+    "stockQuantity": 20,
+    "thumbnail": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=800&auto=format&fit=crop",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=800&auto=format&fit=crop",
+        "alt": "ফ্যামিলি ফিষ্ট",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "combo_package",
+    "subCategory": "সাপ্তাহিক প্যাক",
+    "unitLabel": "4 কেজি প্যাক",
+    "prepBadge": "সাপ্তাহিক প্যাক",
+    "weight": 4000,
+    "packOptions": [
+      {
+        "label": "4 কেজি সাপ্তাহিক প্যাক",
+        "weightGrams": 4000,
+        "regularPrice": 3200,
+        "salePrice": 2600,
+        "stockQuantity": 20
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "পছন্দের কাটিং",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ ঝোল পিস",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "বড় পিস",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "ফ্রাই কাট",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "comboItems": [
+      {
+        "name": "কাতলা মাছ",
+        "defaultQty": "1.5 কেজি",
+        "isOptional": false,
+        "selectedByDefault": true
+      },
+      {
+        "name": "চিংড়ি (বাগদা)",
+        "defaultQty": "1 কেজি",
+        "isOptional": true,
+        "selectedByDefault": true
+      },
+      {
+        "name": "চিংড়ি (গলদা)",
+        "defaultQty": "500 গ্রাম",
+        "isOptional": true,
+        "selectedByDefault": true
+      },
+      {
+        "name": "ইলিশ মাছ",
+        "defaultQty": "1 কেজি",
+        "isOptional": true,
+        "selectedByDefault": true
+      }
+    ],
+    "freshnessMeta": {
+      "source": "FishPoint সিলেক্টেড কালেকশন",
+      "packagingType": "Vacuum Seal",
+      "shelfLifeDays": 7,
+      "netWeightNote": "প্রতিটি মাছ আলাদা ভ্যাকুয়াম প্যাকে লেবেলসহ দেওয়া হয়।",
+      "storageInstruction": "ডিপ ফ্রিজে সংরক্ষণ করুন এবং রান্নার আগে স্বাভাবিক তাপমাত্রায় আনুন।",
+      "suitableFor": [
+        "সাপ্তাহিক বাজার",
+        "ফ্যামিলি"
+      ],
+      "processingTimeMins": 60,
+      "cookDifficulty": "সহজ"
+    },
+    "tags": [
+      "combo-package",
+      "fishpoint",
+      "weekly"
+    ],
+    "features": [
+      "আলাদা কেনার চেয়ে 19%+ সাশ্রয়",
+      "ফ্রি সেম-ডে ডেলিভারি (৳১০০০+ অর্ডারে)",
+      "প্রতিটি মাছ কাটা, ধোয়া ও আলাদা প্যাক"
+    ],
+    "specifications": [
+      {
+        "key": "প্যাকেজ ধরন",
+        "value": "সাপ্তাহিক"
+      },
+      {
+        "key": "মোট ওজন",
+        "value": "4 কেজি"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.9,
+      "count": 64
+    }
+  }
+]

@@ -14,25 +14,25 @@ import Link from "next/link";
 const ImpactStats = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [counts, setCounts] = useState({
-    people: 0,
-    students: 0,
-    families: 0,
-    meals: 0,
-    patients: 0,
-    homes: 0,
+    people: 200,
+    students: 1250,
+    families: 85,
+    meals: 500,
+    patients: 150,
+    homes: 15,
   });
 
   const sectionRef = useRef<HTMLDivElement | null>(null);
 
-  // useMemo for stable numbers
+  // useMemo for stable grounded numbers (synced with homepage `/`)
   const finalCounts = useMemo(
     () => ({
-      people: 45000,
-      students: 12500,
-      families: 8300,
-      meals: 125000,
-      patients: 15400,
-      homes: 620,
+      people: 200,
+      students: 1250,
+      families: 85,
+      meals: 500,
+      patients: 150,
+      homes: 15,
     }),
     []
   );
@@ -161,7 +161,7 @@ const ImpactStats = () => {
 
                 <div className="text-center">
                   <div className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight">
-                    {stat.count.toLocaleString()}+
+                    {stat.count.toLocaleString("bn-BD")}+
                   </div>
                   <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">
                     {stat.label}
@@ -184,9 +184,14 @@ const ImpactStats = () => {
             <p className="text-base text-slate-600 dark:text-slate-400 mb-6 max-w-2xl mx-auto">
               হাজারো সহমর্মী মানুষের সাথে যুক্ত হয়ে আর্তমানবতার সেবায় এগিয়ে আসুন। আপনার ক্ষুদ্রতম অবদানও সমাজে স্থায়ী ইতিবাচক প্রভাব ফেলতে পারে।
             </p>
-            <Link 
-              href="#contact"
-              className="inline-block bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3.5 rounded-xl text-base font-medium transition-all duration-200 shadow-sm hover:shadow active:scale-[0.98]"
+            <Link
+              href="/contact"
+              style={{
+                backgroundColor: "#059669",
+                color: "#ffffff",
+                borderColor: "transparent",
+              }}
+              className="inline-flex items-center justify-center px-8 py-3.5 rounded-xl text-base font-bold transition-all duration-200 shadow-sm hover:brightness-105 active:scale-[0.98]"
             >
               আজই সহযোগিতার হাত বাড়ান
             </Link>

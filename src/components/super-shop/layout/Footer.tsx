@@ -2,21 +2,15 @@
 
 import LinkNext from "next/link";
 import Image from "next/image";
-import {
-  FacebookIcon,
-  InstagramIcon,
-  WhatsAppIcon,
-  YouTubeIcon,
-  TikTokIcon,
-  DiscordIcon,
-} from "@/socialCustomSVGIcon/SocialCustomSVGIcon";
+import SocialLinks from "@/components/common/SocialLinks";
 
 const FOOTER_DATA = {
   shop: [
-    { label: "সকল প্রোডাক্ট", href: "/super-shop/products" },
+    { label: "সব পণ্য", href: "/super-shop/products" },
+    { label: "ফিশ", href: "/super-shop/ready-fish" },
+    { label: "কম্বো", href: "/super-shop/combos" },
+    { label: "শাক-সবজি", href: "/super-shop/ready-veg" },
     { label: "অফারসমূহ", href: "/super-shop/products?sale=true" },
-    { label: "নতুন কালেকশন", href: "/super-shop/products?sort=newest" },
-    { label: "বেস্টসেলার", href: "/super-shop/products?sort=bestseller" },
   ],
   support: [
     { label: "অর্ডার ট্র্যাক করুন", href: "/super-shop/track-order" },
@@ -30,45 +24,6 @@ const FOOTER_DATA = {
     { label: "উইশলিস্ট", href: "/super-shop/wishlist" },
     { label: "লগইন", href: "/login" },
   ],
-  socials: [
-    {
-      label: "Facebook",
-      Icon: FacebookIcon,
-      href: "https://www.facebook.com/gadgeterhub",
-      brandColor: "#1877F2",
-    },
-    {
-      label: "Instagram",
-      Icon: InstagramIcon,
-      href: "https://www.instagram.com/gadgeterhub/",
-      brandColor: "#E4405F",
-    },
-    {
-      label: "WhatsApp",
-      Icon: WhatsAppIcon,
-      href: "https://wa.me/8801568390014",
-      brandColor: "#25D366",
-    },
-    {
-      label: "Discord",
-      Icon: DiscordIcon,
-      href: "https://discord.gg/Fvyt5a4Y",
-      brandColor: "#5865F2",
-    },
-    {
-      label: "YouTube",
-      Icon: YouTubeIcon,
-      href: "https://www.youtube.com/@gadgeterhub",
-      brandColor: "#FF0000",
-    },
-    
-    {
-      label: "TikTok",
-      Icon: TikTokIcon,
-      href: "https://www.tiktok.com/@gadgeterhub",
-      brandColor: "#000000",
-    },
-  ],
 };
 
 export default function Footer() {
@@ -79,13 +34,27 @@ export default function Footer() {
           {/* Brand & Dynamic Socials */}
           <div className="col-span-2 lg:col-span-2 space-y-8">
             <div className="space-y-4">
-              <LinkNext href="/super-shop" className="inline-block group">
-                <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
-                  BASAR Super Shop
+              <LinkNext href="/super-shop" className="inline-flex items-center gap-2.5 group">
+                <Image
+                  src="/logo/super-shop-logo.svg"
+                  alt="BASAR Super Shop"
+                  width={40}
+                  height={40}
+                  unoptimized
+                  className="h-10 w-10 shrink-0 transition-transform group-hover:scale-105"
+                />
+                <span className="flex flex-col leading-none">
+                  <span className="text-xl sm:text-2xl font-black tracking-tight whitespace-nowrap">
+                    <span className="text-slate-900 dark:text-white">Super</span>{" "}
+                    <span className="text-emerald-600 dark:text-emerald-400">Shop</span>
+                  </span>
+                  <span className="text-[10px] font-bold tracking-[0.2em] text-slate-400 dark:text-slate-500 uppercase mt-1">
+                    BASAR GROUP
+                  </span>
                 </span>
               </LinkNext>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
-                কোয়ালিটি ও বিশ্বস্ততার মেলবন্ধন। আপনার দৈনন্দিন নিত্যপ্রয়োজনীয় সকল পণ্য সহজ ও দ্রুত ডেলিভারিতে পৌঁছে দিতে আমরা প্রতিশ্রুতিবদ্ধ।
+                রেডি-টু-কুক · ফিশ ও শাক-সবজি। পরিষ্কার, কাটা ও রান্নার জন্য প্রস্তুত ফিশ, কম্বো প্যাক এবং শাক-সবজি—সেম-ডে টাইম স্লট ডেলিভারিতে।
               </p>
             </div>
 
@@ -94,41 +63,7 @@ export default function Footer() {
               <h4 className="text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-slate-500">
                 Follow Us
               </h4>
-              <div className="flex flex-wrap gap-2">
-                {FOOTER_DATA.socials.map(
-                  ({ label, Icon, href, brandColor }) => (
-                    <LinkNext
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      className="group/icon flex size-10 items-center justify-center rounded-xl border border-slate-200 dark:border-[#303030] bg-slate-50 dark:bg-[#1f1f1f] hover:border-blue-400 dark:hover:border-blue-500 transition-all duration-300 shadow-xs relative overflow-hidden"
-                      style={
-                        {
-                          "--brand-color": brandColor,
-                        } as React.CSSProperties
-                      }
-                    >
-                      {/* Background Layer */}
-                      <div
-                        className="absolute inset-0 opacity-0 group-hover/icon:opacity-10 transition-opacity duration-300"
-                        style={{ backgroundColor: brandColor }}
-                      />
-
-                      {/* Icon */}
-                      <div
-                        className="relative z-10 transition-colors duration-300"
-                        style={{
-                          color: `var(--brand-color)`,
-                        }}
-                      >
-                        <Icon className="size-5" />
-                      </div>
-                    </LinkNext>
-                  ),
-                )}
-              </div>
+              <SocialLinks includeExtras />
             </div>
           </div>
 
@@ -251,7 +186,13 @@ export default function Footer() {
             © {new Date().getFullYear()}{" "}
             Basar Group Super Shop. All rights reserved.
           </p>
-          <div className="flex gap-8">
+          <div className="flex gap-6 sm:gap-8">
+            <LinkNext
+              href="/"
+              className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            >
+              বাছার গ্রুপ মূল সাইট
+            </LinkNext>
             <LinkNext
               href="/super-shop/privacy"
               className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"

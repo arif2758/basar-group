@@ -175,6 +175,39 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       return session;
     },
   },
+  events: {
+    async signIn({ user }) {
+      try {
+        // Resolve real MongoDB User._id by email (crucial for Google OAuth without adapter!)
+        if (!user?.email || user.email === "admin@basargroup.com" || user.id === "0") {
+          return;
+        }
+
+        await connectToDB();
+        const dbUser = await User.findOne({ email: user.email })
+          .select("_id phone")
+          .lean<{ _id: mongoose.Types.ObjectId; phone?: string }>();
+
+        if (!dbUser?._id) return;
+        const realUserId = dbUser._id.toString();
+
+        // 1. Merge guest cart items (preserving pack + prepSelections + optionHash)
+        const { mergeGuestCartToUser } = await import("@/actions/cart");
+        await mergeGuestCartToUser(realUserId);
+
+        // 2. Auto-link guest orders matching user's phone number
+        if (dbUser.phone) {
+          const Order = (await import("@/models/Order")).default;
+          await Order.updateMany(
+            { user: { $exists: false }, customerPhone: dbUser.phone },
+            { user: dbUser._id }
+          );
+        }
+      } catch (err) {
+        console.error("Failed to merge guest cart / orders on signIn:", err);
+      }
+    },
+  },
   session: {
     strategy: "jwt",
   },

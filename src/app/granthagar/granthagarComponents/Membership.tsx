@@ -2,6 +2,7 @@
 import React, { useRef } from "react";
 import { gsap, useGSAP, ScrollTrigger } from "@/utils/mockGsap";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import MembershipApplyForm from "./MembershipApplyForm";
 import {
   CheckCircle,
   Clock,
@@ -90,7 +91,7 @@ const Membership: React.FC = () => {
       icon: Truck,
       title: "30 মিনিটে ফ্রি ডেলিভারি",
       description:
-        "ঢাকা শহরের নির্দিষ্ট এলাকায় সদস্যদের জন্য 30 মিনিটে ফ্রি ডেলিভারি সেবা। বই পৌঁছাবে আপনার ঠিকানায়।",
+        "উত্তর বালাশুর ও সংলগ্ন এলাকায় সদস্যদের জন্য দ্রুত ফ্রি ডেলিভারি সেবা। বই পৌঁছাবে আপনার ঠিকানায়।",
     },
     {
       icon: Clock,
@@ -108,7 +109,7 @@ const Membership: React.FC = () => {
 
   const benefits = [
     "500+ বাছাইকৃত সমৃদ্ধ বইয়ের সংগ্রহে অ্যাক্সেস",
-    "ঢাকায় দ্রুততম 30 মিনিটে ফ্রি ডেলিভারি সেবা",
+    "উত্তর বালাশুর ও শ্রীনগর এলাকায় দ্রুত ফ্রি ডেলিভারি সেবা",
     "নতুন প্রকাশিত ও সংগৃহীত বইয়ে অগ্রাধিকার",
     "রিডিং ট্র্যাকার এবং ব্যাজ অর্জন সুবিধা",
     "মাসিক কুইজ ও আকর্ষণীয় পুরস্কার প্রতিযোগিতা",
@@ -159,7 +160,7 @@ const Membership: React.FC = () => {
     {
       question: "30 মিনিটের ডেলিভারি প্রক্রিয়া কীভাবে কাজ করে?",
       answer:
-        "বইটির অনুরোধ অনুমোদনের পর প্রতিদিন সকাল 9 AM থেকে রাত 9 PM-এর মধ্যে 30 মিনিটের মধ্যে বই আপনার ঠিকানায় পৌঁছে দেওয়া হয়। ঢাকা শহরের অধিকাংশ এলাকায় এই সুবিধা রয়েছে।",
+        "বইটির অনুরোধ অনুমোদনের পর প্রতিদিন সকাল ৯টা থেকে রাত ৯টার মধ্যে দ্রুত বই আপনার ঠিকানায় পৌঁছে দেওয়া হয়। উত্তর বালাশুর ও সংলগ্ন এলাকায় এই সুবিধা রয়েছে।",
     },
     {
       question: "বই হারিয়ে গেলে বা ক্ষতিগ্রস্ত হলে কী করণীয়?",
@@ -303,7 +304,7 @@ const Membership: React.FC = () => {
               <div className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                 <p>• মেম্বারশিপ বাতিলের সাথে সাথে আপনার জামানতের টাকা 100% ফেরত দেওয়া হবে।</p>
                 <p>• শিক্ষার্থী মেম্বারশিপের জন্য শিক্ষাপ্রতিষ্ঠানের বৈধ স্টুডেন্ট আইডি ভেরিফিকেশন প্রযোজ্য।</p>
-                <p>• ঢাকা শহরে প্রতিদিন সকাল 9 AM থেকে রাত 9 PM পর্যন্ত সপ্তাহের 7 দিনই ডেলিভারি সেবা সক্রিয়।</p>
+                <p>• উত্তর বালাশুর ও সংলগ্ন এলাকায় প্রতিদিন সকাল ৯টা থেকে রাত ৯টা পর্যন্ত ডেলিভারি সেবা সক্রিয়।</p>
                 <p>• বইসমূহ যত্নসহকারে পড়া এবং নির্ধারিত সময়ে ফেরত দিয়ে সুবিধাসমূহ বজায় রাখুন।</p>
               </div>
             </div>
@@ -343,19 +344,30 @@ const Membership: React.FC = () => {
             আমাদের কমিউনিটি লাইব্রেরির মাধ্যমে জ্ঞান ও দক্ষতায় এগিয়ে চলা শত শত শিক্ষার্থী ও পাঠকের সাথে আজই যুক্ত হোন।
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a 
-              href="/granthagar/books-catalog"
-              className="bg-emerald-600 hover:bg-emerald-500 text-white px-7 py-3 rounded-xl font-medium text-sm transition-colors shadow-sm active:scale-[0.99]"
+            <a
+              href="#apply"
+              style={{ backgroundColor: "#059669", color: "#ffffff", borderColor: "transparent" }}
+              className="hover:brightness-110 px-7 py-3 rounded-xl font-bold text-sm transition-all shadow-sm active:scale-[0.99]"
             >
-              শিক্ষার্থী হিসেবে যুক্ত হোন (৳100)
+              শিক্ষার্থী হিসেবে যুক্ত হোন (৳১০০)
             </a>
-            <a 
-              href="/granthagar/books-catalog"
-              className="border border-slate-600 dark:border-[#303030] bg-transparent hover:bg-slate-800 text-slate-300 px-7 py-3 rounded-xl font-medium text-sm transition-colors"
+            <a
+              href="#apply"
+              style={{
+                backgroundColor: "rgba(255, 255, 255, 0.12)",
+                color: "#ffffff",
+                border: "1px solid rgba(255, 255, 255, 0.16)",
+              }}
+              className="hover:brightness-125 px-7 py-3 rounded-xl font-semibold text-sm transition-all"
             >
-              সাধারণ মেম্বারশিপ (৳200)
+              সাধারণ মেম্বারশিপ (৳২০০)
             </a>
           </div>
+        </div>
+
+        {/* Real Membership Application Form */}
+        <div className="mt-10">
+          <MembershipApplyForm />
         </div>
       </div>
     </div>

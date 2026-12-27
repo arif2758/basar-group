@@ -6,18 +6,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
+import { buildRegisterHref, getSafeCallbackUrl } from "@/lib/authRedirect";
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const rawCallbackUrl = searchParams.get("callbackUrl");
-  const callbackUrl =
-    rawCallbackUrl &&
-    !rawCallbackUrl.startsWith("/login") &&
-    rawCallbackUrl !== "/family-tree" &&
-    rawCallbackUrl !== "/admin/family-tree"
-      ? rawCallbackUrl
-      : "/dashboard";
+  const callbackUrl = getSafeCallbackUrl(searchParams.get("callbackUrl"));
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -172,7 +166,10 @@ function LoginForm() {
         <div className="mt-8 text-center">
           <p className="text-sm text-slate-500 dark:text-slate-400">
             অ্যাকাউন্ট নেই?{" "}
-            <Link href="/register" className="text-[#1677ff] hover:text-[#4096ff] font-medium transition-colors">
+            <Link
+              href={buildRegisterHref(callbackUrl)}
+              className="text-[#1677ff] hover:text-[#4096ff] font-medium transition-colors"
+            >
               রেজিস্টার করুন
             </Link>
           </p>

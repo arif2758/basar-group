@@ -49,12 +49,12 @@ const SAMPLE_PROJECTS = [
     raisedAmount: 345000,
     beneficiaryCount: 45,
     status: "active",
-    district: "ফরিদপুর ও রাজবাড়ী",
+    district: "মুন্সীগঞ্জ",
     startDate: new Date("2026-01-10").toISOString(),
     description: "বিশ্ববিদ্যালয় ও কলেজে অধ্যয়নরত মেধাবী কিন্তু আর্থিক অসচ্ছল ছাত্র-ছাত্রীদের মাসিক বৃত্তি প্রদান।",
     isFeatured: true,
     coordinatorName: "ইঞ্জি. মো আরিফ বাছার",
-    coordinatorPhone: "01712345678"
+    coordinatorPhone: "01742413416"
   },
   {
     _id: "p2",
@@ -64,12 +64,12 @@ const SAMPLE_PROJECTS = [
     raisedAmount: 215000,
     beneficiaryCount: 78,
     status: "active",
-    district: "ফরিদপুর সদর ও নাগেরকান্দা",
+    district: "শ্রীনগর, মুন্সীগঞ্জ",
     startDate: new Date("2026-02-01").toISOString(),
     description: "ক্যান্সার, কিডনি ও হার্ট অপারেশনের জরুরি ওষুধের জন্য তাৎক্ষণিক আর্থিক অনুদান প্রদান।",
     isFeatured: true,
     coordinatorName: "ডা. শামীম বাছার",
-    coordinatorPhone: "01812345678"
+    coordinatorPhone: "01742413416"
   },
   {
     _id: "p3",
@@ -79,12 +79,12 @@ const SAMPLE_PROJECTS = [
     raisedAmount: 400000,
     beneficiaryCount: 20,
     status: "completed",
-    district: "ফরিদপুর",
+    district: "মুন্সীগঞ্জ",
     startDate: new Date("2025-11-15").toISOString(),
     description: "হতদরিদ্র পরিবারগুলোর মাঝে রিকশা, ভ্যান ও সেলাই মেশিন বিতরণ করে স্থায়ী আয়ের ব্যবস্থা।",
     isFeatured: false,
     coordinatorName: "মো. রফিকুল ইসলাম",
-    coordinatorPhone: "01912345678"
+    coordinatorPhone: "01742413416"
   }
 ];
 
@@ -118,7 +118,7 @@ const SAMPLE_DONATIONS = [
     receiptNumber: "BF-REC-2026-0102",
     status: "verified",
     isAnonymous: false,
-    notes: "ফরিদপুর ডায়াবেটিক হাসপাতালের রোগীর চিকিৎসার জন্য",
+    notes: "শ্রীনগর উপজেলা স্বাস্থ্য কমপ্লেক্সের রোগীর চিকিৎসার জন্য",
     verifiedBy: "Super Admin",
     verifiedAt: new Date().toISOString(),
     createdAt: new Date("2026-09-11").toISOString()
@@ -149,8 +149,8 @@ const SAMPLE_AID_REQUESTS = [
     requestedAmount: 30000,
     approvedAmount: 25000,
     status: "approved",
-    district: "ফরিদপুর",
-    villageOrArea: "নাগেরকান্দা, বাছার বাড়ি সংলগ্ন",
+    district: "মুন্সীগঞ্জ",
+    villageOrArea: "উত্তর বালাশুর, শ্রীনগর",
     description: "বাবার হার্টের রিং পরানোর চিকিৎসার খরচ বহনে অক্ষমতা। প্রেসক্রিপশন জমা আছে।",
     hospitalOrSchool: "জাতীয় হৃদরোগ ইনস্টিটিউট",
     adminNotes: "হাসপাতালের বিল যাচাইকৃত। ২৫,০০০ টাকা অনুদান অনুমোদিত।",
@@ -165,8 +165,8 @@ const SAMPLE_AID_REQUESTS = [
     requestedAmount: 15000,
     approvedAmount: 15000,
     status: "disbursed",
-    district: "ফরিদপুর",
-    villageOrArea: "কমলাপুর, ফরিদপুর",
+    district: "মুন্সীগঞ্জ",
+    villageOrArea: "উত্তর বালাশুর, শ্রীনগর, মুন্সীগঞ্জ",
     description: "ঢাকা বিশ্ববিদ্যালয়ে নতুন ভর্তির ফি এবং বই ক্রয়ের জন্য সাহায্য। এইচএসসিতে জিপিএ ৫.০০ প্রাপ্ত।",
     hospitalOrSchool: "ঢাকা বিশ্ববিদ্যালয়",
     adminNotes: "ভর্তি ডকুমেন্ট যাচাইকৃত এবং ফান্ড বিকাশ অ্যাকাউন্টে বিতরণ সম্পন্ন।",
@@ -190,8 +190,8 @@ const SAMPLE_AID_REQUESTS = [
 ];
 
 const VOLUNTEERS = [
-  { name: "মোস্তাফিজুর রহমান", district: "ফরিদপুর", role: "জেলা কোঅর্ডিনেটর", phone: "01711001122", blood: "O+", joined: "২০২৪" },
-  { name: "সাদিয়া সুলতানা", district: "ফরিদপুর", role: "শিক্ষা সহায়তা ভলান্টিয়ার", phone: "01822334455", blood: "A+", joined: "২০২৫" },
+  { name: "মোস্তাফিজুর রহমান", district: "মুন্সীগঞ্জ", role: "জেলা কোঅর্ডিনেটর", phone: "01742413416", blood: "O+", joined: "২০২৫" },
+  { name: "সাদিয়া সুলতানা", district: "মুন্সীগঞ্জ", role: "শিক্ষা সহায়তা ভলান্টিয়ার", phone: "01742413416", blood: "A+", joined: "২০২৫" },
   { name: "তানভীর বাছার", district: "ঢাকা", role: "মেডিকেল ও ইমার্জেন্সি লিড", phone: "01933445566", blood: "B+", joined: "২০২৪" },
   { name: "সাব্বির আহমেদ", district: "রাজবাড়ী", role: "ত্রাণ ও মাঠপর্যায় সমন্বয়কারী", phone: "01644556677", blood: "AB+", joined: "২০২৫" },
   { name: "নুসরাত জাহান", district: "গোপালগঞ্জ", role: "কমিউনিটি যোগাযোগ ভলান্টিয়ার", phone: "01555667788", blood: "O-", joined: "২০২৬" }
@@ -252,7 +252,7 @@ export default function FoundationAdminClient({
   const [newProjectTitle, setNewProjectTitle] = useState("");
   const [newProjectCategory, setNewProjectCategory] = useState("education");
   const [newProjectTarget, setNewProjectTarget] = useState<number>(100000);
-  const [newProjectDistrict, setNewProjectDistrict] = useState("ফরিদপুর");
+  const [newProjectDistrict, setNewProjectDistrict] = useState("মুন্সীগঞ্জ");
   const [newProjectDesc, setNewProjectDesc] = useState("");
   const [newProjectCoord, setNewProjectCoord] = useState("");
   const [newProjectPhone, setNewProjectPhone] = useState("");
@@ -1502,7 +1502,7 @@ export default function FoundationAdminClient({
                   <label className="font-semibold text-slate-700 dark:text-slate-300">এলাকা / জেলা</label>
                   <input
                     type="text"
-                    placeholder="যেমন: ফরিদপুর"
+                    placeholder="যেমন: মুন্সীগঞ্জ"
                     value={newProjectDistrict}
                     onChange={(e) => setNewProjectDistrict(e.target.value)}
                     className="w-full p-2.5 bg-slate-50 dark:bg-[#141414] border border-slate-200 dark:border-[#303030] rounded-xl text-slate-900 dark:text-white focus:outline-none"

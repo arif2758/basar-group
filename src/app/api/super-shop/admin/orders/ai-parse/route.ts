@@ -41,7 +41,7 @@ export async function POST(req: Request) {
 
     if (apiKey) {
       try {
-        const systemInstruction = `You are an expert E-Commerce Order Parser AI for a Bangladeshi online gadget store (GadgeterHub).
+        const systemInstruction = `You are an expert E-Commerce Order Parser AI for a Bangladeshi online super shop (Basar Super Shop).
 Extract structured order information from customer raw chat/text.
 Return ONLY valid JSON matching this exact TypeScript schema:
 {

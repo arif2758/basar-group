@@ -1,0 +1,4697 @@
+[
+  {
+    "title": "শিং (3-5 সাইজ)",
+    "slug": "shing-3-3.5kg-boro",
+    "sku": "FP-SHING-001",
+    "shortDesc": "শিং মাছ (3-3.5 কেজি), বড় কাটিং সাইজ। অনুষ্ঠানের জন্য পারফেক্ট।",
+    "description": "3-3.5 কেজি সাইজের বড় শিং মাছ, বড় কাটিং সাইজ (প্রতি পিস 250-350 গ্রাম)। বিশেষ অনুষ্ঠান বা দাওয়াতের জন্য আদর্শ।",
+    "regularPrice": 213,
+    "salePrice": 198,
+    "stockQuantity": 48,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904656/sing_abuh5c.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904656/sing_abuh5c.webp",
+        "alt": "শিং",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904656/sing_abuh5c.webp",
+        "alt": "শিং",
+        "order": 1
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "দেশি জিয়ল",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 213,
+        "salePrice": 198,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 410,
+        "salePrice": 381,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 607,
+        "salePrice": 564,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "কারি",
+        "পোলাও",
+        "বিরিয়ানি"
+      ],
+      "processingTimeMins": 50,
+      "cookDifficulty": "সহজ",
+      "texture": "নরম",
+      "fatContent": "মাঝারি",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "শিং",
+      "তাজা মাছ",
+      "বড় কাটিং",
+      "অনুষ্ঠান",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Shing"
+      },
+      {
+        "key": "উৎস",
+        "value": "চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "প্রিমিয়াম"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.7,
+      "count": 134
+    },
+    "seoTitle": "শিং মাছ বড় কাটিং (3-3.5 কেজি) | অনুষ্ঠানের জন্য",
+    "seoDesc": "বড় সাইজের শিং মাছ বড় কাটিং, দাওয়াত বা অনুষ্ঠানের জন্য আদর্শ।"
+  },
+  {
+    "title": "সুরমা (3-5 সাইজ)",
+    "slug": "surma-3-3.5kg-extra-boro",
+    "sku": "FP-SURMA-001",
+    "shortDesc": "সুরমা মাছ (3-3.5 কেজি), এক্সট্রা বড় কাটিং। বিশেষ রান্নার জন্য।",
+    "description": "3-3.5 কেজি সাইজের বড় সুরমা মাছ, এক্সট্রা বড় কাটিং সাইজ (প্রতি পিস 400-500 গ্রাম)। বিরিয়ানি, পোলাও বা বিশেষ রান্নার জন্য পারফেক্ট।",
+    "regularPrice": 218,
+    "salePrice": 205,
+    "stockQuantity": 36,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904657/surma1_pg0k5c.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904657/surma1_pg0k5c.webp",
+        "alt": "সুরমা",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904657/surma2_h4gqjz.webp",
+        "alt": "সুরমা",
+        "order": 1
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "সামুদ্রিক",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 218,
+        "salePrice": 205,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 420,
+        "salePrice": 395,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 622,
+        "salePrice": 585,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "বিরিয়ানি",
+        "পোলাও",
+        "স্টেক"
+      ],
+      "processingTimeMins": 55,
+      "cookDifficulty": "মাঝারি",
+      "texture": "নরম",
+      "fatContent": "মাঝারি",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "সুরমা",
+      "তাজা মাছ",
+      "এক্সট্রা বড় কাটিং",
+      "প্রিমিয়াম",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Surma"
+      },
+      {
+        "key": "উৎস",
+        "value": "চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "প্রিমিয়াম"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.9,
+      "count": 178
+    },
+    "seoTitle": "প্রিমিয়াম সুরমা মাছ (3-3.5 কেজি) | এক্সট্রা বড় কাটিং",
+    "seoDesc": "এক্সট্রা বড় কাটিং সুরমা মাছ, বিরিয়ানি বা পোলাওয়ের জন্য পারফেক্ট।"
+  },
+  {
+    "title": "টেংরা (3-5 সাইজ)",
+    "slug": "tengra-3.5-4kg-boro",
+    "sku": "FP-TENGRA-002",
+    "shortDesc": "টেংরা মাছ (3.5-4 কেজি), বড় কাটিং। পার্টি বা বিশেষ অনুষ্ঠানের জন্য।",
+    "description": "3.5-4 কেজি সাইজের বড় টেংরা মাছ, বড় কাটিং সাইজ। পার্টি বা বিশেষ অনুষ্ঠানের জন্য আদর্শ। অসাধারণ স্বাদ।",
+    "regularPrice": 286,
+    "salePrice": 269,
+    "stockQuantity": 36,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904664/tengra1_ivkiik.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904664/tengra1_ivkiik.webp",
+        "alt": "টেংরা",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904664/tengra2_yhvlft.webp",
+        "alt": "টেংরা",
+        "order": 1
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904664/tengra3_dgqxdn.webp",
+        "alt": "টেংরা",
+        "order": 2
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904664/tengra4_oid70r.webp",
+        "alt": "টেংরা",
+        "order": 3
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "ছোট মাছ",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 286,
+        "salePrice": 269,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 550,
+        "salePrice": 517,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 814,
+        "salePrice": 765,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "নদীতে চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "কালিয়া",
+        "পোলাও",
+        "বিরিয়ানি",
+        "ঝোল"
+      ],
+      "processingTimeMins": 55,
+      "cookDifficulty": "মাঝারি",
+      "texture": "নরম",
+      "fatContent": "বেশি চর্বিযুক্ত",
+      "smellIntensity": "সাধারণ গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "টেংরা",
+      "তাজা মাছ",
+      "বড় কাটিং",
+      "পার্টি স্পেশাল",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Tengra"
+      },
+      {
+        "key": "উৎস",
+        "value": "নদীতে চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "প্রিমিয়াম"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.8,
+      "count": 198
+    },
+    "seoTitle": "বড় টেংরা মাছ (3.5-4 কেজি) | পার্টি স্পেশাল",
+    "seoDesc": "বড় সাইজের টেংরা মাছ, পার্টি বা অনুষ্ঠানের জন্য পারফেক্ট।"
+  },
+  {
+    "title": "ইলিশ মাছ (3-5 সাইজ)",
+    "slug": "ilish-3-3.5kg-boro",
+    "sku": "FP-ILISH-001",
+    "shortDesc": "ইলিশ মাছ (3-3.5 কেজি), বড় কাটিং। পার্টি বা বড় পরিবারের জন্য।",
+    "description": "3-3.5 কেজি সাইজের ইলিশ মাছ, বড় কাটিং সাইজ। পার্টি বা বড় পরিবারের জন্য আদর্শ। কম হাড় ও সুস্বাদু।",
+    "regularPrice": 203,
+    "salePrice": 180,
+    "stockQuantity": 60,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904637/ilish1_skto75.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904637/ilish1_skto75.webp",
+        "alt": "ইলিশ মাছ",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904638/ilish2_vnafa5.webp",
+        "alt": "ইলিশ মাছ",
+        "order": 1
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904638/ilish3_u4xwss.webp",
+        "alt": "ইলিশ মাছ",
+        "order": 2
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904639/ilish4_nl20d7.webp",
+        "alt": "ইলিশ মাছ",
+        "order": 3
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "ইলিশ",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 203,
+        "salePrice": 180,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 390,
+        "salePrice": 347,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 577,
+        "salePrice": 514,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "কারি",
+        "ভাজা",
+        "পোলাও"
+      ],
+      "processingTimeMins": 50,
+      "cookDifficulty": "সহজ",
+      "texture": "নরম",
+      "fatContent": "চর্বি কম",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "ইলিশ",
+      "তাজা মাছ",
+      "বড় কাটিং",
+      "পার্টি",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Ilish"
+      },
+      {
+        "key": "উৎস",
+        "value": "চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "প্রিমিয়াম"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": false,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.6,
+      "count": 134
+    },
+    "seoTitle": "ইলিশ মাছ বড় কাটিং (3-3.5 কেজি) | পার্টির জন্য",
+    "seoDesc": "বড় সাইজের ইলিশ মাছ, পার্টি বা বড় পরিবারের জন্য আদর্শ।"
+  },
+  {
+    "title": "চিংড়ি (3-5 সাইজ)",
+    "slug": "chingri-2-2.5kg-sadharan",
+    "sku": "FP-CHINGRI-001",
+    "shortDesc": "চিংড়ি মাছ (2-2.5 কেজি), সাধারণ কাটিং। সাশ্রয়ী ও পুষ্টিকর।",
+    "description": "2-2.5 কেজি সাইজের চিংড়ি মাছ, সাধারণ কাটিং সাইজ। সাশ্রয়ী মূল্যে পুষ্টিকর মাছ। ঝোল বা কারির জন্য উপযুক্ত।",
+    "regularPrice": 166,
+    "salePrice": 141,
+    "stockQuantity": 110,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904634/chingri1_czie0m.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904634/chingri1_czie0m.webp",
+        "alt": "চিংড়ি",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904635/chingri2_phwe54.webp",
+        "alt": "চিংড়ি",
+        "order": 1
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904636/chingri3_fyk8wg.webp",
+        "alt": "চিংড়ি",
+        "order": 2
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904637/chingri4_hk36w8.webp",
+        "alt": "চিংড়ি",
+        "order": 3
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "চিংড়ি",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 166,
+        "salePrice": 141,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 320,
+        "salePrice": 272,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 474,
+        "salePrice": 403,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "ঝোল",
+        "কারি"
+      ],
+      "processingTimeMins": 40,
+      "cookDifficulty": "সহজ",
+      "texture": "নরম",
+      "fatContent": "চর্বি কম",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "চিংড়ি",
+      "তাজা মাছ",
+      "সাশ্রয়ী",
+      "চাষের মাছ",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Chingri"
+      },
+      {
+        "key": "উৎস",
+        "value": "চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "স্ট্যান্ডার্ড"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": false,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.3,
+      "count": 89
+    },
+    "seoTitle": "চিংড়ি মাছ (2-2.5 কেজি) | সাশ্রয়ী ও পুষ্টিকর",
+    "seoDesc": "সাশ্রয়ী মূল্যে পুষ্টিকর চিংড়ি মাছ। সকালে তাজা কাটিং।"
+  },
+  {
+    "title": "পাঙ্গাস (3-5 সাইজ)",
+    "slug": "pangas-2-2.5kg-sadharan",
+    "sku": "FP-PANG-001",
+    "shortDesc": "তাজা পাঙ্গাস মাছ (2-2.5 কেজি), সাধারণ কাটিং সাইজ। রান্নার জন্য সম্পূর্ণ প্রস্তুত।",
+    "description": "2-2.5 কেজি সাইজের প্রিমিয়াম পাঙ্গাস মাছ, সাধারণ কাটিং সাইজ (প্রতি পিস 150-200 গ্রাম)। সরাসরি বিশ্বস্ত চাষি থেকে সংগ্রহ করা। প্রতিদিন সকালে তাজা মাছ সংগ্রহ করে পরিষ্কার ও কাটিং করে আপনার দোরগোড়ায় পৌঁছে দেওয়া হয়। ঝোল, কারি বা ভাজা - সব রান্নায় পারফেক্ট।",
+    "regularPrice": 198,
+    "salePrice": 178,
+    "stockQuantity": 90,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904645/pangas1-1_euzpc1.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904645/pangas1-1_euzpc1.webp",
+        "alt": "পাঙ্গাস",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904645/pangas1-2_olczcy.webp",
+        "alt": "পাঙ্গাস",
+        "order": 1
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904646/pangas1-3_jiek2v.webp",
+        "alt": "পাঙ্গাস",
+        "order": 2
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904647/pangas1-4_bt4i2i.webp",
+        "alt": "পাঙ্গাস",
+        "order": 3
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "পাঙ্গাস",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 198,
+        "salePrice": 178,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 380,
+        "salePrice": 342,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 562,
+        "salePrice": 506,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন। 24 ঘণ্টার মধ্যে রান্না করুন।",
+      "suitableFor": [
+        "ঝোল",
+        "কারি",
+        "ভাজা",
+        "পোলাও"
+      ],
+      "processingTimeMins": 45,
+      "cookDifficulty": "সহজ",
+      "texture": "নরম",
+      "fatContent": "মাঝারি",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "পাঙ্গাস",
+      "তাজা মাছ",
+      "চামড়া-সহ",
+      "ready-to-cook",
+      "চাষের মাছ",
+      "হালাল",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Pangas"
+      },
+      {
+        "key": "উৎস",
+        "value": "চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "প্রিমিয়াম"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.7,
+      "count": 142
+    },
+    "seoTitle": "তাজা পাঙ্গাস মাছ (2-2.5 কেজি) | সাধারণ কাটিং | 20 মিনিটে ডেলিভারি",
+    "seoDesc": "2-2.5 কেজি সাইজের প্রিমিয়াম পাঙ্গাস মাছ, সাধারণ কাটিং সাইজ। সকালে তাজা কাটিং। অর্ডার করুন এখনই।"
+  },
+  {
+    "title": "টাকি মাছ (3-5 সাইজ)",
+    "slug": "taki-2-2.5kg-sadharan",
+    "sku": "FP-TAKI-001",
+    "shortDesc": "তাজা টাকি মাছ (2-2.5 কেজি), সাধারণ কাটিং। বাঙালি রান্নার প্রিয় মাছ।",
+    "description": "2-2.5 কেজি সাইজের প্রিমিয়াম টাকি মাছ, সাধারণ কাটিং সাইজ। ঝোল, কালিয়া বা পাতুরির জন্য সেরা পছন্দ। তাজা ও পুষ্টিকর।",
+    "regularPrice": 234,
+    "salePrice": 213,
+    "stockQuantity": 64,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904660/taki1_zyjhz7.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904660/taki1_zyjhz7.webp",
+        "alt": "টাকি মাছ",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904660/taki2_urmjuo.webp",
+        "alt": "টাকি মাছ",
+        "order": 1
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "দেশি জিয়ল",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 234,
+        "salePrice": 213,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 450,
+        "salePrice": 410,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 666,
+        "salePrice": 607,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "ঝোল",
+        "কালিয়া",
+        "পাতুরি",
+        "ভাজা"
+      ],
+      "processingTimeMins": 50,
+      "cookDifficulty": "মাঝারি",
+      "texture": "নরম",
+      "fatContent": "মাঝারি",
+      "smellIntensity": "সাধারণ গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "টাকি",
+      "তাজা মাছ",
+      "বাঙালি প্রিয়",
+      "ready-to-cook",
+      "চাষের মাছ",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Taki"
+      },
+      {
+        "key": "উৎস",
+        "value": "চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "প্রিমিয়াম"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.8,
+      "count": 234
+    },
+    "seoTitle": "তাজা টাকি মাছ (2-2.5 কেজি) | বাঙালি রান্নার প্রিয় মাছ",
+    "seoDesc": "প্রিমিয়াম টাকি মাছ, ঝোল ও কালিয়ার জন্য পারফেক্ট। সকালে তাজা কাটিং।"
+  },
+  {
+    "title": "শোল (3-5 সাইজ)",
+    "slug": "shol-3-3.5kg-sadharan",
+    "sku": "FP-SHOL-001",
+    "shortDesc": "শোল মাছ (3-3.5 কেজি), সাধারণ কাটিং। বড় পরিবার বা পার্টির জন্য।",
+    "description": "3-3.5 কেজি সাইজের বড় শোল মাছ, সাধারণ কাটিং সাইজ। বড় পরিবার বা অনুষ্ঠানের জন্য পারফেক্ট পরিমাণ।",
+    "regularPrice": 208,
+    "salePrice": 191,
+    "stockQuantity": 56,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904654/shol1_m1cyyg.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904654/shol1_m1cyyg.webp",
+        "alt": "শোল",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904654/shol1_m1cyyg.webp",
+        "alt": "শোল",
+        "order": 1
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "দেশি জিয়ল",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 208,
+        "salePrice": 191,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 400,
+        "salePrice": 368,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 592,
+        "salePrice": 545,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "নদীতে চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "ঝোল",
+        "কারি",
+        "পোলাও",
+        "বিরিয়ানি"
+      ],
+      "processingTimeMins": 50,
+      "cookDifficulty": "সহজ",
+      "texture": "নরম",
+      "fatContent": "মাঝারি",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "শোল",
+      "তাজা মাছ",
+      "বড় মাছ",
+      "পার্টি",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Shol"
+      },
+      {
+        "key": "উৎস",
+        "value": "নদীতে চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "প্রিমিয়াম"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.8,
+      "count": 203
+    },
+    "seoTitle": "বড় শোল মাছ (3-3.5 কেজি) | পার্টির জন্য আদর্শ",
+    "seoDesc": "বড় সাইজের শোল মাছ, পার্টি বা অনুষ্ঠানের জন্য পারফেক্ট।"
+  },
+  {
+    "title": "পাচমিশালি মাছ (3-5 সাইজ)",
+    "slug": "pachmishali-1-1.5kg-ek-picer-size",
+    "sku": "FP-PACHMISHALI-001",
+    "shortDesc": "পাচমিশালি মাছ (1-1.5 কেজি), এক পিছের সাইজ। সম্পূর্ণ মাছ চাইলে আদর্শ।",
+    "description": "1-1.5 কেজি সাইজের পাচমিশালি মাছ, সম্পূর্ণ এক পিছ। যারা পুরো মাছ একসাথে রান্না করতে চান তাদের জন্য পারফেক্ট। বিশেষ রেসিপির জন্য উপযুক্ত।",
+    "regularPrice": 190,
+    "salePrice": 163,
+    "stockQuantity": 50,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904644/pachmishali1_odahiw.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904644/pachmishali1_odahiw.webp",
+        "alt": "পাচমিশালি মাছ",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904645/pachmishali2_xl7hbw.webp",
+        "alt": "পাচমিশালি মাছ",
+        "order": 1
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904645/pachmishali3_b6pmro.webp",
+        "alt": "পাচমিশালি মাছ",
+        "order": 2
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "ছোট মাছ",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 190,
+        "salePrice": 163,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 365,
+        "salePrice": 314,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 540,
+        "salePrice": 465,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "বিশেষ রেসিপি",
+        "পুরো মাছ ভাজা",
+        "স্টাফড ফিশ"
+      ],
+      "processingTimeMins": 40,
+      "cookDifficulty": "মাঝারি",
+      "texture": "নরম",
+      "fatContent": "মাঝারি",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "পাচমিশালি",
+      "তাজা মাছ",
+      "এক পিছের সাইজ",
+      "সম্পূর্ণ মাছ",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Pachmishali"
+      },
+      {
+        "key": "উৎস",
+        "value": "চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "স্ট্যান্ডার্ড"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.4,
+      "count": 78
+    },
+    "seoTitle": "পাচমিশালি মাছ এক পিছের সাইজ (1-1.5 কেজি) | সম্পূর্ণ মাছ",
+    "seoDesc": "সম্পূর্ণ এক পিছ পাচমিশালি মাছ, বিশেষ রেসিপির জন্য আদর্শ।"
+  },
+  {
+    "title": "পোয়া (3-5 সাইজ)",
+    "slug": "poa-1.5-2kg-boro",
+    "sku": "FP-POA-001",
+    "shortDesc": "পোয়া মাছ (1.5-2 কেজি), বড় কাটিং সাইজ।",
+    "description": "1.5-2 কেজি সাইজের পোয়া মাছ, বড় কাটিং সাইজ (প্রতি পিস 250-350 গ্রাম)। কারি বা স্টু রান্নার জন্য পারফেক্ট।",
+    "regularPrice": 195,
+    "salePrice": 177,
+    "stockQuantity": 70,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904653/poa1_cw09hu.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904653/poa1_cw09hu.webp",
+        "alt": "পোয়া",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904654/poa2_ewjnuc.webp",
+        "alt": "পোয়া",
+        "order": 1
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904654/poa3_ui6zpi.webp",
+        "alt": "পোয়া",
+        "order": 2
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "সামুদ্রিক",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 195,
+        "salePrice": 177,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 375,
+        "salePrice": 341,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 555,
+        "salePrice": 505,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "কারি",
+        "স্টু"
+      ],
+      "processingTimeMins": 45,
+      "cookDifficulty": "সহজ",
+      "texture": "নরম",
+      "fatContent": "মাঝারি",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "পোয়া",
+      "তাজা মাছ",
+      "বড় কাটিং",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Poa"
+      },
+      {
+        "key": "উৎস",
+        "value": "চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "স্ট্যান্ডার্ড"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.4,
+      "count": 67
+    },
+    "seoTitle": "পোয়া মাছ বড় কাটিং (1.5-2 কেজি)",
+    "seoDesc": "পোয়া মাছ বড় কাটিং সাইজ, কারি বা স্টুর জন্য আদর্শ।"
+  },
+  {
+    "title": "রুই (3-5 সাইজ)",
+    "slug": "roi-1.5-2kg-sadharan",
+    "sku": "FP-ROI-001",
+    "shortDesc": "রুই মাছ (1.5-2 কেজি), সাধারণ কাটিং। ছোট পরিবারের জন্য আদর্শ।",
+    "description": "1.5-2 কেজি সাইজের রুই মাছ, সাধারণ কাটিং সাইজ। ছোট পরিবার বা 2-3 জনের খাবারের জন্য পারফেক্ট পরিমাণ। তাজা ও পুষ্টিকর।",
+    "regularPrice": 192,
+    "salePrice": 171,
+    "stockQuantity": 80,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904648/pangas2-1_1_unl1q2.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904648/pangas2-1_1_unl1q2.webp",
+        "alt": "রুই",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904648/pangas2-1_nx4ho9.webp",
+        "alt": "রুই",
+        "order": 1
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "রুই-কাতলা",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 192,
+        "salePrice": 171,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 370,
+        "salePrice": 329,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 548,
+        "salePrice": 487,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "নদীতে চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "ঝোল",
+        "কারি",
+        "ভাজা"
+      ],
+      "processingTimeMins": 45,
+      "cookDifficulty": "সহজ",
+      "texture": "নরম",
+      "fatContent": "মাঝারি",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "রুই",
+      "তাজা মাছ",
+      "ছোট পরিবার",
+      "ready-to-cook",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Roi"
+      },
+      {
+        "key": "উৎস",
+        "value": "নদীতে চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "প্রিমিয়াম"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.8,
+      "count": 156
+    },
+    "seoTitle": "রুই মাছ (1.5-2 কেজি) | ছোট পরিবারের জন্য",
+    "seoDesc": "ছোট সাইজের রুই মাছ, 2-3 জনের জন্য আদর্শ পরিমাণ।"
+  },
+  {
+    "title": "মাগুর মাছ (3-5 সাইজ)",
+    "slug": "magur-1-1.5kg-ek-picer-size",
+    "sku": "FP-MAGUR-001",
+    "shortDesc": "মাগুর মাছ (1-1.5 কেজি), এক পিছের সাইজ। সম্পূর্ণ মাছ চাইলে আদর্শ।",
+    "description": "1-1.5 কেজি সাইজের মাগুর মাছ, সম্পূর্ণ এক পিছ। যারা পুরো মাছ একসাথে রান্না করতে চান তাদের জন্য পারফেক্ট। বিশেষ রেসিপির জন্য উপযুক্ত।",
+    "regularPrice": 190,
+    "salePrice": 163,
+    "stockQuantity": 50,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904642/magur1_mgxuwk.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904642/magur1_mgxuwk.webp",
+        "alt": "মাগুর মাছ",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904642/magur2_uukcnj.webp",
+        "alt": "মাগুর মাছ",
+        "order": 1
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "দেশি জিয়ল",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 190,
+        "salePrice": 163,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 365,
+        "salePrice": 314,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 540,
+        "salePrice": 465,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "বিশেষ রেসিপি",
+        "পুরো মাছ ভাজা",
+        "স্টাফড ফিশ"
+      ],
+      "processingTimeMins": 40,
+      "cookDifficulty": "মাঝারি",
+      "texture": "নরম",
+      "fatContent": "মাঝারি",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "মাগুর",
+      "তাজা মাছ",
+      "এক পিছের সাইজ",
+      "সম্পূর্ণ মাছ",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Magur"
+      },
+      {
+        "key": "উৎস",
+        "value": "চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "স্ট্যান্ডার্ড"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.4,
+      "count": 78
+    },
+    "seoTitle": "মাগুর মাছ এক পিছের সাইজ (1-1.5 কেজি) | সম্পূর্ণ মাছ",
+    "seoDesc": "সম্পূর্ণ এক পিছ মাগুর মাছ, বিশেষ রেসিপির জন্য আদর্শ।"
+  },
+  {
+    "title": "পাঙ্গাস (3-5 সাইজ)",
+    "slug": "pangas-2-2.5kg-boro",
+    "sku": "FP-PANG-002",
+    "shortDesc": "তাজা পাঙ্গাস মাছ (2-2.5 কেজি), বড় কাটিং সাইজ। বড় পরিবারের জন্য আদর্শ।",
+    "description": "2-2.5 কেজি সাইজের পাঙ্গাস মাছ, বড় কাটিং সাইজ (প্রতি পিস 250-350 গ্রাম)। বড় পরিবার বা পার্টির জন্য পারফেক্ট। ঝোল, কারি বা কাবাব - যেকোনো রান্নায় ব্যবহার করতে পারবেন।",
+    "regularPrice": 203,
+    "salePrice": 187,
+    "stockQuantity": 76,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904649/pangas2-2_xawapm.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904649/pangas2-2_xawapm.webp",
+        "alt": "পাঙ্গাস",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904649/pangas2-3_zqhbh7.webp",
+        "alt": "পাঙ্গাস",
+        "order": 1
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904650/pangas2-4_la3uxc.webp",
+        "alt": "পাঙ্গাস",
+        "order": 2
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "পাঙ্গাস",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 203,
+        "salePrice": 187,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 390,
+        "salePrice": 359,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 577,
+        "salePrice": 531,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "ঝোল",
+        "কারি",
+        "কাবাব"
+      ],
+      "processingTimeMins": 45,
+      "cookDifficulty": "সহজ",
+      "texture": "নরম",
+      "fatContent": "মাঝারি",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "পাঙ্গাস",
+      "তাজা মাছ",
+      "বড় কাটিং",
+      "ready-to-cook",
+      "চাষের মাছ",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Pangas"
+      },
+      {
+        "key": "উৎস",
+        "value": "চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "প্রিমিয়াম"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.6,
+      "count": 98
+    },
+    "seoTitle": "পাঙ্গাস মাছ বড় কাটিং (2-2.5 কেজি) | তাজা মাছ ডেলিভারি",
+    "seoDesc": "বড় সাইজের পাঙ্গাস মাছ, বড় পরিবারের জন্য আদর্শ। সকালে তাজা কাটিং।"
+  },
+  {
+    "title": "বাতাসি মাছ (3-5 সাইজ)",
+    "slug": "batasi-1-1.5kg-ek-picer-size",
+    "sku": "FP-BATASI-001",
+    "shortDesc": "বাতাসি মাছ (1-1.5 কেজি), এক পিছের সাইজ। সম্পূর্ণ মাছ চাইলে আদর্শ।",
+    "description": "1-1.5 কেজি সাইজের বাতাসি মাছ, সম্পূর্ণ এক পিছ। যারা পুরো মাছ একসাথে রান্না করতে চান তাদের জন্য পারফেক্ট। বিশেষ রেসিপির জন্য উপযুক্ত।",
+    "regularPrice": 190,
+    "salePrice": 163,
+    "stockQuantity": 50,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904642/pabda1_ptlrr6.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904642/pabda1_ptlrr6.webp",
+        "alt": "বাতাসি মাছ",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904642/pabda1_ptlrr6.webp",
+        "alt": "বাতাসি মাছ",
+        "order": 1
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "ছোট মাছ",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 190,
+        "salePrice": 163,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 365,
+        "salePrice": 314,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 540,
+        "salePrice": 465,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "বিশেষ রেসিপি",
+        "পুরো মাছ ভাজা",
+        "স্টাফড ফিশ"
+      ],
+      "processingTimeMins": 40,
+      "cookDifficulty": "মাঝারি",
+      "texture": "নরম",
+      "fatContent": "মাঝারি",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "বাতাসি",
+      "তাজা মাছ",
+      "এক পিছের সাইজ",
+      "সম্পূর্ণ মাছ",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Batasi"
+      },
+      {
+        "key": "উৎস",
+        "value": "চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "স্ট্যান্ডার্ড"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.4,
+      "count": 78
+    },
+    "seoTitle": "বাতাসি মাছ এক পিছের সাইজ (1-1.5 কেজি) | সম্পূর্ণ মাছ",
+    "seoDesc": "সম্পূর্ণ এক পিছ বাতাসি মাছ, বিশেষ রেসিপির জন্য আদর্শ।"
+  },
+  {
+    "title": "রুই মাছ (3-5 সাইজ)",
+    "slug": "rui-3-3.5kg-boro",
+    "sku": "FP-RAHU-002",
+    "shortDesc": "রুই মাছ (3-3.5 কেজি), বড় কাটিং। বিশেষ অনুষ্ঠানের জন্য।",
+    "description": "3-3.5 কেজি সাইজের বড় রুই মাছ, বড় কাটিং সাইজ। পার্টি বা বিশেষ অনুষ্ঠানের জন্য আদর্শ। সুস্বাদু ও পুষ্টিকর।",
+    "regularPrice": 250,
+    "salePrice": 232,
+    "stockQuantity": 44,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904663/telapia5_mrblzg.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904663/telapia5_mrblzg.webp",
+        "alt": "রুই মাছ",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904663/telapia5_mrblzg.webp",
+        "alt": "রুই মাছ",
+        "order": 1
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "রুই-কাতলা",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 250,
+        "salePrice": 232,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 480,
+        "salePrice": 446,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 710,
+        "salePrice": 660,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "নদীতে চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "কালিয়া",
+        "পোলাও",
+        "বিরিয়ানি"
+      ],
+      "processingTimeMins": 55,
+      "cookDifficulty": "মাঝারি",
+      "texture": "নরম",
+      "fatContent": "মাঝারি",
+      "smellIntensity": "সাধারণ গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "রুই",
+      "তাজা মাছ",
+      "বড় কাটিং",
+      "অনুষ্ঠান",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Roi"
+      },
+      {
+        "key": "উৎস",
+        "value": "নদীতে চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "প্রিমিয়াম"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.7,
+      "count": 145
+    },
+    "seoTitle": "বড় রুই মাছ (3-3.5 কেজি) | অনুষ্ঠানের জন্য আদর্শ",
+    "seoDesc": "বড় সাইজের রুই মাছ, পার্টি বা বিশেষ অনুষ্ঠানের জন্য পারফেক্ট।"
+  },
+  {
+    "title": "তেলাপিয়া (3-5 সাইজ)",
+    "slug": "tilapia-1-1.5kg-sadharan",
+    "sku": "FP-TELAPIA-001",
+    "shortDesc": "তাজা তেলাপিয়া মাছ (1-1.5 কেজি), সাধারণ কাটিং সাইজ। পুষ্টিকর ও সুস্বাদু।",
+    "description": "1-1.5 কেজি সাইজের প্রিমিয়াম তেলাপিয়া মাছ, সাধারণ কাটিং সাইজ (প্রতি পিস 150-200 গ্রাম)। উচ্চ প্রোটিন ও কম ফ্যাট সমৃদ্ধ। ভাজা, ঝোল বা কারি - সব রান্নায় দারুণ স্বাদ। প্রতিদিন সকালে তাজা কাটিং।",
+    "regularPrice": 218,
+    "salePrice": 192,
+    "stockQuantity": 84,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904660/telapia1_p0icew.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904660/telapia1_p0icew.webp",
+        "alt": "তেলাপিয়া",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904661/telapia2_izkb7k.webp",
+        "alt": "তেলাপিয়া",
+        "order": 1
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904661/telapia3_i8mnwi.webp",
+        "alt": "তেলাপিয়া",
+        "order": 2
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904661/telapia4_wmtnra.webp",
+        "alt": "তেলাপিয়া",
+        "order": 3
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904663/telapia5_mrblzg.webp",
+        "alt": "তেলাপিয়া",
+        "order": 4
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "তেলাপিয়া",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 218,
+        "salePrice": 192,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 420,
+        "salePrice": 370,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 622,
+        "salePrice": 548,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "নদীতে চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন। 24 ঘণ্টার মধ্যে রান্না করুন।",
+      "suitableFor": [
+        "ভাজা",
+        "ঝোল",
+        "কারি",
+        "গ্রিল"
+      ],
+      "processingTimeMins": 45,
+      "cookDifficulty": "সহজ",
+      "texture": "নরম",
+      "fatContent": "চর্বি কম",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "তেলাপিয়া",
+      "তাজা মাছ",
+      "ready-to-cook",
+      "চাষের মাছ",
+      "হালাল",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Telapia"
+      },
+      {
+        "key": "উৎস",
+        "value": "নদীতে চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "প্রিমিয়াম"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.6,
+      "count": 187
+    },
+    "seoTitle": "তাজা তেলাপিয়া মাছ (1-1.5 কেজি) | উচ্চ প্রোটিন | 20 মিনিটে ডেলিভারি",
+    "seoDesc": "পুষ্টিকর তেলাপিয়া মাছ, কম ফ্যাট সমৃদ্ধ। সকালে তাজা কাটিং। অর্ডার করুন এখনই।"
+  },
+  {
+    "title": "টুনা মাছ (3-5 সাইজ)",
+    "slug": "tuna-1.5-2kg-sadharan",
+    "sku": "FP-TUNA-001",
+    "shortDesc": "তাজা টুনা মাছ (1.5-2 কেজি), সাধারণ কাটিং। ঝোল ও ভাজার জন্য পারফেক্ট।",
+    "description": "1.5-2 কেজি সাইজের টুনা মাছ, সাধারণ কাটিং সাইজ। ঝোল, ভাজা বা কালিয়া - সব রান্নায় সুস্বাদু। পুষ্টিকর ও তাজা। প্রতিদিন সকালে তাজা কাটিং।",
+    "regularPrice": 213,
+    "salePrice": 192,
+    "stockQuantity": 76,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904665/tuna1_ywckbl.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904665/tuna1_ywckbl.webp",
+        "alt": "টুনা মাছ",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904665/tuna1_ywckbl.webp",
+        "alt": "টুনা মাছ",
+        "order": 1
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "সামুদ্রিক",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 213,
+        "salePrice": 192,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 410,
+        "salePrice": 369,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 607,
+        "salePrice": 546,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "ঝোল",
+        "ভাজা",
+        "কালিয়া"
+      ],
+      "processingTimeMins": 45,
+      "cookDifficulty": "সহজ",
+      "texture": "নরম",
+      "fatContent": "মাঝারি",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "টুনা",
+      "তাজা মাছ",
+      "চাষের মাছ",
+      "বাঙালি প্রিয়",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Tuna"
+      },
+      {
+        "key": "উৎস",
+        "value": "চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "স্ট্যান্ডার্ড"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.5,
+      "count": 112
+    },
+    "seoTitle": "তাজা টুনা মাছ (1.5-2 কেজি) | ঝোল ও ভাজার জন্য",
+    "seoDesc": "টুনা মাছ, ঝোল বা ভাজার জন্য পারফেক্ট। সকালে তাজা কাটিং।"
+  },
+  {
+    "title": "পাঙ্গাস (3-5 সাইজ)",
+    "slug": "pangas-2-2.5kg-choto",
+    "sku": "FP-PANG-003",
+    "shortDesc": "পাঙ্গাস মাছ (2-2.5 কেজি), ছোট কাটিং। ভাজা বা ঝোলের জন্য পারফেক্ট।",
+    "description": "2-2.5 কেজি সাইজের পাঙ্গাস মাছ, ছোট কাটিং সাইজ (প্রতি পিস 80-120 গ্রাম)। ভাজা মাছ বা ঝোলের জন্য আদর্শ সাইজ। দ্রুত রান্না হয় এবং মচমচে ভাজা যায়।",
+    "regularPrice": 187,
+    "salePrice": 165,
+    "stockQuantity": 104,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904651/pangas3-1_fyzxmz.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904651/pangas3-1_fyzxmz.webp",
+        "alt": "পাঙ্গাস",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904651/pangas3-2_rfkktp.webp",
+        "alt": "পাঙ্গাস",
+        "order": 1
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904651/pangas3-3_gxmj1n.webp",
+        "alt": "পাঙ্গাস",
+        "order": 2
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904653/pnagas3-4_gl6thi.webp",
+        "alt": "পাঙ্গাস",
+        "order": 3
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "পাঙ্গাস",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 187,
+        "salePrice": 165,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 360,
+        "salePrice": 317,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 533,
+        "salePrice": 469,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "ভাজা",
+        "ঝোল"
+      ],
+      "processingTimeMins": 40,
+      "cookDifficulty": "সহজ",
+      "texture": "নরম",
+      "fatContent": "মাঝারি",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "পাঙ্গাস",
+      "তাজা মাছ",
+      "ছোট কাটিং",
+      "ভাজা মাছ",
+      "চাষের মাছ",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Pangas"
+      },
+      {
+        "key": "উৎস",
+        "value": "চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "স্ট্যান্ডার্ড"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.5,
+      "count": 76
+    },
+    "seoTitle": "পাঙ্গাস মাছ ছোট কাটিং | ভাজা মাছের জন্য আদর্শ",
+    "seoDesc": "ছোট সাইজের পাঙ্গাস মাছ কাটিং, ভাজা বা ঝোলের জন্য পারফেক্ট।"
+  },
+  {
+    "title": "কই মাছ (3-5 সাইজ)",
+    "slug": "koi-2-2.5kg-sadharan",
+    "sku": "FP-KOI-001",
+    "shortDesc": "তাজা কই মাছ (2-2.5 কেজি), সাধারণ কাটিং। কম হাড় ও সুস্বাদু।",
+    "description": "2-2.5 কেজি সাইজের প্রিমিয়াম কই মাছ, সাধারণ কাটিং সাইজ। কম হাড় ও অসাধারণ স্বাদ। ঝোল, কারি বা ভাজা - সব রান্নায় পারফেক্ট।",
+    "regularPrice": 354,
+    "salePrice": 336,
+    "stockQuantity": 40,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904639/koi1_zalnbz.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904639/koi1_zalnbz.webp",
+        "alt": "কই মাছ",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904641/koi2_dgqs5h.webp",
+        "alt": "কই মাছ",
+        "order": 1
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904642/koi3_b4kvak.webp",
+        "alt": "কই মাছ",
+        "order": 2
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904642/koi4_tpck29.webp",
+        "alt": "কই মাছ",
+        "order": 3
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "দেশি জিয়ল",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 354,
+        "salePrice": 336,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 680,
+        "salePrice": 646,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 1006,
+        "salePrice": 956,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "নদীতে চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "ঝোল",
+        "কারি",
+        "ভাজা",
+        "কালিয়া"
+      ],
+      "processingTimeMins": 50,
+      "cookDifficulty": "সহজ",
+      "texture": "শক্ত",
+      "fatContent": "মাঝারি",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "কই",
+      "তাজা মাছ",
+      "প্রিমিয়াম",
+      "নদীর মাছ",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Koi"
+      },
+      {
+        "key": "উৎস",
+        "value": "নদীতে চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "প্রিমিয়াম"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.9,
+      "count": 223
+    },
+    "seoTitle": "প্রিমিয়াম কই মাছ (2-2.5 কেজি) | কম হাড় ও সুস্বাদু",
+    "seoDesc": "তাজা কই মাছ, কম হাড় ও অসাধারণ স্বাদ। সকালে তাজা কাটিং।"
+  },
+  {
+    "title": "কাতলা (3-5 সাইজ)",
+    "slug": "katla-2.5-3kg-sadharan",
+    "sku": "FP-KATLA-001",
+    "shortDesc": "তাজা কাতলা মাছ (2.5-3 কেজি), সাধারণ কাটিং। মাথা ও পেট অংশ বিশেষ স্বাদের।",
+    "description": "2.5-3 কেজি সাইজের প্রিমিয়াম কাতলা মাছ, সাধারণ কাটিং সাইজ। মাথা ও পেট অংশ বিশেষ স্বাদের জন্য বিখ্যাত। ঝোল ও কালিয়ার জন্য সেরা।",
+    "regularPrice": 270,
+    "salePrice": 249,
+    "stockQuantity": 52,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904631/72_pklv2g.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904631/72_pklv2g.webp",
+        "alt": "কাতলা",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904631/72_pklv2g.webp",
+        "alt": "কাতলা",
+        "order": 1
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "রুই-কাতলা",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 270,
+        "salePrice": 249,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 520,
+        "salePrice": 478,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 770,
+        "salePrice": 707,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "ঝোল",
+        "কালিয়া",
+        "ভাজা"
+      ],
+      "processingTimeMins": 50,
+      "cookDifficulty": "মাঝারি",
+      "texture": "নরম",
+      "fatContent": "বেশি চর্বিযুক্ত",
+      "smellIntensity": "সাধারণ গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "কাতলা",
+      "তাজা মাছ",
+      "প্রিমিয়াম",
+      "বাঙালি প্রিয়",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Katla"
+      },
+      {
+        "key": "উৎস",
+        "value": "চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "প্রিমিয়াম"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.9,
+      "count": 267
+    },
+    "seoTitle": "তাজা কাতলা মাছ (2.5-3 কেজি) | প্রিমিয়াম কোয়ালিটি",
+    "seoDesc": "প্রিমিয়াম কাতলা মাছ, মাথা ও পেট অংশ বিশেষ স্বাদের। সকালে তাজা কাটিং।"
+  },
+  {
+    "title": "পোয়া (3-5 সাইজ)",
+    "slug": "poa-1.5-2kg-choto",
+    "sku": "FP-POA-002",
+    "shortDesc": "পোয়া মাছ (1.5-2 কেজি), ছোট কাটিং। ভাজার জন্য পারফেক্ট।",
+    "description": "1.5-2 কেজি সাইজের পোয়া মাছ, ছোট কাটিং সাইজ (প্রতি পিস 80-120 গ্রাম)। ভাজা মাছের জন্য আদর্শ সাইজ।",
+    "regularPrice": 185,
+    "salePrice": 161,
+    "stockQuantity": 96,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904654/poa4_msmq2m.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904654/poa4_msmq2m.webp",
+        "alt": "পোয়া",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904654/poa5_ajsrvl.webp",
+        "alt": "পোয়া",
+        "order": 1
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "সামুদ্রিক",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 185,
+        "salePrice": 161,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 355,
+        "salePrice": 309,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 525,
+        "salePrice": 457,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "ভাজা",
+        "ঝোল"
+      ],
+      "processingTimeMins": 40,
+      "cookDifficulty": "সহজ",
+      "texture": "নরম",
+      "fatContent": "মাঝারি",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "পোয়া",
+      "তাজা মাছ",
+      "ছোট কাটিং",
+      "ভাজা মাছ",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Poa"
+      },
+      {
+        "key": "উৎস",
+        "value": "চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "স্ট্যান্ডার্ড"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.6,
+      "count": 89
+    },
+    "seoTitle": "পোয়া মাছ ছোট কাটিং (1.5-2 কেজি) | ভাজার জন্য",
+    "seoDesc": "ছোট কাটিং পোয়া মাছ, ভাজা মাছের জন্য পারফেক্ট সাইজ।"
+  },
+  {
+    "title": "টাইটকানি (3-5 সাইজ)",
+    "slug": "taitkani-1.5-2kg-boro",
+    "sku": "FP-TAITKANI-002",
+    "shortDesc": "টাইটকানি মাছ (1.5-2 কেজি), বড় কাটিং সাইজ। গ্রিল বা বেকিংয়ের জন্য আদর্শ।",
+    "description": "1.5-2 কেজি সাইজের টাইটকানি মাছ, বড় কাটিং সাইজ (প্রতি পিস 250-350 গ্রাম)। গ্রিল, বেকিং বা কারির জন্য পারফেক্ট। কম ফ্যাট ও উচ্চ প্রোটিন সমৃদ্ধ।",
+    "regularPrice": 226,
+    "salePrice": 204,
+    "stockQuantity": 72,
+    "thumbnail": "https://res.cloudinary.com/tanjumart/image/upload/v1766904658/taitkani1_kig4pe.webp",
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904658/taitkani1_kig4pe.webp",
+        "alt": "টাইটকানি",
+        "order": 0
+      },
+      {
+        "url": "https://res.cloudinary.com/tanjumart/image/upload/v1766904658/taitkani2_akqtz7.webp",
+        "alt": "টাইটকানি",
+        "order": 1
+      }
+    ],
+    "status": "published",
+    "productType": "ready_fish",
+    "subCategory": "সামুদ্রিক",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কাটা ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 226,
+        "salePrice": 204,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 435,
+        "salePrice": 392,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১.৫ কেজি প্যাক",
+        "weightGrams": 1500,
+        "regularPrice": 644,
+        "salePrice": 580,
+        "stockQuantity": 15
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "cuttingSize",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "সাধারণ",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক্সট্রা বড়",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "এক পিছের সাইজ",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "headCut",
+        "label": "মাথা কাটিং",
+        "required": false,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আস্ত মাথা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "2 টুকরা",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "1 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "4 টুকরা",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "আঁশ ও পেট পরিষ্কার (স্ট্যান্ডার্ড)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চামড়া ছাড়ানো",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "ম্যারিনেট অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "হলুদ-লবণ মাখানো রেডি",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "চাষের",
+      "packagingType": "Poly Bag",
+      "shelfLifeDays": 1,
+      "netWeightNote": "কাটা ও পরিষ্কার করার পর সাধারণত ৭৫–৮২% নিট ওজন থাকে।",
+      "storageInstruction": "ফ্রিজে 0-4°সে তাপমাত্রায় সংরক্ষণ করুন।",
+      "suitableFor": [
+        "গ্রিল",
+        "বেকিং",
+        "কারি"
+      ],
+      "processingTimeMins": 45,
+      "cookDifficulty": "সহজ",
+      "texture": "নরম",
+      "fatContent": "চর্বি কম",
+      "smellIntensity": "স্বল্প গন্ধ"
+    },
+    "pairedSlugs": [
+      "alu-potol-jhol-pack",
+      "onion-chili-ginger-mix-pack",
+      "palong-shak-ready-pack"
+    ],
+    "tags": [
+      "টাইটকানি",
+      "তাজা মাছ",
+      "বড় কাটিং",
+      "উচ্চ প্রোটিন",
+      "ready-fish",
+      "fishpoint"
+    ],
+    "features": [
+      "প্রতিদিন সকালে তাজা সংগ্রহ ও কাটিং",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো ফরমালিন বা কেমিক্যাল নেই",
+      "ফুড-গ্রেড প্যাকিং ও সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "মাছের ধরন",
+        "value": "Titakani"
+      },
+      {
+        "key": "উৎস",
+        "value": "চাষের"
+      },
+      {
+        "key": "মান",
+        "value": "প্রিমিয়াম"
+      },
+      {
+        "key": "প্যাকেজিং",
+        "value": "Poly Bag"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.7,
+      "count": 123
+    },
+    "seoTitle": "টাইটকানি মাছ বড় কাটিং (1.5-2 কেজি) | গ্রিল ও বেকিংয়ের জন্য",
+    "seoDesc": "বড় কাটিং টাইটকানি মাছ, গ্রিল বা বেকিংয়ের জন্য আদর্শ। উচ্চ প্রোটিন সমৃদ্ধ।"
+  }
+]

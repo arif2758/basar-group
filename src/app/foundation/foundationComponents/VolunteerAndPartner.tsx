@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const partners = [
   { name: "বাংলাদেশ রেড ক্রিসেন্ট সোসাইটি", type: "জরুরি দুর্যোগ পার্টনার", logo: "🏥" },
-  { name: "মাদারীপুর যুব উন্নয়ন অধিদপ্তর", type: "দক্ষতা ও যুব প্রশিক্ষণ", logo: "🎓" },
+  { name: "শ্রীনগর যুব উন্নয়ন সহায়তা", type: "দক্ষতা ও যুব প্রশিক্ষণ", logo: "🎓" },
   { name: "বাছার সুপার শপ", type: "খাদ্য ও লজিস্টিক সহায়তা", logo: "🛒" },
   { name: "বাছার আইটি পার্ক", type: "ফ্রি কম্পিউটার ও স্কিল ট্রেনিং", logo: "💻" },
   { name: "বাছার পাঠাগার ও গবেষণা কেন্দ্র", type: "শিক্ষা ও সাহিত্য বিকাশ", logo: "📚" },
@@ -31,7 +31,7 @@ function VolunteerAndPartner() {
   const [bloodName, setBloodName] = useState("");
   const [bloodGroup, setBloodGroup] = useState("A+");
   const [bloodPhone, setBloodPhone] = useState("");
-  const [bloodDistrict, setBloodDistrict] = useState("মাদারীপুর");
+  const [bloodDistrict, setBloodDistrict] = useState("মুন্সীগঞ্জ");
   const [lastDonationDate, setLastDonationDate] = useState("");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -282,7 +282,7 @@ function VolunteerAndPartner() {
                           required
                           value={bloodDistrict}
                           onChange={(e) => setBloodDistrict(e.target.value)}
-                          placeholder="উদা: মাদারীপুর সদর"
+                          placeholder="উদা: উত্তর বালাশুর, শ্রীনগর"
                           className="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-[#303030] bg-slate-50 dark:bg-[#141414] text-slate-900 dark:text-white text-xs focus:outline-none focus:border-rose-500"
                         />
                       </div>

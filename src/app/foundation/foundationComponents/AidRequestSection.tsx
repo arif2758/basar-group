@@ -255,7 +255,7 @@ export default function AidRequestSection() {
                       required
                       value={applicantLocation}
                       onChange={(e) => setApplicantLocation(e.target.value)}
-                      placeholder="উদা: শিবচর, মাদারীপুর"
+                      placeholder="উদা: উত্তর বালাশুর, শ্রীনগর, মুন্সীগঞ্জ"
                       className="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-[#303030] bg-slate-50 dark:bg-[#141414] text-slate-900 dark:text-white text-xs focus:outline-none focus:border-emerald-500"
                     />
                   </div>

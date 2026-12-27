@@ -1,538 +1,188 @@
 "use client";
-import React, { useState, useRef } from "react";
-import { gsap, useGSAP, ScrollTrigger } from "@/utils/mockGsap";
-import { IconType } from "react-icons";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+
+import React from "react";
+import Link from "next/link";
 import {
-  FiBook,
-  FiHeart,
-  FiShoppingBag,
-  FiMonitor,
-  FiArrowRight,
-  FiUsers,
-  FiTrendingUp,
-} from "react-icons/fi";
+  ShoppingBag,
+  Monitor,
+  BookOpen,
+  Heart,
+  ArrowRight,
+  CornerRightDown,
+  TrendingUp,
+  HandHeart,
+  ChevronRight,
+  RefreshCw,
+} from "lucide-react";
 
-gsap.registerPlugin(ScrollTrigger);
+const INCOME_UNITS = [
+  {
+    name: "বাছার সুপার শপ",
+    desc: "রেডি-টু-কুক ফিশ, কম্বো ও শাক-সবজি",
+    href: "/super-shop",
+    icon: ShoppingBag,
+    iconClass:
+      "bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 border-amber-200/80 dark:border-amber-800/50",
+  },
+  {
+    name: "বাছার আইটি পার্ক",
+    desc: "প্রযুক্তি প্রশিক্ষণ ও ডিজিটাল সেবা",
+    href: "/it-park",
+    icon: Monitor,
+    iconClass:
+      "bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 border-purple-200/80 dark:border-purple-800/50",
+  },
+];
 
-interface FlowStep {
-  id: string;
-  icon: IconType;
-  title: string;
-  description: string;
-  color: string;
-  example: string;
-}
+const IMPACT_UNITS = [
+  {
+    name: "বাছার গ্রন্থাগার",
+    desc: "সবার জন্য উন্মুক্ত বই ও পাঠাগার",
+    href: "/granthagar",
+    icon: BookOpen,
+    iconClass:
+      "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border-emerald-200/80 dark:border-emerald-800/50",
+  },
+  {
+    name: "বাছার ফাউন্ডেশন",
+    desc: "শিক্ষা, খাদ্য ও চিকিৎসা সহায়তা",
+    href: "/foundation",
+    icon: Heart,
+    iconClass:
+      "bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 border-sky-200/80 dark:border-sky-800/50",
+  },
+];
 
-interface Outcome {
-  icon: IconType;
-  label: string;
-  description: string;
-  color: string;
-}
-
-const SystemFlow = () => {
-  const [activeStep, setActiveStep] = useState<string | null>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const flowRef = useRef<HTMLDivElement>(null);
-  const mobileFlowRef = useRef<HTMLDivElement>(null);
-  const outcomesRef = useRef<HTMLDivElement>(null);
-
-  useScrollAnimation();
-  useGSAP(
-    () => {
-      // Header Animation
-      gsap.fromTo(
-        headerRef.current,
-        {
-          opacity: 0,
-          y: 60,
-          scale: 0.9,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 1.2,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: headerRef.current,
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Desktop Flow Animation
-      const flowSteps = flowRef.current?.querySelectorAll(".flow-step");
-      flowSteps?.forEach((step, index) => {
-        gsap.fromTo(
-          step,
-          {
-            opacity: 0,
-            y: 80,
-            scale: 0.8,
-            rotationY: 20,
-          },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            rotationY: 0,
-            duration: 1,
-            delay: index * 0.2,
-            ease: "back.out(1.7)",
-            scrollTrigger: {
-              trigger: flowRef.current,
-              start: "top 80%",
-              toggleActions: "play none none reverse",
-            },
-          }
-        );
-      });
-
-      // Example Cards Animation
-      const exampleCards = flowRef.current?.querySelectorAll(".example-card");
-      exampleCards?.forEach((card, index) => {
-        gsap.fromTo(
-          card,
-          {
-            opacity: 0,
-            y: 40,
-            scale: 0.9,
-          },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.8,
-            delay: index * 0.1 + 0.5,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: flowRef.current,
-              start: "top 70%",
-              toggleActions: "play none none reverse",
-            },
-          }
-        );
-      });
-
-      // Mobile Flow Animation
-      const mobileSteps =
-        mobileFlowRef.current?.querySelectorAll(".mobile-step");
-      mobileSteps?.forEach((step, index) => {
-        gsap.fromTo(
-          step,
-          {
-            opacity: 0,
-            x: -100,
-            rotationY: 15,
-          },
-          {
-            opacity: 1,
-            x: 0,
-            rotationY: 0,
-            duration: 0.8,
-            delay: index * 0.2,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: mobileFlowRef.current,
-              start: "top 80%",
-              toggleActions: "play none none reverse",
-            },
-          }
-        );
-      });
-
-      // Mobile Arrows Animation
-      const mobileArrows =
-        mobileFlowRef.current?.querySelectorAll(".mobile-arrow");
-      mobileArrows?.forEach((arrow, index) => {
-        gsap.fromTo(
-          arrow,
-          {
-            opacity: 0,
-            scale: 0.5,
-            rotation: 180,
-          },
-          {
-            opacity: 1,
-            scale: 1,
-            rotation: 90,
-            duration: 0.6,
-            delay: index * 0.2 + 0.3,
-            ease: "back.out(1.7)",
-            scrollTrigger: {
-              trigger: mobileFlowRef.current,
-              start: "top 80%",
-              toggleActions: "play none none reverse",
-            },
-          }
-        );
-      });
-
-      // Outcomes Section Animation
-      gsap.fromTo(
-        outcomesRef.current,
-        {
-          opacity: 0,
-          y: 60,
-          scale: 0.95,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: outcomesRef.current,
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Outcome Cards Animation
-      const outcomeCards =
-        outcomesRef.current?.querySelectorAll(".outcome-card");
-      outcomeCards?.forEach((card, index) => {
-        gsap.fromTo(
-          card,
-          {
-            opacity: 0,
-            y: 50,
-            scale: 0.8,
-            rotation: 5,
-          },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            rotation: 0,
-            duration: 0.8,
-            delay: index * 0.15,
-            ease: "back.out(1.7)",
-            scrollTrigger: {
-              trigger: outcomesRef.current,
-              start: "top 80%",
-              toggleActions: "play none none reverse",
-            },
-          }
-        );
-      });
-
-      // Flow Step Circles Hover Animation
-      const stepCircles = flowRef.current?.querySelectorAll(".step-circle");
-      stepCircles?.forEach((circle) => {
-        const circleElement = circle as HTMLElement;
-        circleElement.addEventListener("mouseenter", () => {
-          gsap.to(circleElement, {
-            scale: 1.15,
-            y: -10,
-            rotation: 360,
-            duration: 0.4,
-            ease: "power2.out",
-          });
-        });
-
-        circleElement.addEventListener("mouseleave", () => {
-          gsap.to(circleElement, {
-            scale: 1,
-            y: 0,
-            rotation: 0,
-            duration: 0.4,
-            ease: "power2.out",
-          });
-        });
-      });
-
-      // Example Cards Hover Animation
-      const exampleCards2 = flowRef.current?.querySelectorAll(".example-card");
-      exampleCards2?.forEach((card) => {
-        const cardElement = card as HTMLElement;
-        cardElement.addEventListener("mouseenter", () => {
-          gsap.to(cardElement, {
-            scale: 1.05,
-            y: -5,
-            duration: 0.3,
-            ease: "power2.out",
-          });
-        });
-
-        cardElement.addEventListener("mouseleave", () => {
-          gsap.to(cardElement, {
-            scale: 1,
-            y: 0,
-            duration: 0.3,
-            ease: "power2.out",
-          });
-        });
-      });
-
-      // Outcome Cards Hover Animation
-      const outcomeCards2 =
-        outcomesRef.current?.querySelectorAll(".outcome-card");
-      outcomeCards2?.forEach((card) => {
-        const cardElement = card as HTMLElement;
-        cardElement.addEventListener("mouseenter", () => {
-          gsap.to(cardElement, {
-            scale: 1.05,
-            y: -8,
-            duration: 0.3,
-            ease: "power2.out",
-          });
-        });
-
-        cardElement.addEventListener("mouseleave", () => {
-          gsap.to(cardElement, {
-            scale: 1,
-            y: 0,
-            duration: 0.3,
-            ease: "power2.out",
-          });
-        });
-      });
-
-      // Continuous floating animation for icons
-      const icons = containerRef.current?.querySelectorAll(".floating-icon");
-      icons?.forEach((icon, index) => {
-        gsap.to(icon, {
-          y: -10,
-          duration: 2 + index * 0.3,
-          repeat: -1,
-          yoyo: true,
-          ease: "power2.inOut",
-          delay: index * 0.2,
-        });
-      });
-    },
-    { scope: containerRef }
-  );
-
-  const flowSteps: FlowStep[] = [
-    {
-      id: "library",
-      icon: FiBook,
-      title: "শিক্ষা (Education)",
-      description: "মানসম্মত রিসোর্সের সহজলভ্যতার মাধ্যমেই শিক্ষার সূচনা",
-      color: "#0B6E4F",
-      example: "শিক্ষার্থীরা ডিজিটাল রিসোর্স ও বই পড়ার সুবিধা পায়",
-    },
-    {
-      id: "foundation",
-      icon: FiHeart,
-      title: "সহায়তা (Support)",
-      description: "Scholarship ও সার্বিক সহায়তা অব্যাহত অগ্রগতি নিশ্চিত করে",
-      color: "#2B6CB0",
-      example: "Scholarship এবং স্বাস্থ্যসেবা সহায়তা লাভ করে",
-    },
-    {
-      id: "it-park",
-      icon: FiMonitor,
-      title: "দক্ষতা (Skills)",
-      description: "Technology প্রশিক্ষণ তৈরি করে কাজের উপযোগী পেশাজীবী",
-      color: "#8B5CF6",
-      example: "Web Development ও Digital Marketing শেখে",
-    },
-    {
-      id: "super-shop",
-      icon: FiShoppingBag,
-      title: "উদ্যোগ (Enterprise)",
-      description: "স্থানীয় বাণিজ্যের মাধ্যমে অর্থনৈতিক সুযোগ সৃষ্টি",
-      color: "#FFB84D",
-      example: "Freelancing শুরু করে অথবা Super Shop-এ যুক্ত হয়",
-    },
-  ];
-
-  const outcomes: Outcome[] = [
-    {
-      icon: FiUsers,
-      label: "কমিউনিটি প্রবৃদ্ধি",
-      description: "শক্তিশালী স্থানীয় নেটওয়ার্ক",
-      color: "#0B6E4F",
-    },
-    {
-      icon: FiTrendingUp,
-      label: "অর্থনৈতিক প্রভাব",
-      description: "টেকসই আয় বৃদ্ধি",
-      color: "#2B6CB0",
-    },
-    {
-      icon: FiHeart,
-      label: "সামাজিক উন্নয়ন",
-      description: "উন্নত জীবনমান",
-      color: "#8B5CF6",
-    },
-  ];
-
+export default function SystemFlow() {
   return (
     <section
-      ref={containerRef}
       id="system-flow"
-      className="py-20 bg-white dark:bg-[#070b14] transition-colors duration-200"
+      className="py-10 sm:py-14 bg-slate-50/70 dark:bg-[#0b101d] border-y border-slate-200/70 dark:border-slate-800/60 transition-colors duration-200"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div ref={headerRef} className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-poppins font-bold text-slate-900 dark:text-white mb-4 tracking-tight">
-            কীভাবে সবকিছু সংযুক্ত
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight mb-1.5">
+            আমাদের স্বপ্নের স্বনির্ভর চক্র
           </h2>
-          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-            একটি সমন্বিত ব্যবস্থা যেখানে শিক্ষা ক্ষমতায়ন এনে দেয়, দক্ষতা কাজের সুযোগ সৃষ্টি করে এবং বাণিজ্য কমিউনিটির উন্নয়নকে টেকসই করে।
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
+            যে ডিপার্টমেন্টে আপনি কেনাকাটা করেন বা শেখেন, তার সুফল ফিরে যায় এলাকার মানুষের কল্যাণে।
           </p>
         </div>
 
-        {/* Interactive Flow Diagram */}
-        <div className="relative mb-16">
-          {/* Desktop / Tablet Flow */}
-          <div ref={flowRef} className="hidden md:block">
-            {/* Step Circles */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 items-start relative mb-8">
-              {flowSteps.map((step) => {
-                const IconComponent = step.icon;
-                const isActive = activeStep === step.id;
-
-                return (
-                  <div
-                    key={step.id}
-                    className="flow-step flex flex-col items-center"
-                  >
-                    {/* Circle */}
-                    <div
-                      className={`step-circle relative w-20 h-20 lg:w-22 lg:h-22 rounded-full border-2 flex items-center justify-center cursor-pointer transition-all duration-300 ${
-                        isActive
-                          ? "bg-white dark:bg-[#1f1f1f] shadow-lg scale-105"
-                          : "bg-slate-50 dark:bg-[#141414] shadow-sm hover:shadow-md"
-                      }`}
-                      style={{
-                        borderColor: step.color,
-                      }}
-                      onMouseEnter={() => setActiveStep(step.id)}
-                      onMouseLeave={() => setActiveStep(null)}
-                    >
-                      <IconComponent
-                        className="floating-icon w-7 h-7 lg:w-8 lg:h-8 transition-colors duration-200"
-                        style={{ color: step.color }}
-                      />
-                    </div>
-
-                    {/* Title + Desc */}
-                    <div className="mt-4 text-center px-2">
-                      <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-1.5">
-                        {step.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                        {step.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+        {/* 2-Pillar Flow: Income -> Impact */}
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-3 md:gap-4 items-stretch">
+          {/* Left: Income Engine */}
+          <div className="bg-white dark:bg-[#141414] border border-emerald-200/90 dark:border-emerald-900/60 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col">
+            <div className="flex items-center justify-between gap-2 mb-3.5">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                  <TrendingUp className="w-4 h-4" />
+                </span>
+                <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+                  শক্তির উৎস
+                </h3>
+              </div>
+              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/50 whitespace-nowrap shrink-0">
+                স্বাবলম্বী
+              </span>
             </div>
 
-            {/* Example Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-              {flowSteps.map((step) => (
-                <div
-                  key={step.id}
-                  className="example-card p-4 rounded-xl border border-slate-200 dark:border-[#303030] bg-slate-50 dark:bg-[#141414] text-center transition-all duration-200 shadow-[0_1px_2px_0_rgba(0,0,0,0.03)] hover:shadow-[0_6px_16px_0_rgba(0,0,0,0.08)]"
+            <div className="space-y-2">
+              {INCOME_UNITS.map(({ name, desc, href, icon: Icon, iconClass }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="group flex items-center gap-3 p-2.5 sm:p-3 rounded-xl bg-slate-50/80 dark:bg-[#1b1b1b] border border-slate-200/70 dark:border-[#2a2a2a] hover:border-emerald-400 dark:hover:border-emerald-700 transition-all"
                 >
-                  <p
-                    className="text-xs sm:text-sm font-medium"
-                    style={{ color: step.color }}
+                  <span
+                    className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 ${iconClass}`}
                   >
-                    {step.example}
-                  </p>
-                </div>
+                    <Icon className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-tight truncate">
+                      {name}
+                    </p>
+                    <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                      {desc}
+                    </p>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+                </Link>
               ))}
             </div>
           </div>
 
-          {/* Mobile Flow */}
-          <div ref={mobileFlowRef} className="md:hidden space-y-6">
-            {flowSteps.map((step, index) => {
-              const IconComponent = step.icon;
+          {/* Center Connector — Simple & Consistent */}
+          <div className="flex items-center justify-center py-0.5 md:py-0">
+            {/* Mobile: Clean Pill + Right-Down Corner Arrow */}
+            <div className="md:hidden inline-flex items-center gap-1.5 pb-1">
+              <span className="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold whitespace-nowrap shadow-sm">
+                সবটুকু ফিরে যায় সেবায়
+              </span>
+              <CornerRightDown
+                aria-hidden="true"
+                className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 translate-y-2.5"
+                strokeWidth={2.5}
+              />
+            </div>
 
-              return (
-                <div key={step.id} className="flex flex-col space-y-3">
-                  <div className="mobile-step flex items-start space-x-4 p-4 rounded-xl bg-slate-50 dark:bg-[#141414] border border-slate-200 dark:border-[#303030]">
-                    <div
-                      className="w-12 h-12 rounded-full border-2 flex items-center justify-center bg-white dark:bg-[#1f1f1f] shadow-sm shrink-0"
-                      style={{ borderColor: step.color }}
-                    >
-                      <IconComponent
-                        className="w-5 h-5"
-                        style={{ color: step.color }}
-                      />
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-1">
-                        {step.title}
-                      </h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">{step.description}</p>
-                      <div
-                        className="p-2.5 rounded-lg border border-slate-200 dark:border-[#303030] bg-white dark:bg-[#1f1f1f]"
-                      >
-                        <p
-                          className="text-xs font-medium"
-                          style={{ color: step.color }}
-                        >
-                          {step.example}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  {index < flowSteps.length - 1 && (
-                    <div className="flex justify-center">
-                      <FiArrowRight
-                        className="mobile-arrow w-4 h-4 rotate-90"
-                        style={{ color: step.color }}
-                      />
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+            {/* Desktop: Simple Green Circle Arrow */}
+            <div className="hidden md:flex items-center justify-center w-10 h-10 rounded-full bg-emerald-600 text-white shadow-sm">
+              <ArrowRight className="w-5 h-5 shrink-0" />
+            </div>
           </div>
-        </div>
 
-        {/* Outcomes */}
-        <div
-          ref={outcomesRef}
-          className="bg-slate-50 dark:bg-[#141414] rounded-2xl border border-slate-200 dark:border-[#303030] shadow-[0_1px_2px_0_rgba(0,0,0,0.03)] p-6 sm:p-8"
-        >
-          <h3 className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white text-center mb-6 tracking-tight">
-            সম্মিলিত প্রভাব
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-            {outcomes.map((outcome, index) => {
-              const IconComponent = outcome.icon;
+          {/* Right: Social Impact / Spending */}
+          <div className="bg-white dark:bg-[#141414] border border-sky-200/90 dark:border-sky-900/60 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col">
+            <div className="flex items-center justify-between gap-2 mb-3.5">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-7 h-7 rounded-lg bg-[#1677ff] text-white flex items-center justify-center shrink-0">
+                  <HandHeart className="w-4 h-4" />
+                </span>
+                <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+                  সমাজের কল্যাণে
+                </h3>
+              </div>
+              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/50 whitespace-nowrap shrink-0">
+                মানবসেবা
+              </span>
+            </div>
 
-              return (
-                <div
-                  key={index}
-                  className="outcome-card text-center p-6 rounded-xl bg-white dark:bg-[#1a1a1a] shadow-sm hover:shadow-md transition-all duration-200"
+            <div className="space-y-2">
+              {IMPACT_UNITS.map(({ name, desc, href, icon: Icon, iconClass }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="group flex items-center gap-3 p-2.5 sm:p-3 rounded-xl bg-slate-50/80 dark:bg-[#1b1b1b] border border-slate-200/70 dark:border-[#2a2a2a] hover:border-sky-400 dark:hover:border-sky-700 transition-all"
                 >
-                  <div
-                    className="w-11 h-11 rounded-full flex items-center justify-center mx-auto mb-3.5 shadow-sm"
-                    style={{ backgroundColor: outcome.color }}
+                  <span
+                    className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 ${iconClass}`}
                   >
-                    <IconComponent className="floating-icon w-5 h-5 text-white" />
+                    <Icon className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-tight truncate">
+                      {name}
+                    </p>
+                    <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                      {desc}
+                    </p>
                   </div>
-                  <h4 className="text-base font-semibold text-slate-900 dark:text-white mb-1.5">
-                    {outcome.label}
-                  </h4>
-                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">{outcome.description}</p>
-                </div>
-              );
-            })}
+                  <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-sky-600 dark:group-hover:text-sky-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
+
+        {/* Bottom 1-line summary */}
+        <p className="mt-4 text-center text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+          <RefreshCw className="inline-block w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 mr-1.5 -mt-0.5" />
+          <span className="font-semibold text-slate-800 dark:text-slate-200">স্বনির্ভর পথচলা:</span>{" "}
+          আপনার আস্থাই আমাদের মূল শক্তি—সুপার শপ ও আইটি পার্কের অগ্রগতিতেই গ্রন্থাগার ও ফাউন্ডেশন এগিয়ে চলে।
+        </p>
       </div>
     </section>
   );
-};
-
-export default SystemFlow;
+}

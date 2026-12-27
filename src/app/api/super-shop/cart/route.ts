@@ -1,5 +1,5 @@
-// src/app/api/cart/route.ts
 import { NextResponse } from "next/server";
+import mongoose from "mongoose";
 import { auth } from "@/auth";
 import { dbConnect } from "@/lib/db";
 import Cart from "@/models/Cart";
@@ -7,11 +7,11 @@ import Product from "@/models/Product";
 import Category from "@/models/Category";
 import { cookies } from "next/headers";
 import type { ICart, IPopulatedCartItem } from "@/types/cart";
-import type { IProduct } from "@/types/product";
+import type { IPrepSelection, IProduct } from "@/types/product";
+import { isPerishableType, resolveItemPricing } from "@/lib/readyToCookUtils";
 
 export const dynamic = "force-dynamic";
 
-// Populate এর পর items এর টাইপ
 type PopulatedCart = Omit<ICart, "items"> & {
   items: Array<{
     product: Pick<
@@ -25,12 +25,22 @@ type PopulatedCart = Omit<ICart, "items"> & {
       | "stockQuantity"
       | "status"
       | "category"
+      | "weight"
+      | "productType"
+      | "unitLabel"
+      | "prepBadge"
+      | "packOptions"
+      | "prepGroups"
     >;
     itemQuantity: number;
     addedAt: Date;
     variant?: string;
     color?: string;
     size?: string;
+    optionHash?: string;
+    packLabel?: string;
+    packWeightGrams?: number;
+    prepSelections?: IPrepSelection[];
   }>;
 };
 
@@ -42,21 +52,27 @@ export async function GET() {
 
     let query = {};
 
-    if (session?.user?.id) {
+    if (session?.user?.id && mongoose.Types.ObjectId.isValid(session.user.id)) {
       query = { user: session.user.id };
     } else {
       const guestSessionId = cookieStore.get("cart_session_id")?.value;
-      if (!guestSessionId) return NextResponse.json({ items: [], total: 0 });
+      if (!guestSessionId) {
+        return NextResponse.json({
+          items: [],
+          total: 0,
+          hasPerishableItems: false,
+          totalWeightGrams: 0,
+        });
+      }
       query = { sessionId: guestSessionId };
     }
 
-    // ✅ ফিক্স: Generic টাইপ দিয়ে lean
     const cart = await Cart.findOne(query)
       .populate({
         path: "items.product",
         model: Product,
         select:
-          "title slug thumbnail regularPrice salePrice stockQuantity status category",
+          "title slug thumbnail regularPrice salePrice stockQuantity status category weight productType unitLabel prepBadge packOptions prepGroups",
         populate: {
           path: "category",
           model: Category,
@@ -65,15 +81,24 @@ export async function GET() {
       })
       .lean<PopulatedCart>();
 
-    if (!cart || !cart.items) return NextResponse.json({ items: [], total: 0 });
+    if (!cart || !cart.items) {
+      return NextResponse.json({
+        items: [],
+        total: 0,
+        hasPerishableItems: false,
+        totalWeightGrams: 0,
+      });
+    }
 
-    // ✅ ফিক্স: প্রপার টাইপিং
     const items: IPopulatedCartItem[] = cart.items
-      .filter((item) => item.product) // 🔥 IMPORTANT
+      .filter((item) => item.product)
       .map((item) => {
         const product = item.product!;
-
-        const price = product.salePrice ?? product.regularPrice;
+        const pricing = resolveItemPricing(
+          product,
+          item.packLabel,
+          item.prepSelections
+        );
 
         return {
           product: {
@@ -81,10 +106,15 @@ export async function GET() {
             title: product.title,
             slug: product.slug,
             thumbnail: product.thumbnail,
-            regularPrice: product.regularPrice,
-            salePrice: product.salePrice,
-            stockQuantity: product.stockQuantity,
+            regularPrice: pricing.regularPrice,
+            salePrice: pricing.salePrice,
+            stockQuantity: pricing.stockQuantity,
             status: product.status,
+            weight: pricing.weightGrams,
+            productType: product.productType,
+            unitLabel: product.unitLabel,
+            prepBadge: product.prepBadge,
+            packOptions: product.packOptions,
             category: product.category as { slug: string },
           },
           itemQuantity: item.itemQuantity,
@@ -92,14 +122,36 @@ export async function GET() {
           variant: item.variant,
           color: item.color,
           size: item.size,
-          subtotal: price * item.itemQuantity,
+          optionHash: item.optionHash,
+          packLabel: item.packLabel || pricing.pack?.label,
+          packWeightGrams: item.packWeightGrams || pricing.weightGrams,
+          prepSelections: pricing.validatedPrepSelections,
+          unitPrice: pricing.unitPrice,
+          weightGrams: pricing.weightGrams,
+          subtotal: pricing.unitPrice * item.itemQuantity,
         };
       });
-    const total = items.reduce((acc, item) => acc + item.subtotal, 0);
 
-    return NextResponse.json({ items, total });
+    const total = items.reduce((acc, item) => acc + item.subtotal, 0);
+    const totalWeightGrams = items.reduce(
+      (acc, item) => acc + (item.weightGrams || 500) * item.itemQuantity,
+      0
+    );
+    const hasPerishableItems = items.some((item) =>
+      isPerishableType(item.product.productType)
+    );
+
+    return NextResponse.json({
+      items,
+      total,
+      totalWeightGrams,
+      hasPerishableItems,
+    });
   } catch (error) {
     console.error("Cart Fetch Error:", error);
-    return NextResponse.json({ items: [], total: 0 }, { status: 500 });
+    return NextResponse.json(
+      { items: [], total: 0, hasPerishableItems: false, totalWeightGrams: 0 },
+      { status: 500 }
+    );
   }
 }

@@ -1,4 +1,3 @@
-// src/app/api/products/route.ts
 import { dbConnect } from "@/lib/db";
 import Product from "@/models/Product";
 import Category from "@/models/Category";
@@ -6,7 +5,6 @@ import type { IProduct } from "@/types/product";
 import type { ICategory } from "@/types/category";
 import { NextResponse } from "next/server";
 
-// টাইপ এরর ফিক্স করার জন্য Populated টাইপ
 type PopulatedProductDoc = Omit<IProduct, "category"> & {
   category: ICategory;
   _id: unknown;
@@ -17,14 +15,20 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
 
     const category = searchParams.get("category");
+    const productType = searchParams.get("productType");
+    const subCategory = searchParams.get("subCategory");
     const search = searchParams.get("search");
     const minPrice = searchParams.get("minPrice");
     const maxPrice = searchParams.get("maxPrice");
+    const sale = searchParams.get("sale");
     const sort = searchParams.get("sort");
 
     await dbConnect();
 
-    const query: Record<string, any> = { status: "published" };
+    const query: Record<string, unknown> = {
+      status: "published",
+      productType: { $in: ["ready_fish", "ready_veg", "combo_package"] },
+    };
 
     if (category) {
       const cat = await Category.findOne({ slug: category }).lean<{
@@ -33,29 +37,61 @@ export async function GET(request: Request) {
       if (cat) query.category = cat._id;
     }
 
+    if (productType) {
+      query.productType = productType;
+    }
+
+    if (subCategory && subCategory !== "all") {
+      query.subCategory = subCategory;
+    }
+
+    if (sale === "true") {
+      query.salePrice = { $gt: 0 };
+      query.$expr = { $lt: ["$salePrice", "$regularPrice"] };
+    }
+
     if (search) {
+      const safe = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       query.$or = [
-        { title: { $regex: search, $options: "i" } },
-        { shortDesc: { $regex: search, $options: "i" } },
-        { tags: { $in: [new RegExp(search, "i")] } },
+        { title: { $regex: safe, $options: "i" } },
+        { shortDesc: { $regex: safe, $options: "i" } },
+        { subCategory: { $regex: safe, $options: "i" } },
+        { tags: { $in: [new RegExp(safe, "i")] } },
       ];
     }
 
+    // Fix: filter against effective price (salePrice if set, otherwise regularPrice)
     if (minPrice || maxPrice) {
-      query.price = {};
-      if (minPrice) query.price.$gte = parseFloat(minPrice);
-      if (maxPrice) query.price.$lte = parseFloat(maxPrice);
+      const priceCond: Record<string, number> = {};
+      if (minPrice) priceCond.$gte = parseFloat(minPrice);
+      if (maxPrice) priceCond.$lte = parseFloat(maxPrice);
+      query.$or = [
+        { salePrice: priceCond },
+        {
+          $and: [
+            {
+              $or: [
+                { salePrice: { $exists: false } },
+                { salePrice: null },
+                { salePrice: 0 },
+              ],
+            },
+            { regularPrice: priceCond },
+          ],
+        },
+      ];
     }
 
-    let sortQuery: Record<string, 1 | -1> | undefined = undefined;
-    if (sort === "price-asc") sortQuery = { price: 1 };
-    if (sort === "price-desc") sortQuery = { price: -1 };
+    let sortQuery: Record<string, 1 | -1> = { createdAt: -1 };
+    if (sort === "price-asc") sortQuery = { salePrice: 1, regularPrice: 1 };
+    if (sort === "price-desc") sortQuery = { salePrice: -1, regularPrice: -1 };
     if (sort === "newest") sortQuery = { createdAt: -1 };
+    if (sort === "trending") sortQuery = { trending: -1, createdAt: -1 };
+    if (sort === "bestseller") sortQuery = { bestseller: -1, createdAt: -1 };
 
-    let mongoQuery = Product.find(query).populate("category", "name slug");
-    if (sortQuery) {
-      mongoQuery = mongoQuery.sort(sortQuery);
-    }
+    let mongoQuery = Product.find(query)
+      .populate("category", "name slug")
+      .sort(sortQuery);
 
     const limitParam = searchParams.get("limit");
     if (limitParam) {
@@ -67,16 +103,17 @@ export async function GET(request: Request) {
 
     const productsDocs = await mongoQuery.lean();
 
-    // Safe mapping without any
     const products = (productsDocs as unknown as PopulatedProductDoc[]).map(
       (p) => ({
         ...p,
         _id: String(p._id),
-        category: {
-          ...p.category,
-          _id: String(p.category._id),
-        },
-      }),
+        category: p.category
+          ? {
+              ...p.category,
+              _id: String(p.category._id),
+            }
+          : null,
+      })
     );
 
     return NextResponse.json(products);

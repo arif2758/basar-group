@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SessionProvider } from "next-auth/react";
 import { useState, ReactNode } from "react";
 import type { Session } from "next-auth";
+import { CartMergeSync } from "./CartMergeSync";
 
 export function Providers({
   children,
@@ -25,7 +26,10 @@ export function Providers({
 
   return (
     <SessionProvider session={session}>
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+      <QueryClientProvider client={queryClient}>
+        <CartMergeSync />
+        {children}
+      </QueryClientProvider>
     </SessionProvider>
   );
 }

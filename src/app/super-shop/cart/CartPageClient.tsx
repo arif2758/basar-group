@@ -18,6 +18,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { formatPrice } from "@/lib/priceUtils";
+import { FREE_DELIVERY_THRESHOLD } from "@/lib/readyToCookUtils";
 import QuantitySelector from "@/components/super-shop/products/QuantitySelector";
 import { IPopulatedCartItem } from "@/types/cart";
 import { cn } from "@/lib/utils";
@@ -197,7 +198,9 @@ export default function CartPageClient() {
           <div className="space-y-4">
             {cart.items.map((item: IPopulatedCartItem) => {
               const product = item.product;
-              const itemKey = `${product._id}-${item.color || ""}-${item.size || ""}`;
+              const itemKey = `${product._id}-${item.optionHash || ""}-${item.color || ""}-${item.size || ""}`;
+              const unitPrice =
+                item.unitPrice ?? (product.salePrice || product.regularPrice);
 
               return (
                 <article
@@ -234,6 +237,7 @@ export default function CartPageClient() {
                                 productId: String(product._id),
                                 color: item.color,
                                 size: item.size,
+                                optionHash: item.optionHash,
                               })
                             }
                             className="text-slate-400 hover:text-[#ff4d4f] hover:bg-[#fff2f0] dark:hover:bg-[#2c1618] p-1.5 rounded-lg transition-colors cursor-pointer"
@@ -243,9 +247,31 @@ export default function CartPageClient() {
                           </button>
                         </div>
 
-                        {/* Variants */}
-                        {(item.color || item.size) && (
-                          <div className="flex flex-wrap gap-2 mt-2">
+                        {/* Pack / Prep / Variants */}
+                        {(item.packLabel ||
+                          (item.prepSelections &&
+                            item.prepSelections.length > 0) ||
+                          item.color ||
+                          item.size) && (
+                          <div className="flex flex-wrap gap-1.5 mt-2">
+                            {item.packLabel && (
+                              <Badge
+                                variant="outline"
+                                className="text-[11px] font-semibold border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300"
+                              >
+                                {item.packLabel}
+                              </Badge>
+                            )}
+                            {item.prepSelections?.map((prep) => (
+                              <Badge
+                                key={`${prep.groupKey}-${prep.value}`}
+                                variant="outline"
+                                className="text-[11px] font-normal border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300"
+                              >
+                                {prep.value}
+                                {prep.extraPrice ? ` (+৳${prep.extraPrice})` : ""}
+                              </Badge>
+                            ))}
                             {item.color && (
                               <Badge
                                 variant="outline"
@@ -276,19 +302,17 @@ export default function CartPageClient() {
                               quantity: newQty,
                               color: item.color,
                               size: item.size,
+                              optionHash: item.optionHash,
                             })
                           }
                           min={1}
-                          max={product.stockQuantity}
+                          max={Math.min(product.stockQuantity, 20)}
                           variant="compact"
                         />
 
                         <div className="text-right">
                           <p className="text-xs text-slate-500 dark:text-slate-400">
-                            {formatPrice(
-                              product.salePrice || product.regularPrice
-                            )}{" "}
-                            × {item.itemQuantity}
+                            {formatPrice(unitPrice)} × {item.itemQuantity}
                           </p>
                           <p className="text-lg sm:text-xl font-bold text-[#cf1322] dark:text-[#ff7875]">
                             {formatPrice(item.subtotal)}
@@ -325,10 +349,33 @@ export default function CartPageClient() {
               </div>
             </div>
 
-            <p className="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-[#141414] border border-slate-200 dark:border-[#303030] p-3 rounded-xl flex items-center gap-2">
-              <Truck className="size-4 text-[#1677ff] dark:text-[#3c89e8] shrink-0" />
-              ডেলিভারি চার্জ পরবর্তী পেজে যোগ হবে
-            </p>
+            {/* Free Delivery Progress Bar */}
+            {(() => {
+              const remaining = Math.max(0, FREE_DELIVERY_THRESHOLD - cart.total);
+              const pct = Math.min(
+                100,
+                Math.round((cart.total / FREE_DELIVERY_THRESHOLD) * 100)
+              );
+              return (
+                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-900/50 bg-emerald-50/60 dark:bg-emerald-950/20 p-3 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-semibold text-emerald-900 dark:text-emerald-300">
+                    <span className="flex items-center gap-1.5">
+                      <Truck className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                      {remaining === 0
+                        ? "অভিনন্দন! আপনি ফ্রি ডেলিভারি পাচ্ছেন"
+                        : `আর ${formatPrice(remaining)} যোগ করলেই ফ্রি ডেলিভারি`}
+                    </span>
+                    <span className="tabular-nums">{pct}%</span>
+                  </div>
+                  <div className="h-1.5 w-full rounded-full bg-emerald-200/70 dark:bg-emerald-900/60 overflow-hidden">
+                    <div
+                      className="h-full bg-emerald-600 dark:bg-emerald-400 transition-all duration-300"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Ant Design Primary Checkout Button */}
             <Link

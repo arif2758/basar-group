@@ -93,7 +93,7 @@ export default function BookCartPage() {
               <div className="space-y-0.5">
                 <h2 className="text-xs font-bold text-slate-900 dark:text-white">দ্রুত ডেলিভারি</h2>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
-                  বাছার পরিবারের সদস্যদের জন্য দ্রুত হোম ডেলিভারি
+                  গ্রন্থাগারের সকল সদস্যদের জন্য দ্রুত হোম ডেলিভারি
                 </p>
               </div>
             </div>

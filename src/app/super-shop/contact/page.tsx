@@ -23,23 +23,24 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { submitContactForm } from "@/actions/contact";
 
 const CONTACT_METHODS = [
   {
     icon: Phone,
     title: "হটলাইন ও সরাসরি কল",
-    details: "01754154374",
+    details: "01742-413416",
     actionText: "সরাসরি কল দিন",
-    href: "tel:01754154374",
+    href: "tel:+8801742413416",
     availability: "সকাল ৯:০০ - রাত ১০:০০ (প্রতিদিন)",
     badge: "ইনস্ট্যান্ট কল",
   },
   {
     icon: MessageCircle,
     title: "হোয়াটসঅ্যাপ চ্যাট",
-    details: "01568390014",
+    details: "01742-413416",
     actionText: "হোয়াটসঅ্যাপে মেসেজ দিন",
-    href: "https://wa.me/8801568390014?text=হ্যালো!+বাসার+সুপার+শপ+সম্পর্কে+জানতে+চাই।",
+    href: "https://wa.me/8801742413416?text=হ্যালো!+বাছার+সুপার+শপ+সম্পর্কে+জানতে+চাই।",
     availability: "২৪/৭ সক্রিয় কাস্টমার কেয়ার",
     badge: "সবচেয়ে দ্রুত",
     isWhatsApp: true,
@@ -98,7 +99,7 @@ export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!formData.name.trim() || !formData.phone.trim() || !formData.message.trim()) {
@@ -107,8 +108,21 @@ export default function ContactPage() {
     }
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const fd = new FormData();
+      fd.append("name", formData.name.trim());
+      fd.append("phone", formData.phone.trim());
+      if (formData.email.trim()) fd.append("email", formData.email.trim());
+      fd.append("subject", formData.subject);
+      fd.append("message", formData.message.trim());
+      fd.append("source", "সুপার শপ (/super-shop/contact)");
+
+      const result = await submitContactForm(fd);
+      if (!result.success) {
+        toast.error(result.error || "বার্তা পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+        return;
+      }
+
       toast.success("আপনার বার্তা সফলভাবে গৃহীত হয়েছে! আমাদের প্রতিনিধি দ্রুত যোগাযোগ করবেন।");
       setFormData({
         name: "",
@@ -117,7 +131,11 @@ export default function ContactPage() {
         subject: "অর্ডার সংক্রান্ত জিজ্ঞাসা",
         message: "",
       });
-    }, 800);
+    } catch {
+      toast.error("নেটওয়ার্ক সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (
@@ -135,8 +153,8 @@ export default function ContactPage() {
       return;
     }
 
-    const text = `*নতুন যোগাযোগ বার্তা - বাসার সুপার শপ*\n\nনাম: ${formData.name}\nফোন: ${formData.phone || "দেওয়া হয়নি"}\nবিষয়: ${formData.subject}\nবার্তা:\n${formData.message}`;
-    window.open(`https://wa.me/8801568390014?text=${encodeURIComponent(text)}`, "_blank");
+    const text = `*নতুন যোগাযোগ বার্তা - বাছার সুপার শপ*\n\nনাম: ${formData.name}\nফোন: ${formData.phone || "দেওয়া হয়নি"}\nবিষয়: ${formData.subject}\nবার্তা:\n${formData.message}`;
+    window.open(`https://wa.me/8801742413416?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   return (
@@ -317,7 +335,7 @@ export default function ContactPage() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 h-12 rounded-xl bg-[#1677ff] hover:bg-[#4096ff] active:bg-[#0958d9] text-white font-bold text-sm tracking-wide shadow-sm hover:shadow-md transition-all gap-2"
+                  className="w-full sm:flex-1 shrink-0 h-12 rounded-xl bg-[#1677ff] hover:bg-[#4096ff] active:bg-[#0958d9] text-white font-bold text-sm tracking-wide shadow-sm hover:shadow-md transition-all gap-2"
                 >
                   {isSubmitting ? (
                     <>
@@ -378,7 +396,7 @@ export default function ContactPage() {
                     WhatsApp লাইভ চ্যাট
                   </span>
                   <span className="font-bold text-[#25D366] font-mono">
-                    24/7 актив
+                    24/7 সক্রিয়
                   </span>
                 </div>
 

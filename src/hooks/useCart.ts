@@ -3,6 +3,51 @@ import { useSession } from "next-auth/react";
 import { addToCart, updateQty, removeFromCart } from "@/actions/cart";
 import { toast } from "sonner";
 import { ICart, ICartItem, IPopulatedCartItem } from "@/types/cart";
+import type { IPrepSelection } from "@/types/product";
+import { buildOptionHash } from "@/lib/readyToCookUtils";
+
+export interface AddToCartInput {
+  productId: string;
+  quantity: number;
+  color?: string;
+  size?: string;
+  packLabel?: string;
+  prepSelections?: IPrepSelection[];
+}
+
+export interface UpdateCartQtyInput {
+  productId: string;
+  quantity: number;
+  color?: string;
+  size?: string;
+  optionHash?: string;
+}
+
+export interface RemoveCartItemInput {
+  productId: string;
+  color?: string;
+  size?: string;
+  optionHash?: string;
+}
+
+function matchesItem(
+  item: ICartItem | IPopulatedCartItem,
+  productId: string,
+  opts: { color?: string; size?: string; optionHash?: string }
+): boolean {
+  const id =
+    typeof item.product === "object" && item.product !== null
+      ? String(item.product._id)
+      : String(item.product);
+  if (id !== productId) return false;
+  if (opts.optionHash !== undefined || item.optionHash !== undefined) {
+    return (item.optionHash || "") === (opts.optionHash || "");
+  }
+  return (
+    (item.color || "") === (opts.color || "") &&
+    (item.size || "") === (opts.size || "")
+  );
+}
 
 export function useCart() {
   const queryClient = useQueryClient();
@@ -10,7 +55,7 @@ export function useCart() {
   const { data: session } = useSession();
   const userId = session?.user?.id || "guest";
 
-  // 1. Fetch Cart Count (Optimized for small data)
+  // 1. Fetch Cart Count
   const { data: cartCount = 0, isLoading: isLoadingCount } = useQuery({
     queryKey: ["cart-count", userId],
     queryFn: async () => {
@@ -18,22 +63,27 @@ export function useCart() {
       const data = await res.json();
       return data.count as number;
     },
-    staleTime: 30 * 1000, // 30 seconds
+    staleTime: 30 * 1000,
   });
 
   // 2. Fetch Full Cart Details
   const {
-    data: cartData = { items: [], total: 0 },
+    data: cartData = {
+      items: [],
+      total: 0,
+      totalWeightGrams: 0,
+      hasPerishableItems: false,
+    },
     isLoading: isLoadingCart,
     isFetching: isFetchingCart,
   } = useQuery({
-      queryKey: ["cart-details", userId],
-      queryFn: async () => {
-        const res = await fetch("/api/super-shop/cart");
-        return await res.json();
-      },
-      staleTime: 30 * 1000,
-    });
+    queryKey: ["cart-details", userId],
+    queryFn: async () => {
+      const res = await fetch("/api/super-shop/cart");
+      return await res.json();
+    },
+    staleTime: 30 * 1000,
+  });
 
   // 3. Add to Cart Mutation
   const addToCartMutation = useMutation({
@@ -42,17 +92,18 @@ export function useCart() {
       quantity,
       color,
       size,
-    }: {
-      productId: string;
-      quantity: number;
-      color?: string;
-      size?: string;
-    }) => {
+      packLabel,
+      prepSelections,
+    }: AddToCartInput) => {
       const formData = new FormData();
       formData.append("productId", productId);
       formData.append("itemQuantity", quantity.toString());
       if (color) formData.append("color", color);
       if (size) formData.append("size", size);
+      if (packLabel) formData.append("packLabel", packLabel);
+      if (prepSelections && prepSelections.length > 0) {
+        formData.append("prepSelections", JSON.stringify(prepSelections));
+      }
       return addToCart(formData);
     },
     onMutate: async (newItem) => {
@@ -65,19 +116,24 @@ export function useCart() {
         userId,
       ]);
 
+      const optionHash = buildOptionHash({
+        color: newItem.color,
+        size: newItem.size,
+        packLabel: newItem.packLabel,
+        prepSelections: newItem.prepSelections,
+      });
+
       queryClient.setQueryData(["cart-count", userId], (old: number = 0) => {
         const cart = previousDetails as
           | { items?: (ICartItem | IPopulatedCartItem)[] }
           | undefined;
-        const alreadyInCart = cart?.items?.some((item) => {
-          const id =
-            typeof item.product === "object" ? item.product._id : item.product;
-          return (
-            String(id) === newItem.productId &&
-            (item.color || "") === (newItem.color || "") &&
-            (item.size || "") === (newItem.size || "")
-          );
-        });
+        const alreadyInCart = cart?.items?.some((item) =>
+          matchesItem(item, newItem.productId, {
+            color: newItem.color,
+            size: newItem.size,
+            optionHash,
+          })
+        );
         return alreadyInCart ? old : old + 1;
       });
 
@@ -85,18 +141,18 @@ export function useCart() {
     },
     onSuccess: (data) => {
       if (!data.success) {
-        toast.error(data.error || "Failed to add to cart");
+        toast.error(data.error || "কার্টে যোগ করা যায়নি");
       }
     },
-    onError: (err, newItem, context) => {
+    onError: (_err, _newItem, context) => {
       if (context) {
         queryClient.setQueryData(["cart-count", userId], context.previousCount);
         queryClient.setQueryData(
           ["cart-details", userId],
-          context.previousDetails,
+          context.previousDetails
         );
       }
-      toast.error("Something went wrong");
+      toast.error("কিছু ভুল হয়েছে, আবার চেষ্টা করুন");
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["cart-count", userId] });
@@ -111,17 +167,14 @@ export function useCart() {
       quantity,
       color,
       size,
-    }: {
-      productId: string;
-      quantity: number;
-      color?: string;
-      size?: string;
-    }) => {
+      optionHash,
+    }: UpdateCartQtyInput) => {
       const formData = new FormData();
       formData.append("productId", productId);
       formData.append("itemQuantity", quantity.toString());
       if (color) formData.append("color", color);
       if (size) formData.append("size", size);
+      if (optionHash !== undefined) formData.append("optionHash", optionHash);
       return updateQty(formData);
     },
     onMutate: async (updatedItem) => {
@@ -137,48 +190,24 @@ export function useCart() {
       >(["cart-details", userId]);
 
       if (previousDetails?.items) {
-        const item = previousDetails.items.find(
-          (i: ICartItem | IPopulatedCartItem) => {
-            const id =
-              typeof i.product === "object"
-                ? String(i.product._id)
-                : String(i.product);
-            return (
-              id === updatedItem.productId &&
-              (i.color || "") === (updatedItem.color || "") &&
-              (i.size || "") === (updatedItem.size || "")
-            );
-          },
-        );
-
-        if (item) {
-          queryClient.setQueryData(["cart-details", userId], {
-            ...previousDetails,
-            items: previousDetails.items.map(
-              (i: ICartItem | IPopulatedCartItem) => {
-                const id =
-                  typeof i.product === "object"
-                    ? String(i.product._id)
-                    : String(i.product);
-                return id === updatedItem.productId &&
-                  (i.color || "") === (updatedItem.color || "") &&
-                  (i.size || "") === (updatedItem.size || "")
-                  ? { ...i, itemQuantity: updatedItem.quantity }
-                  : i;
-              },
-            ),
-          });
-        }
+        queryClient.setQueryData(["cart-details", userId], {
+          ...previousDetails,
+          items: previousDetails.items.map((i) =>
+            matchesItem(i, updatedItem.productId, updatedItem)
+              ? { ...i, itemQuantity: updatedItem.quantity }
+              : i
+          ),
+        });
       }
 
       return { previousCount, previousDetails };
     },
-    onError: (err, newItem, context) => {
+    onError: (_err, _newItem, context) => {
       if (context) {
         queryClient.setQueryData(["cart-count", userId], context.previousCount);
         queryClient.setQueryData(
           ["cart-details", userId],
-          context.previousDetails,
+          context.previousDetails
         );
       }
       toast.error("কোয়ান্টিটি আপডেট করা যায়নি");
@@ -195,18 +224,16 @@ export function useCart() {
       productId,
       color,
       size,
-    }: {
-      productId: string;
-      color?: string;
-      size?: string;
-    }) => {
+      optionHash,
+    }: RemoveCartItemInput) => {
       const formData = new FormData();
       formData.append("productId", productId);
       if (color) formData.append("color", color);
       if (size) formData.append("size", size);
+      if (optionHash !== undefined) formData.append("optionHash", optionHash);
       return removeFromCart(formData);
     },
-    onMutate: async ({ productId, color, size }) => {
+    onMutate: async (params) => {
       await queryClient.cancelQueries({ queryKey: ["cart-count", userId] });
       await queryClient.cancelQueries({ queryKey: ["cart-details", userId] });
 
@@ -219,40 +246,18 @@ export function useCart() {
       >(["cart-details", userId]);
 
       if (previousDetails?.items) {
-        const itemToRemove = previousDetails.items.find(
-          (i: ICartItem | IPopulatedCartItem) => {
-            const id =
-              typeof i.product === "object"
-                ? String(i.product._id)
-                : String(i.product);
-            return (
-              id === productId &&
-              (i.color || "") === (color || "") &&
-              (i.size || "") === (size || "")
-            );
-          },
+        const itemToRemove = previousDetails.items.find((i) =>
+          matchesItem(i, params.productId, params)
         );
-
         if (itemToRemove) {
           queryClient.setQueryData(["cart-details", userId], {
             ...previousDetails,
             items: previousDetails.items.filter(
-              (i: ICartItem | IPopulatedCartItem) => {
-                const id =
-                  typeof i.product === "object"
-                    ? String(i.product._id)
-                    : String(i.product);
-                return !(
-                  id === productId &&
-                  (i.color || "") === (color || "") &&
-                  (i.size || "") === (size || "")
-                );
-              },
+              (i) => !matchesItem(i, params.productId, params)
             ),
           });
-
           queryClient.setQueryData(["cart-count", userId], (old: number = 0) =>
-            Math.max(0, old - 1),
+            Math.max(0, old - 1)
           );
         }
       }
@@ -264,12 +269,12 @@ export function useCart() {
         toast.success("আইটেম রিমুভ করা হয়েছে");
       }
     },
-    onError: (err, newItem, context) => {
+    onError: (_err, _newItem, context) => {
       if (context) {
         queryClient.setQueryData(["cart-count", userId], context.previousCount);
         queryClient.setQueryData(
           ["cart-details", userId],
-          context.previousDetails,
+          context.previousDetails
         );
       }
       toast.error("রিমুভ করা সম্ভব হয়নি");

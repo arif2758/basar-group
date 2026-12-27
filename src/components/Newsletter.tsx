@@ -318,8 +318,10 @@ export default function Newsletter() {
                 <div className="form-input relative group">
                   <FiUser className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
                   <input
+                    id="newsletter-name"
                     type="text"
                     name="name"
+                    autoComplete="name"
                     value={formData.name}
                     onChange={handleChange}
                     required
@@ -331,8 +333,10 @@ export default function Newsletter() {
                 <div className="form-input relative group">
                   <FiPhone className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
                   <input
+                    id="newsletter-contact"
                     type="text"
                     name="contact"
+                    autoComplete="tel"
                     value={formData.contact}
                     onChange={handleChange}
                     required
@@ -350,7 +354,9 @@ export default function Newsletter() {
                     )}
                   </div>
                   <select
+                    id="newsletter-interest"
                     name="interest"
+                    aria-label="আগ্রহের ক্ষেত্র"
                     value={formData.interest}
                     onChange={handleChange}
                     className="w-full pl-10 pr-8 py-2.5 bg-slate-50 dark:bg-[#1a1a1a] border border-slate-200 dark:border-[#303030] rounded-lg text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer transition-colors"
@@ -502,12 +508,12 @@ export default function Newsletter() {
 
           {/* Bottom CTA Section */}
           <div className="mt-16 text-center">
-            <div className="backdrop-blur-sm rounded-2xl p-8 border border-white/10">
-              <h3 className="text-2xl font-bold text-white mb-4">
+            <div className="bg-slate-50 dark:bg-[#141414] rounded-2xl p-8 border border-slate-200 dark:border-[#303030] shadow-xs">
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
                 <span className="floating-icon inline-block mr-2">🤝</span>
                 একসাথে পরিবর্তন আনি
               </h3>
-              <p className="text-gray-300 max-w-2xl mx-auto">
+              <p className="text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
                 আমাদের সাথে যুক্ত হয়ে বাংলাদেশের কমিউনিটি উন্নয়নে অবদান রাখুন। প্রতিটি অংশগ্রহণ গুরুত্বপূর্ণ।
               </p>
             </div>

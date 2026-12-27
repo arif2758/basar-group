@@ -41,7 +41,7 @@ const FoundationAidRequestSchema = new Schema<IFoundationAidRequest>(
       enum: ["pending", "under_review", "approved", "disbursed", "rejected"],
       default: "pending",
     },
-    district: { type: String, required: true, trim: true, default: "ফরিদপুর" },
+    district: { type: String, required: true, trim: true, default: "মুন্সীগঞ্জ" },
     villageOrArea: { type: String, required: true, trim: true },
     description: { type: String, required: true, trim: true },
     hospitalOrSchool: { type: String, trim: true },

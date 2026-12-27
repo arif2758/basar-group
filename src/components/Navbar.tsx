@@ -53,18 +53,37 @@ import {
 } from "lucide-react";
 import ThemeSwitcher from "./ThemeSwitcher";
 import UnifiedUserMenu from "./UnifiedUserMenu";
+import { buildLoginHref } from "@/lib/authRedirect";
 
-// Category definitions for Super Shop
+// Category definitions for Super Shop (Ready-to-Cook Focus)
 const categories = [
-  { key: "vegetables", label: "সবজি", icon: Leaf, href: "/super-shop/shop?category=vegetables" },
-  { key: "fruits", label: "ফলমূল", icon: Apple, href: "/super-shop/shop?category=fruits" },
-  { key: "dairy", label: "দুগ্ধজাত", icon: Package, href: "/super-shop/shop?category=dairy" },
-  { key: "meat-fish", label: "মাংস ও মাছ", icon: Fish, href: "/super-shop/shop?category=meat-fish" },
-  { key: "rice-grains", label: "চাল ও শস্য", icon: Wheat, href: "/super-shop/shop?category=rice-grains" },
-  { key: "snacks", label: "স্ন্যাকস", icon: Cookie, href: "/super-shop/shop?category=snacks" },
-  { key: "beverages", label: "পানীয়", icon: Coffee, href: "/super-shop/shop?category=beverages" },
-  { key: "personal-care", label: "ব্যক্তিগত যত্ন", icon: Sparkles, href: "/super-shop/shop?category=personal-care" },
-  { key: "household", label: "গৃহস্থালি", icon: Home, href: "/super-shop/shop?category=household" },
+  {
+    key: "ready-fish",
+    label: "ফিশ",
+    subtitle: "কাটা ও ধোয়া • ৫০০g+ প্যাক",
+    icon: Fish,
+    href: "/super-shop/ready-fish",
+    iconClass: "bg-sky-50 text-sky-600 dark:bg-sky-950/50 dark:text-sky-400",
+    hoverClass: "hover:bg-sky-50/70 dark:hover:bg-sky-950/30 hover:text-sky-700 dark:hover:text-sky-300",
+  },
+  {
+    key: "combos",
+    label: "কম্বো",
+    subtitle: "সাপ্তাহিক ও ফ্যামিলি মাছের প্যাক",
+    icon: Package,
+    href: "/super-shop/combos",
+    iconClass: "bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400",
+    hoverClass: "hover:bg-amber-50/70 dark:hover:bg-amber-950/30 hover:text-amber-700 dark:hover:text-amber-300",
+  },
+  {
+    key: "ready-veg",
+    label: "শাক-সবজি",
+    subtitle: "বাছাই ও কাটা • ৫০০g+ প্যাক",
+    icon: Leaf,
+    href: "/super-shop/ready-veg",
+    iconClass: "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400",
+    hoverClass: "hover:bg-emerald-50/70 dark:hover:bg-emerald-950/30 hover:text-emerald-700 dark:hover:text-emerald-300",
+  },
 ];
 
 export default function Navbar() {
@@ -268,19 +287,19 @@ export default function Navbar() {
                           <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                           <div>
                             <div className="text-[13px] font-semibold">লাইব্রেরি হোম ভিজিট করুন</div>
-                            <div className="text-[11px] text-blue-600/70 dark:text-blue-400/70">হাজারো বই, পাঠক সেবা ও তথ্যভাণ্ডার</div>
+                            <div className="text-[11px] text-blue-600/70 dark:text-blue-400/70">৫০০+ বই, পাঠক সেবা ও তথ্যভাণ্ডার</div>
                           </div>
                         </div>
                         <ArrowRight className="w-4 h-4 text-blue-600 dark:text-blue-400 group-hover:translate-x-0.5 transition-transform" />
                       </Link>
 
-                      {/* 2-Column Links Layout */}
+                      {/* 2-Column Links Layout (3 + 3 balanced) */}
                       <div className="grid grid-cols-2 gap-2 mt-3 pt-2 border-t border-slate-100 dark:border-[#282828]">
                         
-                        {/* Col 1: Books & Catalog */}
+                        {/* Col 1: Books & Collection */}
                         <div>
                           <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                            বই ও ক্যাটালগ
+                            বই ও সংগ্রহ
                           </div>
                           <div className="space-y-0.5 mt-1">
                             <Link
@@ -298,48 +317,41 @@ export default function Navbar() {
                               <span>নতুন বই অনুরোধ</span>
                             </Link>
                             <Link
-                              href="/granthagar/book-detail"
+                              href="/granthagar/donors"
                               className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[13px] text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                             >
-                              <Search className="w-3.5 h-3.5 text-cyan-500 opacity-80" />
-                              <span>বইয়ের বিবরণ</span>
+                              <Users className="w-3.5 h-3.5 text-purple-500 opacity-80" />
+                              <span>দাতা তালিকা ও বই দান</span>
                             </Link>
                           </div>
                         </div>
 
-                        {/* Col 2: Reader Services */}
+                        {/* Col 2: Membership & Activities */}
                         <div>
                           <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                            সেবা ও কর্নার
+                            সদস্য ও কার্যক্রম
                           </div>
                           <div className="space-y-0.5 mt-1">
-                            <Link
-                              href="/granthagar/reading-tracker"
-                              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[13px] text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                            >
-                              <Bookmark className="w-3.5 h-3.5 text-amber-500 opacity-80" />
-                              <span>আমার পাঠ ট্র্যাকার</span>
-                            </Link>
                             <Link
                               href="/granthagar/membership"
                               className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[13px] text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                             >
                               <CreditCard className="w-3.5 h-3.5 text-emerald-500 opacity-80" />
-                              <span>সদস্যপদ</span>
+                              <span>সদস্যপদ আবেদন</span>
                             </Link>
                             <Link
-                              href="/granthagar/donors"
+                              href="/granthagar/reading-tracker"
                               className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[13px] text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                             >
-                              <Users className="w-3.5 h-3.5 text-purple-500 opacity-80" />
-                              <span>দাতা তালিকা</span>
+                              <Bookmark className="w-3.5 h-3.5 text-amber-500 opacity-80" />
+                              <span>রিডিং ট্র্যাকার</span>
                             </Link>
                             <Link
                               href="/granthagar/events"
                               className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[13px] text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                             >
                               <Calendar className="w-3.5 h-3.5 text-rose-500 opacity-80" />
-                              <span>ইভেন্টসমূহ</span>
+                              <span>ইভেন্ট ও কুইজ</span>
                             </Link>
                           </div>
                         </div>
@@ -392,54 +404,67 @@ export default function Navbar() {
 
                       <div className="space-y-1 mt-2.5 pt-2 border-t border-slate-100 dark:border-[#282828]">
                         <Link
-                          href="/foundation#about"
-                          className="flex items-start gap-3 p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 transition-colors group"
-                        >
-                          <div className="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
-                            <Building2 className="w-3.5 h-3.5" />
-                          </div>
-                          <div>
-                            <div className="text-[13px] font-medium text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">ফাউন্ডেশন সম্পর্কে</div>
-                            <div className="text-[11.5px] text-slate-500 dark:text-slate-400">আমাদের উদ্দেশ্য, ভিশন ও আদর্শ</div>
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/foundation#programs"
-                          className="flex items-start gap-3 p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 transition-colors group"
-                        >
-                          <div className="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                            <Target className="w-3.5 h-3.5" />
-                          </div>
-                          <div>
-                            <div className="text-[13px] font-medium text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">কল্যাণমূলক প্রোগ্রাম</div>
-                            <div className="text-[11.5px] text-slate-500 dark:text-slate-400">শিক্ষা, স্বাস্থ্য ও মানবিক সহায়তা</div>
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/foundation#impact"
-                          className="flex items-start gap-3 p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 transition-colors group"
-                        >
-                          <div className="w-7 h-7 rounded-lg bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0 mt-0.5">
-                            <TrendingUp className="w-3.5 h-3.5" />
-                          </div>
-                          <div>
-                            <div className="text-[13px] font-medium text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">সামাজিক প্রভাব</div>
-                            <div className="text-[11.5px] text-slate-500 dark:text-slate-400">অগ্রগতি, রিপোর্ট ও অর্জিত ফলাফল</div>
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/foundation#contact"
+                          href="/foundation/donate"
                           className="flex items-start gap-3 p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 transition-colors group"
                         >
                           <div className="w-7 h-7 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
                             <Heart className="w-3.5 h-3.5" />
                           </div>
                           <div>
-                            <div className="text-[13px] font-medium text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">অনুপ্রেরণার গল্প</div>
-                            <div className="text-[11.5px] text-slate-500 dark:text-slate-400">সুবিধাভোগীদের বাস্তব অভিজ্ঞতা</div>
+                            <div className="text-[13px] font-medium text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">অনলাইন অনুদান</div>
+                            <div className="text-[11.5px] text-slate-500 dark:text-slate-400">যাকাত ও সরাসরি মানবিক সহায়তা</div>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/foundation/request-aid"
+                          className="flex items-start gap-3 p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 transition-colors group"
+                        >
+                          <div className="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                            <ShieldCheck className="w-3.5 h-3.5" />
+                          </div>
+                          <div>
+                            <div className="text-[13px] font-medium text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">সহায়তার আবেদন</div>
+                            <div className="text-[11.5px] text-slate-500 dark:text-slate-400">শিক্ষা, খাদ্য ও চিকিৎসা সহায়তা</div>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/foundation/campaigns"
+                          className="flex items-start gap-3 p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 transition-colors group"
+                        >
+                          <div className="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                            <Sparkles className="w-3.5 h-3.5" />
+                          </div>
+                          <div>
+                            <div className="text-[13px] font-medium text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">ক্যাম্পেইনসমূহ</div>
+                            <div className="text-[11.5px] text-slate-500 dark:text-slate-400">চলমান তহবিল ও উন্নয়ন প্রকল্প</div>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/foundation/volunteer"
+                          className="flex items-start gap-3 p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 transition-colors group"
+                        >
+                          <div className="w-7 h-7 rounded-lg bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0 mt-0.5">
+                            <Users className="w-3.5 h-3.5" />
+                          </div>
+                          <div>
+                            <div className="text-[13px] font-medium text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">স্বেচ্ছাসেবক ও রক্তদান</div>
+                            <div className="text-[11.5px] text-slate-500 dark:text-slate-400">মাঠপর্যায়ে মানবিক সেবায় যুক্ত হোন</div>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/foundation/donors"
+                          className="flex items-start gap-3 p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 transition-colors group"
+                        >
+                          <div className="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+                            <Trophy className="w-3.5 h-3.5" />
+                          </div>
+                          <div>
+                            <div className="text-[13px] font-medium text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">ডোনর ওয়াল</div>
+                            <div className="text-[11.5px] text-slate-500 dark:text-slate-400">দাতাদের তালিকা ও অনুদানের ইতিহাস</div>
                           </div>
                         </Link>
                       </div>
@@ -481,45 +506,38 @@ export default function Navbar() {
                           <div>
                             <Link
                               href="/super-shop"
-                              className="block p-3 rounded-xl bg-purple-50/80 dark:bg-purple-950/40 border border-purple-100 dark:border-purple-900/40 text-purple-700 dark:text-purple-300 hover:bg-purple-100/80 dark:hover:bg-purple-900/50 transition-colors group"
+                              className="block p-3 rounded-xl bg-sky-50/80 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900/40 text-sky-700 dark:text-sky-300 hover:bg-sky-100/80 dark:hover:bg-sky-900/50 transition-colors group"
                             >
                               <div className="flex items-center justify-between mb-1">
                                 <span className="text-[13px] font-semibold">সুপার শপ হোম</span>
-                                <ArrowRight className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400 group-hover:translate-x-0.5 transition-transform" />
+                                <ArrowRight className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 group-hover:translate-x-0.5 transition-transform" />
                               </div>
-                              <p className="text-[11px] text-purple-600/75 dark:text-purple-400/75">
-                                সেরা মূল্যে নিত্যপ্রয়োজনীয় পণ্য ও গ্রোসারি
+                              <p className="text-[11px] text-sky-600/80 dark:text-sky-400/80">
+                                রেডি টু কুক ফিশ, কম্বো ও শাক-সবজি
                               </p>
                             </Link>
 
                             <div className="space-y-1 mt-3">
                               <Link
-                                href="/super-shop/shop"
+                                href="/super-shop/products"
                                 className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                               >
-                                <ShoppingCart className="w-4 h-4 text-purple-500 opacity-80" />
-                                <span>শপ ব্রাউজ করুন</span>
-                              </Link>
-                              <Link
-                                href="/super-shop/rewards"
-                                className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                              >
-                                <Trophy className="w-4 h-4 text-amber-500 opacity-80" />
-                                <span>পুরস্কার ও পয়েন্ট</span>
+                                <LayoutGrid className="w-4 h-4 text-sky-500 opacity-85" />
+                                <span>সব পণ্য</span>
                               </Link>
                               <Link
                                 href="/super-shop/cart"
                                 className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                               >
-                                <ShoppingBag className="w-4 h-4 text-emerald-500 opacity-80" />
+                                <ShoppingBag className="w-4 h-4 text-emerald-500 opacity-85" />
                                 <span>আমার কার্ট</span>
                               </Link>
                               <Link
-                                href="/super-shop/about"
+                                href="/super-shop/track-order"
                                 className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                               >
-                                <Store className="w-4 h-4 text-blue-500 opacity-80" />
-                                <span>শপ সম্পর্কে</span>
+                                <ShoppingCart className="w-4 h-4 text-amber-500 opacity-85" />
+                                <span>অর্ডার ট্র্যাক</span>
                               </Link>
                             </div>
                           </div>
@@ -533,34 +551,37 @@ export default function Navbar() {
                           </Link>
                         </div>
 
-                        {/* Right Column: Direct Category Grid (7 cols) - No hover trap! */}
+                        {/* Right Column: Focused Ready-to-Cook List (7 cols) */}
                         <div className="col-span-7">
                           <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 dark:border-[#282828]">
                             <span className="text-[12px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                              <LayoutGrid className="w-3.5 h-3.5 text-purple-500" />
-                              জনপ্রিয় বিভাগসমূহ
+                              <LayoutGrid className="w-3.5 h-3.5 text-sky-600" />
+                              রেডি টু কুক বিভাগ
                             </span>
                             <Link
-                              href="/super-shop/categories"
+                              href="/super-shop/products"
                               className="text-[11.5px] font-medium text-blue-600 dark:text-blue-400 hover:underline"
                             >
-                              সব বিভাগ দেখুন
+                              সব দেখুন
                             </Link>
                           </div>
 
-                          <div className="grid grid-cols-2 gap-1.5">
+                          <div className="space-y-1.5">
                             {categories.map((cat) => {
                               const IconComponent = cat.icon;
                               return (
                                 <Link
                                   key={cat.key}
                                   href={cat.href}
-                                  className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12.5px] text-slate-700 dark:text-slate-300 hover:bg-purple-50/70 dark:hover:bg-purple-950/30 hover:text-purple-600 dark:hover:text-purple-400 transition-colors group"
+                                  className={`flex items-center gap-3 p-2.5 rounded-xl text-slate-800 dark:text-slate-200 transition-colors group ${cat.hoverClass}`}
                                 >
-                                  <div className="w-6 h-6 rounded-md bg-slate-100 dark:bg-[#252525] group-hover:bg-purple-100/60 dark:group-hover:bg-purple-900/50 flex items-center justify-center shrink-0 transition-colors">
-                                    <IconComponent className="w-3.5 h-3.5 opacity-80" />
+                                  <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${cat.iconClass}`}>
+                                    <IconComponent className="w-4 h-4" />
                                   </div>
-                                  <span className="truncate">{cat.label}</span>
+                                  <div className="min-w-0">
+                                    <p className="text-[13px] font-semibold leading-tight">{cat.label}</p>
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">{cat.subtitle}</p>
+                                  </div>
                                 </Link>
                               );
                             })}
@@ -827,7 +848,7 @@ export default function Navbar() {
                 href="/blueprint"
                 className={navItemClass(isSectionActive("/blueprint"))}
               >
-                <Layers className="w-3.5 h-3.5 opacity-70 text-emerald-500" />
+                <Layers className="w-3.5 h-3.5 opacity-70" />
                 <span>ব্লুপ্রিন্ট</span>
               </Link>
 
@@ -956,35 +977,35 @@ export default function Navbar() {
                       onClick={() => setMobileOpen(false)}
                       className="block px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-300 hover:text-blue-600"
                     >
-                      বই অনুরোধ
-                    </Link>
-                    <Link
-                      href="/granthagar/reading-tracker"
-                      onClick={() => setMobileOpen(false)}
-                      className="block px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-300 hover:text-blue-600"
-                    >
-                      আমার পাঠ ট্র্যাকার
+                      নতুন বই অনুরোধ
                     </Link>
                     <Link
                       href="/granthagar/donors"
                       onClick={() => setMobileOpen(false)}
                       className="block px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-300 hover:text-blue-600"
                     >
-                      দাতা তালিকা
-                    </Link>
-                    <Link
-                      href="/granthagar/events"
-                      onClick={() => setMobileOpen(false)}
-                      className="block px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-300 hover:text-blue-600"
-                    >
-                      ইভেন্টসমূহ
+                      দাতা তালিকা ও বই দান
                     </Link>
                     <Link
                       href="/granthagar/membership"
                       onClick={() => setMobileOpen(false)}
                       className="block px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-300 hover:text-blue-600"
                     >
-                      সদস্যপদ
+                      সদস্যপদ আবেদন
+                    </Link>
+                    <Link
+                      href="/granthagar/reading-tracker"
+                      onClick={() => setMobileOpen(false)}
+                      className="block px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-300 hover:text-blue-600"
+                    >
+                      রিডিং ট্র্যাকার
+                    </Link>
+                    <Link
+                      href="/granthagar/events"
+                      onClick={() => setMobileOpen(false)}
+                      className="block px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-300 hover:text-blue-600"
+                    >
+                      ইভেন্ট ও কুইজ
                     </Link>
                   </div>
                 )}
@@ -1018,32 +1039,39 @@ export default function Navbar() {
                       ফাউন্ডেশন হোম ভিজিট করুন
                     </Link>
                     <Link
-                      href="/foundation#about"
+                      href="/foundation/donate"
                       onClick={() => setMobileOpen(false)}
                       className="block px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-300 hover:text-blue-600"
                     >
-                      ফাউন্ডেশন সম্পর্কে
+                      অনলাইন অনুদান
                     </Link>
                     <Link
-                      href="/foundation#programs"
+                      href="/foundation/request-aid"
                       onClick={() => setMobileOpen(false)}
                       className="block px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-300 hover:text-blue-600"
                     >
-                      কল্যাণমূলক প্রোগ্রাম
+                      সহায়তার আবেদন
                     </Link>
                     <Link
-                      href="/foundation#impact"
+                      href="/foundation/campaigns"
                       onClick={() => setMobileOpen(false)}
                       className="block px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-300 hover:text-blue-600"
                     >
-                      সামাজিক প্রভাব
+                      ক্যাম্পেইনসমূহ
                     </Link>
                     <Link
-                      href="/foundation#contact"
+                      href="/foundation/volunteer"
                       onClick={() => setMobileOpen(false)}
                       className="block px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-300 hover:text-blue-600"
                     >
-                      অনুপ্রেরণার গল্প
+                      স্বেচ্ছাসেবক ও রক্তদান
+                    </Link>
+                    <Link
+                      href="/foundation/donors"
+                      onClick={() => setMobileOpen(false)}
+                      className="block px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-300 hover:text-blue-600"
+                    >
+                      ডোনর ওয়াল
                     </Link>
                   </div>
                 )}
@@ -1072,30 +1100,30 @@ export default function Navbar() {
                     <Link
                       href="/super-shop"
                       onClick={() => setMobileOpen(false)}
-                      className="block px-3 py-1.5 text-[13px] font-semibold text-purple-600 dark:text-purple-400 hover:underline"
+                      className="block px-3 py-1.5 text-[13px] font-semibold text-sky-600 dark:text-sky-400 hover:underline"
                     >
-                      সুপার শপ হোম ভিজিট করুন
+                      সুপার শপ হোম
                     </Link>
                     <Link
-                      href="/super-shop/shop"
+                      href="/super-shop/products"
                       onClick={() => setMobileOpen(false)}
                       className="block px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-300 hover:text-blue-600"
                     >
-                      শপ ব্রাউজ করুন
+                      সব পণ্য
                     </Link>
 
-                    {/* Quick Category Chips for Mobile (no complex 3rd-level submenu nesting!) */}
+                    {/* Quick Category Chips for Mobile */}
                     <div className="py-1">
                       <div className="px-3 py-1 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-                        জনপ্রিয় বিভাগসমূহ:
+                        রেডি টু কুক বিভাগ:
                       </div>
-                      <div className="grid grid-cols-2 gap-1 px-2 pt-1">
+                      <div className="grid grid-cols-3 gap-1.5 px-2 pt-1">
                         {categories.map((cat) => (
                           <Link
                             key={cat.key}
                             href={cat.href}
                             onClick={() => setMobileOpen(false)}
-                            className="block px-2.5 py-1.5 text-[12px] rounded-lg bg-slate-50 dark:bg-[#1f1f1f] text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-50/50 transition-colors truncate"
+                            className="block px-2.5 py-1.5 text-[12px] font-medium text-center rounded-lg bg-slate-50 dark:bg-[#1f1f1f] text-slate-700 dark:text-slate-300 hover:bg-sky-50 hover:text-sky-700 transition-colors truncate"
                           >
                             {cat.label}
                           </Link>
@@ -1104,11 +1132,11 @@ export default function Navbar() {
                     </div>
 
                     <Link
-                      href="/super-shop/rewards"
+                      href="/super-shop/track-order"
                       onClick={() => setMobileOpen(false)}
                       className="block px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-300 hover:text-blue-600"
                     >
-                      পুরস্কার ও অফার
+                      অর্ডার ট্র্যাক
                     </Link>
                     <Link
                       href="/super-shop/cart"
@@ -1116,13 +1144,6 @@ export default function Navbar() {
                       className="block px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-300 hover:text-blue-600"
                     >
                       আমার কার্ট
-                    </Link>
-                    <Link
-                      href="/super-shop/about"
-                      onClick={() => setMobileOpen(false)}
-                      className="block px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-300 hover:text-blue-600"
-                    >
-                      শপ সম্পর্কে
                     </Link>
                   </div>
                 )}
@@ -1335,7 +1356,11 @@ export default function Navbar() {
                 </div>
               ) : (
                 <Link
-                  href="/login"
+                  href={buildLoginHref(
+                    `${pathname || ""}${
+                      typeof window !== "undefined" ? window.location.search : ""
+                    }`
+                  )}
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#1677ff] hover:bg-[#4096ff] text-white text-sm font-medium transition-colors shadow-sm"
                 >

@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "আমার অর্ডারসমূহ (My Orders) | BASAR Group Super Shop",
+  title: "আমার অর্ডারসমূহ",
   description: "আপনার সকল অর্ডারের লাইভ ট্র্যাকিং ও বিস্তারিত তথ্য",
 };
 
@@ -129,7 +129,7 @@ export default async function UserOrdersPage() {
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-[0_1px_2px_0_rgba(0,0,0,0.03)] shrink-0 self-start sm:self-auto">
             <span className="size-2 rounded-full bg-[#1677ff]" />
-            <span>মোট অর্ডার: {orders.length} টি</span>
+            <span>মোট অর্ডার: {orders.length.toLocaleString("bn-BD")} টি</span>
           </div>
         </div>
       </div>
@@ -145,12 +145,13 @@ export default async function UserOrdersPage() {
               কোনো অর্ডারের রেকর্ড পাওয়া যায়নি
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
-              আপনি এখনো কোনো পণ্য অর্ডার করেননি। আমাদের সুপার শপ থেকে আপনার পছন্দের গ্যাজেটটি বেছে নিন।
+              আপনি এখনো কোনো পণ্য অর্ডার করেননি। আমাদের সুপার শপ থেকে তাজা রেডি-টু-কুক ফিশ, কম্বো ও শাক-সবজি বেছে নিন।
             </p>
           </div>
           <Link
             href="/super-shop"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#1677ff] hover:bg-[#1677ff]/90 text-white transition-colors shadow-xs"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold transition-opacity hover:opacity-90 shadow-xs"
+            style={{ backgroundColor: "#1677ff", color: "#ffffff" }}
           >
             <ShoppingBag className="size-4" />
             <span>কেনাকাটা শুরু করুন</span>

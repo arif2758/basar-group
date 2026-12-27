@@ -59,7 +59,7 @@ const hubCards = [
     badge: "স্বচ্ছ হিসাব",
   },
   {
-    href: "/foundation/contact",
+    href: "/contact",
     title: "যোগাযোগ ও জরুরি হেল্পলাইন",
     icon: PhoneCall,
     subtitle: "২৪/৭ জরুরি হটলাইন, অফিস লোকেশন ও সরাসরি WhatsApp চ্যাট",
@@ -71,47 +71,50 @@ const hubCards = [
 
 export default function QuickNavHub() {
   return (
-    <section className="py-12 sm:py-16 bg-white dark:bg-[#141414] transition-colors duration-200">
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="max-w-3xl mx-auto text-center mb-10">
-          <h2 className="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            সমাজকল্যাণমূলক সেবার প্রবেশদ্বার
+    <section className="py-10 sm:py-12 bg-white dark:bg-[#070b14] transition-colors duration-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="max-w-2xl mx-auto text-center mb-7 sm:mb-8">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            ফাউন্ডেশনের সেবাসমূহ
           </h2>
-          <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-            আপনার প্রয়োজনীয় সেবা বা কার্যক্রমে সরাসরি অংশ নিতে নিচে ক্লিক করুন
+          <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            প্রয়োজনীয় সেবা বা কার্যক্রমে সরাসরি যেতে নিচে ক্লিক করুন
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
           {hubCards.map((card) => {
             const Icon = card.icon;
             return (
               <Link
                 key={card.href}
                 href={card.href}
-                className="group p-6 rounded-2xl bg-slate-50/70 dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] hover:border-[#1677ff] dark:hover:border-[#1677ff] hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+                className="group p-4 sm:p-5 rounded-2xl bg-slate-50/70 dark:bg-[#141414] border border-slate-200 dark:border-[#303030] hover:border-[#1677ff] dark:hover:border-[#1677ff] hover:shadow-md transition-all duration-200 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center justify-between mb-3">
                     <div
-                      className={`size-12 rounded-xl bg-gradient-to-r ${card.color} text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform`}
+                      className={`size-10 rounded-xl bg-gradient-to-r ${card.color} text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform`}
                     >
-                      <Icon className="size-6" />
+                      <Icon className="size-5" />
                     </div>
                     <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${card.bgAccent}`}>
                       {card.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-[#1677ff] dark:group-hover:text-[#4096ff] transition-colors">
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-[#1677ff] dark:group-hover:text-[#4096ff] transition-colors">
                     {card.title}
                   </h3>
-                  <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
                     {card.subtitle}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-slate-200/60 dark:border-[#262626] flex items-center justify-between text-xs font-bold text-[#1677ff] dark:text-[#4096ff]">
+                <div
+                  style={{ color: "#1677ff" }}
+                  className="mt-3.5 pt-2.5 border-t border-slate-200/60 dark:border-[#262626] flex items-center justify-between text-xs font-bold"
+                >
                   <span>বিস্তারিত দেখুন</span>
                   <ArrowRight className="size-4 transform group-hover:translate-x-1 transition-transform" />
                 </div>

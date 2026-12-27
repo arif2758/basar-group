@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
+import { submitContactForm } from "@/actions/contact";
 
 export interface JobData {
   _id: string;
@@ -45,7 +46,7 @@ const DEFAULT_JOBS: JobData[] = [
     companyName: "BASAR Tech Solutions",
     category: "software_dev",
     jobType: "full_time",
-    location: "ফরিদপুর / হাইব্রিড",
+    location: "উত্তর বালাশুর, শ্রীনগর, মুন্সীগঞ্জ / হাইব্রিড",
     salaryRange: "৳ ২৫,০০০ - ৳ ৩৫,০০০",
     experienceLevel: "১-২ বছর / ফ্রেশার",
     deadline: "২০২৬-১০-৩০",
@@ -88,10 +89,10 @@ const DEFAULT_JOBS: JobData[] = [
   {
     _id: "j3",
     title: "Digital Marketing & SEO Executive",
-    companyName: "BASAR Super Shop & Wings",
+    companyName: "BASAR Super Shop & Departments",
     category: "digital_marketing",
     jobType: "full_time",
-    location: "ফরিদপুর সদর",
+    location: "শ্রীনগর, মুন্সীগঞ্জ",
     salaryRange: "৳ ২০,০০০ - ৳ ৩০,০০০",
     experienceLevel: "১+ বছর",
     deadline: "২০২৬-১০-২৮",
@@ -110,8 +111,9 @@ const DEFAULT_JOBS: JobData[] = [
 ];
 
 export default function JobsClient({ initialJobs }: { initialJobs?: JobData[] }) {
-  const [jobs, setJobs] = useState<JobData[]>(
-    initialJobs && initialJobs.length > 0 ? initialJobs : DEFAULT_JOBS
+  const isPreview = !initialJobs || initialJobs.length === 0;
+  const [jobs] = useState<JobData[]>(
+    isPreview ? DEFAULT_JOBS : initialJobs
   );
 
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -159,14 +161,30 @@ export default function JobsClient({ initialJobs }: { initialJobs?: JobData[] })
       createdAt: new Date().toISOString(),
     };
 
+    let saved = false;
     try {
-      await fetch("/api/admin/it-park/applications", {
+      const res = await fetch("/api/admin/it-park/applications", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      saved = res.ok;
     } catch {
-      // optimistic
+      saved = false;
+    }
+
+    if (!saved) {
+      const fd = new FormData();
+      fd.set("name", payload.applicantName);
+      fd.set("phone", payload.phone);
+      fd.set("email", payload.email);
+      fd.set("subject", `IT Job আবেদন: ${payload.jobTitle}`);
+      fd.set(
+        "message",
+        `পোর্টফোলিও/সিভি: ${payload.portfolioUrl || "দেওয়া হয়নি"}\nGitHub/LinkedIn: ${payload.githubUrl || "দেওয়া হয়নি"}\nসংক্ষিপ্ত পরিচয়: ${payload.coverLetter || "দেওয়া হয়নি"}`
+      );
+      fd.set("source", "/it-park/jobs");
+      await submitContactForm(fd);
     }
 
     setApplyJob(null);
@@ -185,10 +203,17 @@ export default function JobsClient({ initialJobs }: { initialJobs?: JobData[] })
       <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-2xl p-6 shadow-sm space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Briefcase className="w-6 h-6 text-[#1677ff]" />
-              আইটি জব বোর্ড ও ক্যারিয়ার পোর্টাল
-            </h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Briefcase className="w-6 h-6 text-[#1677ff]" />
+                আইটি জব বোর্ড ও ক্যারিয়ার পোর্টাল
+              </h2>
+              {isPreview && (
+                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50">
+                  নমুনা সার্কুলার
+                </span>
+              )}
+            </div>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
               বাছার গ্রুপ ও সহযোগী প্রযুক্তি প্রতিষ্ঠানে ফুল-টাইম, পার্ট-টাইম ও রিমোট চাকরির সুযোগ
             </p>

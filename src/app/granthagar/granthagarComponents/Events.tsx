@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from "react";
+import Link from "next/link";
 import { gsap, useGSAP, ScrollTrigger } from "@/utils/mockGsap";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import {
@@ -12,6 +13,7 @@ import {
   Star,
   MapPin,
   BookOpen,
+  Info,
 } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -59,22 +61,22 @@ const Events: React.FC = () => {
 
   const currentQuiz = {
     title: "ডিসেম্বর রিডিং চ্যালেঞ্জ কুইজ",
-    date: "28 ডিসেম্বর, 2024",
+    date: "২০ ডিসেম্বর, ২০২৬",
     time: "সন্ধ্যা 7:00 - রাত 8:30",
     location: "অনলাইন (Zoom এর মাধ্যমে)",
     participants: 145,
     maxParticipants: 200,
     prizes: [
       {
-        position: "1ম স্থান",
-        reward: "iPad Mini + বিশেষ বই সংগ্রহ",
-        value: "৳45,000",
+        position: "১ম স্থান",
+        reward: "বিশেষ বই সেট ও সম্মাননা স্মারক",
+        value: "৳১,৫০০ মানের",
       },
-      { position: "2য় স্থান", reward: "বই ক্রয়ের ভাউচার", value: "৳1,000" },
+      { position: "২য় স্থান", reward: "বই ক্রয়ের ভাউচার ও সনদ", value: "৳১,০০০" },
       {
-        position: "3য় স্থান",
-        reward: "3 মাসের প্রিমিয়াম মেম্বারশিপ",
-        value: "৳600",
+        position: "৩য় স্থান",
+        reward: "পছন্দের ২টি বই ও সনদ",
+        value: "৳৫০০ মানের",
       },
     ],
     topics: [
@@ -83,55 +85,55 @@ const Events: React.FC = () => {
       "Atomic Habits by James Clear",
       "1984 by George Orwell",
     ],
-    registrationDeadline: "25 ডিসেম্বর, 2024",
+    registrationDeadline: "১৮ ডিসেম্বর, ২০২৬",
   };
 
   const pastWinners = [
     {
-      month: "নভেম্বর 2024",
+      month: "নভেম্বর ২০২৬",
       quiz: "Philosophy & Self-Development Quiz",
       winners: [
         {
           name: "সারাহ আহমেদ",
-          position: "1st",
-          prize: "Kindle ই-রিডার",
-          university: "University of Dhaka",
+          position: "১ম",
+          prize: "বিশেষ বই সেট",
+          university: "শ্রীনগর সরকারি কলেজ",
         },
         {
           name: "করিম হাসান",
-          position: "2nd",
-          prize: "বই ভাউচার (৳500)",
-          university: "BUET",
+          position: "২য়",
+          prize: "বই ভাউচার (৳৫০০)",
+          university: "বালাশুর উচ্চ বিদ্যালয়",
         },
         {
           name: "নাদিয়া খান",
-          position: "3rd",
-          prize: "প্রিমিয়াম মেম্বারশিপ",
-          university: "NSU",
+          position: "৩য়",
+          prize: "সম্মাননা সনদ ও বই",
+          university: "স্থানীয় শিক্ষার্থী",
         },
       ],
     },
     {
-      month: "অক্টোবর 2024",
-      quiz: "Science & Technology Quiz",
+      month: "অক্টোবর ২০২৬",
+      quiz: "বিজ্ঞান ও সাধারণ জ্ঞান কুইজ",
       winners: [
         {
           name: "আহমেদ রহমান",
-          position: "1st",
-          prize: "iPad",
-          university: "IUT",
+          position: "১ম",
+          prize: "বিশেষ বই সেট",
+          university: "স্থানীয় শিক্ষার্থী",
         },
         {
           name: "ফাতিমা আলী",
-          position: "2nd",
-          prize: "বই ভাউচার (৳500)",
-          university: "AIUB",
+          position: "২য়",
+          prize: "বই ভাউচার (৳৫০০)",
+          university: "শ্রীনগর সরকারি কলেজ",
         },
         {
           name: "মাহমুদ হাসান",
-          position: "3rd",
-          prize: "প্রিমিয়াম মেম্বারশিপ",
-          university: "EWU",
+          position: "৩য়",
+          prize: "সম্মাননা সনদ ও বই",
+          university: "বালাশুর উচ্চ বিদ্যালয়",
         },
       ],
     },
@@ -141,9 +143,9 @@ const Events: React.FC = () => {
     {
       id: 1,
       title: "বুক ক্লাব: 'The Alchemist' নিয়ে উন্মুক্ত আলোচনা",
-      date: "15 জানুয়ারি, 2025",
-      time: "সন্ধ্যা 6:00 - 7:30",
-      location: "কমিউনিটি সেন্টার, ধানমন্ডি",
+      date: "১৫ জানুয়ারি, ২০২৭",
+      time: "সন্ধ্যা ৬:০০ - ৭:৩০",
+      location: "বাছার বাড়ি ক্যাম্পাস, উত্তর বালাশুর",
       type: "বুক ক্লাব",
       participants: 25,
       maxParticipants: 30,
@@ -153,7 +155,7 @@ const Events: React.FC = () => {
     {
       id: 2,
       title: "স্পিড রিডিং ও দ্রুত পাঠ কর্মশালা",
-      date: "20 জানুয়ারি, 2025",
+      date: "২০ জানুয়ারি, ২০২৭",
       time: "দুপুর 2:00 - বিকাল 5:00",
       location: "অনলাইন",
       type: "ওয়ার্কশপ",
@@ -165,9 +167,9 @@ const Events: React.FC = () => {
     {
       id: 3,
       title: "লেখক সম্মিলনী ও আড্ডা: সমকালীন সাহিত্যিকদের সাথে",
-      date: "5 ফেব্রুয়ারি, 2025",
+      date: "৫ ফেব্রুয়ারি, ২০২৭",
       time: "বিকাল 4:00 - সন্ধ্যা 6:00",
-      location: "বিশ্বসাহিত্য কেন্দ্র",
+      location: "বাছার বাড়ি ক্যাম্পাস, উত্তর বালাশুর",
       type: "লেখক আড্ডা",
       participants: 42,
       maxParticipants: 80,
@@ -255,11 +257,15 @@ const Events: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         
         {/* Header */}
-        <div ref={headerRef} className="text-center mb-12">
-          <h1 data-header-title className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">
+        <div ref={headerRef} className="text-center mb-10">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800/50 text-sky-700 dark:text-sky-300 text-[11px] font-semibold mb-3">
+            <Info className="w-3.5 h-3.5 shrink-0" />
+            <span>নমুনা সূচি — আসল ইভেন্ট ও কুইজের তারিখ ঘোষণা হলে এখানে আপডেট হবে</span>
+          </div>
+          <h1 data-header-title className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-2.5">
             ইভেন্ট ও মাসিক কুইজ প্রতিযোগিতা
           </h1>
-          <p data-header-desc className="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">
+          <p data-header-desc className="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
             আমাদের কমিউনিটি ইভেন্টে অংশ নিন, মাসিক কুইজে মেধা যাচাই করে জিতে নিন আকর্ষণীয় পুরস্কার এবং যুক্ত হোন বইপ্রেমীদের সাথে।
           </p>
         </div>
@@ -360,25 +366,25 @@ const Events: React.FC = () => {
                   <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
                     <div data-countdown-item className="bg-slate-700/40 dark:bg-[#141414] rounded-lg p-2.5 sm:p-3 border border-slate-600/40 dark:border-[#303030]">
                       <div className="text-xl sm:text-2xl font-bold text-amber-400">
-                        {timeLeft.days}
+                        {timeLeft.days.toLocaleString("bn-BD")}
                       </div>
                       <div className="text-xs text-slate-400 mt-0.5">দিন</div>
                     </div>
                     <div data-countdown-item className="bg-slate-700/40 dark:bg-[#141414] rounded-lg p-2.5 sm:p-3 border border-slate-600/40 dark:border-[#303030]">
                       <div className="text-xl sm:text-2xl font-bold text-amber-400">
-                        {timeLeft.hours}
+                        {timeLeft.hours.toLocaleString("bn-BD")}
                       </div>
                       <div className="text-xs text-slate-400 mt-0.5">ঘণ্টা</div>
                     </div>
                     <div data-countdown-item className="bg-slate-700/40 dark:bg-[#141414] rounded-lg p-2.5 sm:p-3 border border-slate-600/40 dark:border-[#303030]">
                       <div className="text-xl sm:text-2xl font-bold text-amber-400">
-                        {timeLeft.minutes}
+                        {timeLeft.minutes.toLocaleString("bn-BD")}
                       </div>
                       <div className="text-xs text-slate-400 mt-0.5">মিনিট</div>
                     </div>
                     <div data-countdown-item className="bg-slate-700/40 dark:bg-[#141414] rounded-lg p-2.5 sm:p-3 border border-slate-600/40 dark:border-[#303030]">
                       <div className="text-xl sm:text-2xl font-bold text-amber-400">
-                        {timeLeft.seconds}
+                        {timeLeft.seconds.toLocaleString("bn-BD")}
                       </div>
                       <div className="text-xs text-slate-400 mt-0.5">সেকেন্ড</div>
                     </div>
@@ -414,18 +420,24 @@ const Events: React.FC = () => {
             </div>
 
             <div className="text-center mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-              <a 
-                href="/granthagar/membership"
-                className="bg-emerald-600 hover:bg-emerald-500 text-white px-7 py-3 rounded-xl font-medium text-sm transition-colors shadow-sm active:scale-[0.99]"
+              <Link
+                href="/granthagar/membership#apply"
+                style={{ backgroundColor: "#059669", color: "#ffffff", borderColor: "transparent" }}
+                className="inline-flex items-center justify-center hover:brightness-110 px-7 py-3 rounded-xl font-bold text-sm transition-all shadow-sm active:scale-[0.99]"
               >
                 এখনই নিবন্ধন করুন
-              </a>
-              <a 
+              </Link>
+              <Link
                 href="/granthagar/reading-tracker"
-                className="border border-slate-600 dark:border-[#303030] bg-transparent hover:bg-slate-800 text-slate-300 px-7 py-3 rounded-xl font-medium text-sm transition-colors"
+                style={{
+                  backgroundColor: "rgba(255, 255, 255, 0.12)",
+                  color: "#ffffff",
+                  border: "1px solid rgba(255, 255, 255, 0.16)",
+                }}
+                className="inline-flex items-center justify-center hover:brightness-125 px-7 py-3 rounded-xl font-semibold text-sm transition-all"
               >
                 নিয়মাবলী ও প্রস্তুতি
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -539,12 +551,13 @@ const Events: React.FC = () => {
                   </div>
                 </div>
 
-                <a
-                  href="/granthagar/membership"
-                  className="block text-center w-full bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 px-4 rounded-lg font-medium text-xs shadow-sm transition-colors active:scale-[0.99]"
+                <Link
+                  href="/granthagar/membership#apply"
+                  style={{ backgroundColor: "#059669", color: "#ffffff", borderColor: "transparent" }}
+                  className="flex items-center justify-center w-full h-10 hover:brightness-110 rounded-xl font-bold text-xs shadow-sm transition-all active:scale-[0.99]"
                 >
                   নিবন্ধন করুন
-                </a>
+                </Link>
               </div>
             ))}
           </div>

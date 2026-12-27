@@ -39,7 +39,7 @@ export default function CurrentBorrowerCard({
               বইটি বর্তমানে লাইব্রেরির বাইরে আছে
             </h4>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              বাছার পরিবারের একজন পাঠক বর্তমানে বইটি পড়ছেন
+              গ্রন্থাগারের একজন পাঠক বর্তমানে বইটি পড়ছেন
             </p>
           </div>
         </div>

@@ -4,7 +4,7 @@ import { dbConnect } from "@/lib/db";
 import { ITEvent } from "@/models/ITEvent";
 
 export const metadata = {
-  title: "সেমিনার ও টেক ইভেন্ট | বাছার আইটি পার্ক",
+  title: "সেমিনার ও টেক ইভেন্ট",
   description: "বাছার হ্যাকাথন, ফ্রিল্যান্সিং সেমিনার ও প্রযুক্তি কর্মশালায় অংশ নিন ও ডিজিটাল পাস সংগ্রহ করুন।",
 };
 

@@ -22,6 +22,7 @@ export function CategoryNavClient({ categories }: CategoryNavClientProps) {
   const [isScrolling, setIsScrolling] = useState(false);
 
   const [isVisible, setIsVisible] = useState(true);
+  const [isPastTagline, setIsPastTagline] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
 
   useEffect(() => {
@@ -31,6 +32,7 @@ export function CategoryNavClient({ categories }: CategoryNavClientProps) {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const currentScrollY = window.scrollY;
+          setIsPastTagline(currentScrollY > 24);
 
           if (currentScrollY < 120) {
             setIsVisible(true);
@@ -115,11 +117,28 @@ export function CategoryNavClient({ categories }: CategoryNavClientProps) {
     requestAnimationFrame(animateScroll);
   };
 
-  const isActive = (slug: string) => pathname.startsWith(`/super-shop/products/${slug}`);
+  const getCategoryLabel = (slug: string, fallback: string) => {
+    if (slug === "ready-to-cook-fish") return "ফিশ";
+    if (slug === "ready-to-cook-combos") return "কম্বো";
+    if (slug === "ready-to-cook-veg") return "শাক-সবজি";
+    return fallback;
+  };
+
+  const getCategoryHref = (slug: string) => {
+    if (slug === "ready-to-cook-fish") return "/super-shop/ready-fish";
+    if (slug === "ready-to-cook-veg") return "/super-shop/ready-veg";
+    if (slug === "ready-to-cook-combos") return "/super-shop/combos";
+    return `/super-shop/products/${slug}`;
+  };
+
+  const isActive = (slug: string) => {
+    const href = getCategoryHref(slug);
+    return pathname.startsWith(href);
+  };
   const isAllActive = pathname === "/super-shop/products";
 
   const handleClick = (slug: string) => {
-    router.push(`/super-shop/products/${slug}`);
+    router.push(getCategoryHref(slug));
   };
 
   if (categories.length === 0) return null;
@@ -128,8 +147,9 @@ export function CategoryNavClient({ categories }: CategoryNavClientProps) {
     <>
       <div
         className={cn(
-          "fixed top-[50px] left-0 right-0 z-40 bg-transparent transition-transform duration-300 ease-in-out pointer-events-none",
-          !isVisible && "-translate-y-full",
+          "lg:hidden fixed left-0 right-0 z-40 bg-transparent transition-all duration-300 ease-in-out pointer-events-none",
+          isPastTagline ? "top-[50px]" : "top-[80px]",
+          !isVisible && "-translate-y-[calc(100%+30px)] opacity-0",
         )}
         aria-label="Category navigation"
       >
@@ -161,23 +181,34 @@ export function CategoryNavClient({ categories }: CategoryNavClientProps) {
                   : "bg-white dark:bg-[#1f1f1f] border-slate-200 dark:border-[#303030] text-slate-700 dark:text-slate-300 hover:border-[#91caff] dark:hover:border-[#15325b] hover:text-[#1677ff] dark:hover:text-[#3c89e8] hover:bg-[#e6f4ff]/40 dark:hover:bg-[#111a2c]/40",
               )}
             >
-              সব (All)
+              সব
             </button>
 
-            {categories.map(({ name, slug }) => (
-              <button
-                key={slug}
-                onClick={() => handleClick(slug)}
-                className={cn(
-                  "rounded-full px-4 text-xs h-8 transition-all duration-150 font-medium shrink-0 whitespace-nowrap border cursor-pointer",
-                  isActive(slug)
-                    ? "bg-[#e6f4ff] text-[#1677ff] border-[#91caff] dark:bg-[#111a2c] dark:text-[#3c89e8] dark:border-[#15325b] shadow-xs font-semibold"
-                    : "bg-white dark:bg-[#1f1f1f] border-slate-200 dark:border-[#303030] text-slate-700 dark:text-slate-300 hover:border-[#91caff] dark:hover:border-[#15325b] hover:text-[#1677ff] dark:hover:text-[#3c89e8] hover:bg-[#e6f4ff]/40 dark:hover:bg-[#111a2c]/40",
-                )}
-              >
-                {name}
-              </button>
-            ))}
+            {categories.map(({ name, slug }) => {
+              const active = isActive(slug);
+              const activeStyle =
+                slug === "ready-to-cook-fish"
+                  ? "bg-sky-50 text-sky-700 border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800 shadow-xs font-semibold"
+                  : slug === "ready-to-cook-veg"
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800 shadow-xs font-semibold"
+                    : slug === "ready-to-cook-combos"
+                      ? "bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800 shadow-xs font-semibold"
+                      : "bg-[#e6f4ff] text-[#1677ff] border-[#91caff] dark:bg-[#111a2c] dark:text-[#3c89e8] dark:border-[#15325b] shadow-xs font-semibold";
+              return (
+                <button
+                  key={slug}
+                  onClick={() => handleClick(slug)}
+                  className={cn(
+                    "rounded-full px-4 text-xs h-8 transition-all duration-150 font-medium shrink-0 whitespace-nowrap border cursor-pointer",
+                    active
+                      ? activeStyle
+                      : "bg-white dark:bg-[#1f1f1f] border-slate-200 dark:border-[#303030] text-slate-700 dark:text-slate-300 hover:border-[#91caff] dark:hover:border-[#15325b] hover:text-[#1677ff] dark:hover:text-[#3c89e8] hover:bg-[#e6f4ff]/40 dark:hover:bg-[#111a2c]/40",
+                  )}
+                >
+                  {getCategoryLabel(slug, name)}
+                </button>
+              );
+            })}
           </div>
           </div>
         </div>
@@ -194,8 +225,8 @@ export function CategoryNavClient({ categories }: CategoryNavClientProps) {
           </button>
         )}
       </div>
-      {/* Spacer so content does not go under the fixed category navbar */}
-      <div className="h-10" />
+      {/* Spacer so content does not go under the fixed category navbar (mobile/tablet only) */}
+      <div className="h-10 lg:hidden" />
     </>
   );
 }

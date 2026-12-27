@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AidRequestSection from "../foundationComponents/AidRequestSection";
 
 export const metadata: Metadata = {
-  title: "মানবিক সহায়তার আবেদন ও ট্র্যাকিং | বাছার ফাউন্ডেশন - BASAR Foundation",
+  title: "মানবিক সহায়তার আবেদন | বাছার ফাউন্ডেশন",
   description:
     "চিকিৎসা, শিক্ষা ফি, জরুরি খাদ্য ত্রাণ বা জীবিকা অর্জনের জন্য সরাসরি বাছার ফাউন্ডেশনে আবেদন করুন। কোনো মধ্যস্থতাকারী নেই।",
   openGraph: {

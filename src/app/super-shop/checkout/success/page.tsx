@@ -23,6 +23,7 @@ import { toast } from "sonner";
 function SuccessContent() {
   const searchParams = useSearchParams();
   const orderNumber = searchParams.get("order");
+  const deliverySlot = searchParams.get("slot");
   const { data: session } = useSession();
   const [copied, setCopied] = useState(false);
 
@@ -125,7 +126,9 @@ function SuccessContent() {
               </div>
               <div className="space-y-0.5">
                 <p className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-white">৩. ডেলিভারি</p>
-                <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">২৪–৪৮ ঘণ্টা</p>
+                <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
+                  {deliverySlot ? deliverySlot : "২৪–৪৮ ঘণ্টা"}
+                </p>
               </div>
             </div>
           </div>
@@ -167,7 +170,7 @@ function SuccessContent() {
         {/* WhatsApp Support */}
         <div className="pt-4 flex items-center justify-center">
           <a
-            href="https://wa.me/8801568390014"
+            href="https://wa.me/8801742413416"
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-[#f6ffed] dark:bg-[#162312] border border-[#b7eb8f] dark:border-[#274916] px-4 py-2 rounded-full inline-flex items-center gap-2 hover:bg-[#e6f7d9] transition-all shadow-xs"

@@ -346,7 +346,7 @@ const Programs = () => {
             <div className="text-center mb-8">
               <Calendar className="w-10 h-10 text-emerald-600 dark:text-emerald-400 mx-auto mb-3" />
               <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight">
-                আসন্ন উন্নয়ন প্রকল্পসমূহ - 2025
+                আসন্ন উন্নয়ন প্রকল্পসমূহ - ২০২৬–২০২৭
               </h3>
               <p className="text-base text-slate-600 dark:text-slate-400">
                 কমিউনিটি সেবার পরিধি আরও বিস্তৃত করতে নতুন ও যুগান্তকারী উদ্যোগ
@@ -365,7 +365,7 @@ const Programs = () => {
                   দূরবর্তী প্রত্যন্ত অঞ্চলের শিশুদের কাছে আধুনিক প্রযুক্তিনির্ভর শিক্ষা পৌঁছে দিতে ভ্রাম্যমাণ বাস ল্যাব
                 </p>
                 <div className="text-blue-600 dark:text-blue-400 font-semibold text-xs mt-3">
-                  Q2 2025 Launch
+                  ২০২৬ দ্বিতীয়ার্ধ
                 </div>
               </div>
 
@@ -380,7 +380,7 @@ const Programs = () => {
                   নারী উদ্যোক্তাদের জন্য ব্যবহারিক হস্তশিল্প প্রশিক্ষণ ও স্বাবলম্বী হওয়ার ক্ষুদ্র সহায়তা
                 </p>
                 <div className="text-green-600 dark:text-green-400 font-semibold text-xs mt-3">
-                  Q3 2025 Launch
+                  ২০২৭ প্রথমার্ধ
                 </div>
               </div>
 
@@ -395,7 +395,7 @@ const Programs = () => {
                   আধুনিক কৃষি প্রযুক্তি ও মাটির স্বাস্থ্য পরীক্ষা সমৃদ্ধ সমন্বিত কৃষক সহায়তা কেন্দ্র
                 </p>
                 <div className="text-amber-600 dark:text-amber-400 font-semibold text-xs mt-3">
-                  Q4 2025 Launch
+                  ২০২৭ দ্বিতীয়ার্ধ
                 </div>
               </div>
             </div>

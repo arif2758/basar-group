@@ -93,7 +93,7 @@ const FooterFoundation = () => {
               <div className="flex items-center space-x-3">
                 <MapPin className="w-5 h-5 text-amber-400 flex-shrink-0" />
                 <span className="text-gray-300 text-sm">
-                  বাছার ফাউন্ডেশন ভবন, মাদারীপুর, বাংলাদেশ
+                  বাছার বাড়ি, উত্তর বালাশুর, শ্রীনগর, মুন্সীগঞ্জ
                 </span>
               </div>
               <div className="flex items-center space-x-3">
@@ -102,7 +102,7 @@ const FooterFoundation = () => {
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-sky-400 flex-shrink-0" />
-                <span className="text-gray-300 text-sm">info@basarfoundation.org</span>
+                <span className="text-gray-300 text-sm">info@basargroup.org</span>
               </div>
             </div>
 
@@ -187,7 +187,7 @@ const FooterFoundation = () => {
               className="bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-full transition-all duration-300 flex items-center space-x-2 group text-sm"
             >
               <Download className="w-4 h-4 text-amber-400" />
-              <span>বার্ষিক প্রতিবেদন 2024</span>
+              <span>বার্ষিক প্রতিবেদন ২০২৬</span>
               <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transform translate-x-0 group-hover:translate-x-1 transition-all duration-200" />
             </button>
             <button

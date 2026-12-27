@@ -1,0 +1,1416 @@
+[
+  {
+    "title": "পালং শাক (বাছাই ও ধোয়া)",
+    "slug": "palong-shak-ready-pack",
+    "sku": "RV-PALONG-001",
+    "shortDesc": "তাজা কচি পালং শাক, পাতা বাছাই করে লবণ-পানিতে ধোয়া ও রান্নার জন্য প্রস্তুত।",
+    "description": "স্থানীয় খামার থেকে সংগৃহীত রাসায়নিক মুক্ত কচি পালং শাক। শিকড় ও নষ্ট পাতা ফেলে দিয়ে ভালোভাবে পরিষ্কার ও ধুয়ে ফুড-গ্রেড পাউচে প্যাক করা হয়।",
+    "regularPrice": 60,
+    "salePrice": 50,
+    "stockQuantity": 40,
+    "thumbnail": "https://images.pexels.com/photos/576831/pexels-photo-576831.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/576831/pexels-photo-576831.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "পালং শাক রেডি টু কুক",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "ready_veg",
+    "subCategory": "পাতা শাক",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "বাছাই ও ধোয়া",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 60,
+        "salePrice": 50,
+        "stockQuantity": 40
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 115,
+        "salePrice": 95,
+        "stockQuantity": 25
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "vegCut",
+        "label": "কাটিং ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "ভাজি কুচি",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ঝোল কাট (মাঝারি)",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "আস্ত পাতা বাছাই",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "cleaningStyle",
+        "label": "পরিষ্কারের ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "লবণ-পানিতে ধোয়া ও রেডি",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "হালকা ধোয়া (বেশি সময় সতেজ)",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "রসুন-কাঁচা মরিচ কুচি প্যাক",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "স্থানীয় কৃষক",
+      "packagingType": "Food-Grade Pouch",
+      "shelfLifeDays": 2,
+      "netWeightNote": "শিকড় ও নষ্ট পাতা ফেলে সম্পূর্ণ পরিষ্কার নিট ওজন।",
+      "storageInstruction": "ফ্রিজে ০–৪° সে. তাপমাত্রায় রাখুন। ২ দিনের মধ্যে রান্না করলে সেরা স্বাদ পাবেন।",
+      "suitableFor": [
+        "ভাজি",
+        "ডাল-শাক",
+        "চিংড়ি-পালং",
+        "ঝোল"
+      ],
+      "processingTimeMins": 20,
+      "cookDifficulty": "সহজ"
+    },
+    "pairedSlugs": [
+      "chingri-2-2.5kg-sadharan",
+      "roi-1.5-2kg-sadharan",
+      "onion-chili-ginger-mix-pack"
+    ],
+    "tags": [
+      "পালং শাক",
+      "শাক-সবজি",
+      "ready-veg",
+      "বাছাই ও ধোয়া"
+    ],
+    "features": [
+      "শিকড় ও নষ্ট পাতা সম্পূর্ণ বাছাই করা",
+      "লবণ-পানিতে স্বাস্থ্যসম্মতভাবে ধোয়া",
+      "কোনো রাসায়নিক বা রঙ নেই",
+      "সেম-ডে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "ধরন",
+        "value": "পাতা শাক"
+      },
+      {
+        "key": "উৎস",
+        "value": "স্থানীয় খামার"
+      },
+      {
+        "key": "ন্যূনতম প্যাক",
+        "value": "৫০০ গ্রাম"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.9,
+      "count": 92
+    }
+  },
+  {
+    "title": "লাল শাক ও ডাঁটা (রেডি কাট)",
+    "slug": "lal-shak-ready-pack",
+    "sku": "RV-LALSHAK-002",
+    "shortDesc": "তাজা লাল শাক পরিষ্কার, বাছাই ও কুচি করা—সরাসরি কড়াইয়ে দেওয়ার জন্য তৈরি।",
+    "description": "প্রতিদিন সকালে সংগ্রহ করা টাটকা লাল শাক। নষ্ট পাতা বাদ দিয়ে ভালো করে ধুয়ে আপনার পছন্দমতো ভাজি বা ঝোলের জন্য কেটে দেওয়া হয়।",
+    "regularPrice": 65,
+    "salePrice": 55,
+    "stockQuantity": 35,
+    "thumbnail": "https://images.pexels.com/photos/1435904/pexels-photo-1435904.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/1435904/pexels-photo-1435904.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "লাল শাক রেডি প্যাক",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "ready_veg",
+    "subCategory": "পাতা শাক",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "বাছাই ও কুচি",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 65,
+        "salePrice": 55,
+        "stockQuantity": 35
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 120,
+        "salePrice": 100,
+        "stockQuantity": 20
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "vegCut",
+        "label": "কাটিং ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "ভাজি কুচি",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ডাঁটা সহ মাঝারি কাট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "শুধু পাতা বাছাই",
+            "extraPrice": 10,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "পেঁয়াজ-রসুন-মরিচ কুচি",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "দেশি খামার",
+      "packagingType": "Food-Grade Pouch",
+      "shelfLifeDays": 2,
+      "netWeightNote": "মাটি ও শিকড়মুক্ত পরিষ্কার নিট ওজন।",
+      "storageInstruction": "ফ্রিজে রাখুন এবং ৪৮ ঘণ্টার মধ্যে ব্যবহার করুন।",
+      "suitableFor": [
+        "ভাজি",
+        "চিংড়ি দিয়ে",
+        "ভর্তা"
+      ],
+      "processingTimeMins": 20,
+      "cookDifficulty": "সহজ"
+    },
+    "pairedSlugs": [
+      "chingri-2-2.5kg-sadharan",
+      "tengra-3.5-4kg-boro"
+    ],
+    "tags": [
+      "লাল শাক",
+      "শাক",
+      "ready-veg"
+    ],
+    "features": [
+      "হাতে বাছাই করা কচি শাক",
+      "পরিষ্কার পানিতে তিনবার ধোয়া",
+      "রান্নার সময় বাঁচায় ৩০ মিনিট"
+    ],
+    "specifications": [
+      {
+        "key": "ধরন",
+        "value": "পাতা শাক"
+      },
+      {
+        "key": "ন্যূনতম প্যাক",
+        "value": "৫০০ গ্রাম"
+      }
+    ],
+    "featured": false,
+    "trending": true,
+    "bestseller": false,
+    "ratings": {
+      "average": 4.8,
+      "count": 64
+    }
+  },
+  {
+    "title": "আলু-পটল ঝোল কাট প্যাক",
+    "slug": "alu-potol-jhol-pack",
+    "sku": "RV-ALUPOTOL-003",
+    "shortDesc": "মাছের ঝোলের জন্য খোসা ছাড়ানো ও সমান সাইজে কাটা আলু-পটল রেডি প্যাক।",
+    "description": "রুই, কাতলা বা যেকোনো মাছের ঝোলের জন্য পারফেক্ট কম্বিনেশন। আলু ও পটল খোসা ছাড়িয়ে, ধুয়ে, সমান টুকরো করে প্যাক করা হয়।",
+    "regularPrice": 90,
+    "salePrice": 75,
+    "stockQuantity": 45,
+    "thumbnail": "https://images.pexels.com/photos/144248/potatoes-vegetables-erdfrucht-bio-144248.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/144248/potatoes-vegetables-erdfrucht-bio-144248.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "আলু পটল ঝোল প্যাক",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "ready_veg",
+    "subCategory": "ঝোল কাট",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "ঝোল কাট",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 90,
+        "salePrice": 75,
+        "stockQuantity": 45
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 170,
+        "salePrice": 145,
+        "stockQuantity": 30
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "vegCut",
+        "label": "কাটিং সাইজ",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "ঝোল কাট (লম্বা পিস)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "কিউব কাট (ভুনা)",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "ভাজি স্লাইস",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "টমেটো + কাঁচা মরিচ যোগ করুন",
+            "extraPrice": 20,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "দেশি তাজা সবজি",
+      "packagingType": "Airtight Box",
+      "shelfLifeDays": 2,
+      "netWeightNote": "খোসা ও নষ্ট অংশ বাদ দিয়ে ১০০% ব্যবহারযোগ্য ওজন।",
+      "storageInstruction": "এয়ারটাইট বক্সেই ফ্রিজে সংরক্ষণ করুন।",
+      "suitableFor": [
+        "মাছের ঝোল",
+        "দম",
+        "ভুনা"
+      ],
+      "processingTimeMins": 20,
+      "cookDifficulty": "সহজ"
+    },
+    "pairedSlugs": [
+      "roi-1.5-2kg-sadharan",
+      "katla-2.5-3kg-sadharan",
+      "onion-chili-ginger-mix-pack"
+    ],
+    "tags": [
+      "আলু",
+      "পটল",
+      "ঝোল কাট",
+      "ready-veg"
+    ],
+    "features": [
+      "খোসা ছাড়ানো ও নিখুঁত ঝোল কাট",
+      "মাছের ঝোল রান্নার জন্য দারুণ সময় সাশ্রয়ী",
+      "এয়ারটাইট ফুড-গ্রেড বক্সে ডেলিভারি"
+    ],
+    "specifications": [
+      {
+        "key": "ধরন",
+        "value": "ঝোল কাট"
+      },
+      {
+        "key": "উপাদান",
+        "value": "আলু ৫০% + পটল ৫০%"
+      },
+      {
+        "key": "ন্যূনতম প্যাক",
+        "value": "৫০০ গ্রাম"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.9,
+      "count": 118
+    }
+  },
+  {
+    "title": "মিক্সড সবজি কারি প্যাক",
+    "slug": "mixed-veg-curry-pack",
+    "sku": "RV-MIX-004",
+    "shortDesc": "আলু, গাজর, টমেটো, শিম/বরবটি ও বেগুন—এক প্যাকেই সম্পূর্ণ সবজি তরকারি।",
+    "description": "প্রতিদিনের ব্যস্ত রান্নাঘরের জন্য তৈরি মিক্সড সবজি কারি প্যাক। ৫–৬ রকমের মৌসুমী তাজা সবজি পরিষ্কার করে সমান কিউবে কাটা।",
+    "regularPrice": 110,
+    "salePrice": 90,
+    "stockQuantity": 35,
+    "thumbnail": "https://images.pexels.com/photos/1400172/pexels-photo-1400172.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/1400172/pexels-photo-1400172.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "মিক্সড সবজি কারি প্যাক",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "ready_veg",
+    "subCategory": "মিক্স প্যাক",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "মিক্স কারি কাট",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 110,
+        "salePrice": 90,
+        "stockQuantity": 35
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 210,
+        "salePrice": 175,
+        "stockQuantity": 25
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "vegCut",
+        "label": "কাটিং ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "তরকারি কিউব",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "লাবড়া / ঘন্ট কাট",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "নুডুলস/ভাজি জুলিয়ান কাট",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "কাঁচা মরিচ ও ধনেপাতা প্যাক",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "মৌসুমী তাজা সবজি",
+      "packagingType": "Airtight Box",
+      "shelfLifeDays": 2,
+      "netWeightNote": "সম্পূর্ণ কাটা ও ধোয়া—কোনো ওয়েস্টেজ নেই।",
+      "storageInstruction": "ফ্রিজে রাখুন এবং ২ দিনের মধ্যে রান্না করুন।",
+      "suitableFor": [
+        "মিক্স কারি",
+        "লাবড়া",
+        "খাঁটি নিরামিষ",
+        "চায়নিজ সবজি"
+      ],
+      "processingTimeMins": 25,
+      "cookDifficulty": "সহজ"
+    },
+    "pairedSlugs": [
+      "pangas-2-2.5kg-sadharan",
+      "tilapia-1-1.5kg-sadharan"
+    ],
+    "tags": [
+      "মিক্স সবজি",
+      "ready-veg",
+      "কারি প্যাক"
+    ],
+    "features": [
+      "৫+ তাজা মৌসুমী সবজির স্বাস্থ্যকর মিক্স",
+      "১ প্যাক দিয়েই ৩–৪ জনের তরকারি",
+      "কোনো কাটা-বাছার ঝামেলা নেই"
+    ],
+    "specifications": [
+      {
+        "key": "ধরন",
+        "value": "মিক্স প্যাক"
+      },
+      {
+        "key": "ন্যূনতম প্যাক",
+        "value": "৫০০ গ্রাম"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.8,
+      "count": 104
+    }
+  },
+  {
+    "title": "গাজর, আলু ও মটরশুটি মিক্স (ভাজি প্যাক)",
+    "slug": "gajor-alu-motor-bhaji-pack",
+    "sku": "RV-GAJOR-005",
+    "shortDesc": "সকালের নাস্তা বা ফ্রাইড রাইসের জন্য চিকন কুচি করা গাজর, আলু ও মটরশুটি।",
+    "description": "রুটি-পরোটা বা ফ্রাইড রাইসের সাথে দ্রুত রান্নার জন্য পারফেক্ট। কচি গাজর ও আলু সমান চিকন কুচি করে মটরশুটির সাথে ফ্রেশ প্যাক করা।",
+    "regularPrice": 95,
+    "salePrice": 80,
+    "stockQuantity": 30,
+    "thumbnail": "https://images.pexels.com/photos/143133/pexels-photo-143133.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/143133/pexels-photo-143133.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "গাজর আলু মটরশুটি প্যাক",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "ready_veg",
+    "subCategory": "ভাজি কাট",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "ভাজি কুচি",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 95,
+        "salePrice": 80,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 180,
+        "salePrice": 150,
+        "stockQuantity": 20
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "vegCut",
+        "label": "কাটিং ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "ভাজি কুচি",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট কিউব (ফ্রাইড রাইস)",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "তাজা খামার",
+      "packagingType": "Vacuum Seal",
+      "shelfLifeDays": 3,
+      "netWeightNote": "খোসা ছাড়ানো সম্পূর্ণ রেডি নিট ওজন।",
+      "storageInstruction": "ভ্যাকুয়াম প্যাক ফ্রিজে ৩ দিন সতেজ থাকে।",
+      "suitableFor": [
+        "ভাজি",
+        "ফ্রাইড রাইস",
+        "নুডুলস",
+        "পোলাও"
+      ],
+      "processingTimeMins": 20,
+      "cookDifficulty": "সহজ"
+    },
+    "pairedSlugs": [
+      "onion-chili-ginger-mix-pack"
+    ],
+    "tags": [
+      "গাজর",
+      "ভাজি",
+      "ready-veg"
+    ],
+    "features": [
+      "খোসা ছাড়িয়ে সমান চিকন কুচি করা",
+      "টিফিন ও নাস্তায় ১০ মিনিটে রান্না",
+      "ভ্যাকুয়াম প্যাকে দীর্ঘক্ষণ সতেজ"
+    ],
+    "specifications": [
+      {
+        "key": "ধরন",
+        "value": "ভাজি কাট"
+      },
+      {
+        "key": "ন্যূনতম প্যাক",
+        "value": "৫০০ গ্রাম"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.7,
+      "count": 76
+    }
+  },
+  {
+    "title": "টমেটো, পেঁয়াজ ও কাঁচা মরিচ কিচেন মিক্স",
+    "slug": "onion-chili-ginger-mix-pack",
+    "sku": "RV-KMIX-006",
+    "shortDesc": "প্রতিদিনের মাছ-মাংস রান্নার বেস: খোসা ছাড়ানো পেঁয়াজ, টমেটো, মরিচ ও ধনেপাতা।",
+    "description": "চোখে জল না ফেলে রান্না করুন! প্রতিটি প্যাকে থাকছে কুচি বা স্লাইস করা দেশি লাল পেঁয়াজ, পাকা টমেটো, কাঁচা মরিচ ও তাজা ধনেপাতা।",
+    "regularPrice": 115,
+    "salePrice": 95,
+    "stockQuantity": 50,
+    "thumbnail": "https://images.pexels.com/photos/533280/pexels-photo-533280.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/533280/pexels-photo-533280.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "টমেটো পেঁয়াজ মরিচ কিচেন মিক্স",
+        "order": 0
+      },
+      {
+        "url": "https://images.pexels.com/photos/533342/pexels-photo-533342.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "দেশি লাল পেঁয়াজ",
+        "order": 1
+      }
+    ],
+    "status": "published",
+    "productType": "ready_veg",
+    "subCategory": "মিক্স প্যাক",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "কিচেন প্রিপ প্যাক",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 115,
+        "salePrice": 95,
+        "stockQuantity": 50
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 220,
+        "salePrice": 180,
+        "stockQuantity": 30
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "vegCut",
+        "label": "কাটিং ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "তরকারির কুচি/স্লাইস",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "বড় টুকরা (ভুনা/রোস্ট)",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "খোসা ছাড়ানো আস্ত",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "দেশি পেঁয়াজ ও টমেটো",
+      "packagingType": "Airtight Box",
+      "shelfLifeDays": 2,
+      "netWeightNote": "আলাদা আলাদা সেকশনে প্যাক করা—ঝামেলাহীন ব্যবহার।",
+      "storageInstruction": "এয়ারটাইট বক্সে ফ্রিজে সংরক্ষণ করুন।",
+      "suitableFor": [
+        "মাছ ভুনা",
+        "ঝোল",
+        "ভাজি",
+        "ডাল"
+      ],
+      "processingTimeMins": 15,
+      "cookDifficulty": "সহজ"
+    },
+    "pairedSlugs": [
+      "ilish-3-3.5kg-boro",
+      "chingri-2-2.5kg-sadharan",
+      "roi-1.5-2kg-sadharan"
+    ],
+    "tags": [
+      "পেঁয়াজ",
+      "টমেটো",
+      "মরিচ",
+      "ready-veg",
+      "মিক্স প্যাক"
+    ],
+    "features": [
+      "প্রতিটি উপাদান আলাদা কম্পার্টমেন্টে",
+      "মাছ বা সবজি অর্ডারের সেরা কমপ্লিমেন্ট",
+      "১০০% তাজা ও স্বাস্থ্যসম্মত"
+    ],
+    "specifications": [
+      {
+        "key": "ধরন",
+        "value": "কিচেন প্রিপ প্যাক"
+      },
+      {
+        "key": "ন্যূনতম প্যাক",
+        "value": "৫০০ গ্রাম"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.9,
+      "count": 146
+    }
+  },
+  {
+    "title": "লাউ-ডাঁটা ঝোল কাট প্যাক",
+    "slug": "lau-jhol-cut-pack",
+    "sku": "RV-LAU-007",
+    "shortDesc": "কচি দেশি লাউ খোসা ছাড়িয়ে পরিষ্কার ও সমান টুকরো করে কাটা—চিংড়ি-লাউয়ের জন্য সেরা।",
+    "description": "চিংড়ি বা শিং মাছ দিয়ে রান্নার জন্য কচি দেশি লাউ খোসা ছাড়িয়ে ও ধুয়ে কিউব/ঝোল কাটে প্রস্তুত করা।",
+    "regularPrice": 75,
+    "salePrice": 62,
+    "stockQuantity": 25,
+    "thumbnail": "https://images.pexels.com/photos/2255935/pexels-photo-2255935.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/2255935/pexels-photo-2255935.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "কচি লাউ রেডি কাট",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "ready_veg",
+    "subCategory": "ঝোল কাট",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "খোসা ছাড়ানো ও কাটা",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 75,
+        "salePrice": 62,
+        "stockQuantity": 25
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 140,
+        "salePrice": 118,
+        "stockQuantity": 20
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "vegCut",
+        "label": "কাটিং ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "ঝোল কিউব (চিংড়ি-লাউ)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "চিকন কুচি (লাউ ভাজি)",
+            "extraPrice": 10,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "দেশি কচি লাউ",
+      "packagingType": "Food-Grade Pouch",
+      "shelfLifeDays": 2,
+      "netWeightNote": "খোসা ছাড়ানো নিট ওজন।",
+      "storageInstruction": "ফ্রিজে রাখুন এবং ২ দিনের মধ্যে রান্না করুন।",
+      "suitableFor": [
+        "চিংড়ি-লাউ",
+        "ঝোল",
+        "ভাজি",
+        "ডাল"
+      ],
+      "processingTimeMins": 20,
+      "cookDifficulty": "সহজ"
+    },
+    "pairedSlugs": [
+      "chingri-2-2.5kg-sadharan",
+      "shing-3-3.5kg-boro"
+    ],
+    "tags": [
+      "লাউ",
+      "ঝোল কাট",
+      "ready-veg"
+    ],
+    "features": [
+      "হাতে বেছে নেওয়া কচি দেশি লাউ",
+      "চিংড়ি বা ডালের সাথে দ্রুত রান্না"
+    ],
+    "specifications": [
+      {
+        "key": "ধরন",
+        "value": "ঝোল কাট"
+      },
+      {
+        "key": "ন্যূনতম প্যাক",
+        "value": "৫০০ গ্রাম"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": false,
+    "ratings": {
+      "average": 4.7,
+      "count": 51
+    }
+  },
+  {
+    "title": "ভর্তা ও সালাদ প্রিপ প্যাক",
+    "slug": "bhorta-salad-prep-pack",
+    "sku": "RV-SALAD-008",
+    "shortDesc": "শসা, গাজর, টমেটো, লেবু ও কাঁচা মরিচ—স্যানিটাইজড ও স্লাইস করা রেডি সালাদ/ভর্তা প্যাক।",
+    "description": "প্রতিদিনের খাবারের টেবিলে তাজা সালাদ বা ভর্তা প্রস্তুত করতে আর সময় নষ্ট নয়। স্বাস্থ্যসম্মতভাবে লবণ-পানিতে ধুয়ে স্লাইস করে প্যাক করা।",
+    "regularPrice": 90,
+    "salePrice": 75,
+    "stockQuantity": 35,
+    "thumbnail": "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "সালাদ ও ভর্তা রেডি প্যাক",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "ready_veg",
+    "subCategory": "ভর্তা ও সালাদ",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "ধোয়া ও স্লাইস",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 90,
+        "salePrice": 75,
+        "stockQuantity": 35
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 170,
+        "salePrice": 140,
+        "stockQuantity": 20
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "vegCut",
+        "label": "কাটিং ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "গোল স্লাইস (সালাদ)",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "কিউব/কচুম্বর কাট",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "তাজা খামার",
+      "packagingType": "Airtight Box",
+      "shelfLifeDays": 1,
+      "netWeightNote": "খাওয়ার জন্য সম্পূর্ণ প্রস্তুত নিট ওজন।",
+      "storageInstruction": "ঠান্ডা জায়গায় বা ফ্রিজে রাখুন এবং একই দিনে পরিবেশন করুন।",
+      "suitableFor": [
+        "সালাদ",
+        "ভর্তা",
+        "সাইড ডিশ"
+      ],
+      "processingTimeMins": 15,
+      "cookDifficulty": "সহজ"
+    },
+    "pairedSlugs": [
+      "ilish-3-3.5kg-boro",
+      "taki-2-2.5kg-sadharan"
+    ],
+    "tags": [
+      "সালাদ",
+      "ভর্তা",
+      "ready-veg"
+    ],
+    "features": [
+      "খোলার সাথে সাথেই পরিবেশনযোগ্য",
+      "স্যানিটাইজড এয়ারটাইট প্যাকিং"
+    ],
+    "specifications": [
+      {
+        "key": "ধরন",
+        "value": "ভর্তা ও সালাদ"
+      },
+      {
+        "key": "ন্যূনতম প্যাক",
+        "value": "৫০০ গ্রাম"
+      }
+    ],
+    "featured": false,
+    "trending": true,
+    "bestseller": false,
+    "ratings": {
+      "average": 4.8,
+      "count": 68
+    }
+  },
+  {
+    "title": "পুঁই শাক ও ডাঁটা (বাছাই ও কাটা)",
+    "slug": "pui-shak-ready-pack",
+    "sku": "RV-PUISHAK-009",
+    "shortDesc": "তাজা কচি পুঁই শাক ও ডাঁটা, পরিষ্কার করে সমান সাইজে কাটা—চিংড়ি বা ডালের জন্য সেরা।",
+    "description": "গ্রামবাংলার প্রিয় পুঁই শাক—নষ্ট পাতা ও শক্ত অংশ ফেলে ধুয়ে প্যাক করা। চিংড়ি, মাছের মাথা বা ডালের সাথে ঝোল রান্নায় পারফেক্ট।",
+    "regularPrice": 65,
+    "salePrice": 55,
+    "stockQuantity": 35,
+    "thumbnail": "https://images.pexels.com/photos/2329440/pexels-photo-2329440.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/2329440/pexels-photo-2329440.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "পুঁই শাক রেডি কাট",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "ready_veg",
+    "subCategory": "পাতা শাক",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "বাছাই ও কাটা",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 65,
+        "salePrice": 55,
+        "stockQuantity": 35
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 120,
+        "salePrice": 102,
+        "stockQuantity": 25
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "vegCut",
+        "label": "কাটিং ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "ডাঁটা সহ মাঝারি কাট",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "শুধু পাতা বাছাই",
+            "extraPrice": 10,
+            "isDefault": false
+          },
+          {
+            "label": "ভাজি কুচি",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "স্থানীয় কৃষক",
+      "packagingType": "Food-Grade Pouch",
+      "shelfLifeDays": 2,
+      "netWeightNote": "শক্ত ডাঁটা ও নষ্ট পাতা ফেলে সম্পূর্ণ পরিষ্কার নিট ওজন।",
+      "storageInstruction": "ফ্রিজে রাখুন এবং ২ দিনের মধ্যে রান্না করুন।",
+      "suitableFor": [
+        "চিংড়ি-পুঁই",
+        "মুড়িঘণ্ট",
+        "ভাজি",
+        "ডাল"
+      ],
+      "processingTimeMins": 20,
+      "cookDifficulty": "সহজ"
+    },
+    "pairedSlugs": [
+      "chingri-2-2.5kg-sadharan",
+      "katla-2.5-3kg-sadharan"
+    ],
+    "tags": [
+      "পুঁই শাক",
+      "শাক",
+      "ready-veg"
+    ],
+    "features": [
+      "কচি পাতা ও নরম ডাঁটা",
+      "লবণ-পানিতে ধোয়া ও রেডি"
+    ],
+    "specifications": [
+      {
+        "key": "ধরন",
+        "value": "পাতা শাক"
+      },
+      {
+        "key": "ন্যূনতম প্যাক",
+        "value": "৫০০ গ্রাম"
+      }
+    ],
+    "featured": false,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.8,
+      "count": 57
+    }
+  },
+  {
+    "title": "ভেন্ডি ভাজি কাট প্যাক",
+    "slug": "bhendi-bhaji-cut-pack",
+    "sku": "RV-BHENDI-010",
+    "shortDesc": "তাজা কচি ঢেঁড়স (ভেন্ডি) ধুয়ে শুকিয়ে সমান স্লাইসে কাটা—চটজলদি ভাজির জন্য রেডি।",
+    "description": "আঠালো হওয়া এড়াতে ভেন্ডি ভালো করে ধুয়ে সম্পূর্ণ পানি ঝরিয়ে ভাজির উপযোগী সমান টুকরো করে প্যাক করা হয়।",
+    "regularPrice": 80,
+    "salePrice": 68,
+    "stockQuantity": 35,
+    "thumbnail": "https://images.pexels.com/photos/7456513/pexels-photo-7456513.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/7456513/pexels-photo-7456513.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "ভেন্ডি ভাজি কাট",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "ready_veg",
+    "subCategory": "ভাজি কাট",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "ধোয়া ও শুকানো",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 80,
+        "salePrice": 68,
+        "stockQuantity": 35
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 150,
+        "salePrice": 128,
+        "stockQuantity": 20
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "vegCut",
+        "label": "কাটিং ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "ভাজি গোল কাট",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "দুই টুকরা (চচ্চড়ি/ঝোল)",
+            "extraPrice": 0,
+            "isDefault": false
+          },
+          {
+            "label": "আস্ত বাছাই (বোঁটা কাটা)",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "পেঁয়াজ ও কাঁচা মরিচ কুচি",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "দেশি খামার",
+      "packagingType": "Airtight Box",
+      "shelfLifeDays": 2,
+      "netWeightNote": "বোঁটা ও শক্ত ভেন্ডি বাদ দিয়ে নিট ওজন।",
+      "storageInstruction": "শুষ্ক এয়ারটাইট বক্সে ফ্রিজে রাখুন।",
+      "suitableFor": [
+        "ভাজি",
+        "সরিষা ভেন্ডি",
+        "চচ্চড়ি"
+      ],
+      "processingTimeMins": 15,
+      "cookDifficulty": "সহজ"
+    },
+    "pairedSlugs": [
+      "onion-chili-ginger-mix-pack",
+      "pangas-2-2.5kg-sadharan"
+    ],
+    "tags": [
+      "ভেন্ডি",
+      "ঢেঁড়স",
+      "ভাজি",
+      "ready-veg"
+    ],
+    "features": [
+      "পানি ঝরানো শুষ্ক ভাজি কাট",
+      "নরম ও কচি ঢেঁড়স বাছাই করা"
+    ],
+    "specifications": [
+      {
+        "key": "ধরন",
+        "value": "ভাজি কাট"
+      },
+      {
+        "key": "ন্যূনতম প্যাক",
+        "value": "৫০০ গ্রাম"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.8,
+      "count": 48
+    }
+  },
+  {
+    "title": "ফুলকপি ও আলু ঝোল কাট প্যাক",
+    "slug": "fulkopi-alu-jhol-pack",
+    "sku": "RV-FULKOPI-011",
+    "shortDesc": "তাজা ফুলকপির ফুল আলাদা করে ধোয়া ও আলু খোসা ছাড়িয়ে কাটা—মাছের ঝোলের জন্য সেরা।",
+    "description": "রুই, কাতলা বা ইলিশ মাছের সাথে অসাধারণ লাগে। ফুলকপির পোকামাকড় নিখুঁতভাবে পরীক্ষা করে লবণ-পানিতে ধুয়ে প্যাক করা হয়।",
+    "regularPrice": 95,
+    "salePrice": 78,
+    "stockQuantity": 30,
+    "thumbnail": "https://images.pexels.com/photos/4963961/pexels-photo-4963961.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/4963961/pexels-photo-4963961.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "ফুলকপি আলু ঝোল প্যাক",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "ready_veg",
+    "subCategory": "ঝোল কাট",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "স্যানিটাইজড কাট",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 95,
+        "salePrice": 78,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 180,
+        "salePrice": 148,
+        "stockQuantity": 20
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "vegCut",
+        "label": "কাটিং ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "মাঝারি ঝোল কাট",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "ছোট ভাজি পিস",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "মৌসুমী তাজা ফসল",
+      "packagingType": "Airtight Box",
+      "shelfLifeDays": 2,
+      "netWeightNote": "ডাঁটা ও পাতা বাদ দিয়ে শুধু খাওয়ার অংশের ওজন।",
+      "storageInstruction": "ফ্রিজে রাখুন এবং ২ দিনের মধ্যে রান্না করুন।",
+      "suitableFor": [
+        "রুই-ফুলকপি",
+        "ভাজি",
+        "নিরামিষ কারি"
+      ],
+      "processingTimeMins": 20,
+      "cookDifficulty": "সহজ"
+    },
+    "pairedSlugs": [
+      "roi-1.5-2kg-sadharan",
+      "katla-2.5-3kg-sadharan"
+    ],
+    "tags": [
+      "ফুলকপি",
+      "আলু",
+      "ঝোল কাট",
+      "ready-veg"
+    ],
+    "features": [
+      "লবণ-পানিতে সম্পূর্ণ ধোয়া",
+      "রুই/কাতলার ঝোলের দারুণ জোড়া"
+    ],
+    "specifications": [
+      {
+        "key": "ধরন",
+        "value": "ঝোল কাট"
+      },
+      {
+        "key": "ন্যূনতম প্যাক",
+        "value": "৫০০ গ্রাম"
+      }
+    ],
+    "featured": true,
+    "trending": true,
+    "bestseller": true,
+    "ratings": {
+      "average": 4.9,
+      "count": 84
+    }
+  },
+  {
+    "title": "করলা ও আলু ভাজি কাট প্যাক",
+    "slug": "korola-alu-bhaji-pack",
+    "sku": "RV-KOROLA-012",
+    "shortDesc": "তাজা দেশি করলা বিচি ছাড়িয়ে ও আলু সমান চিকন কুচি করে কাটা—স্বাস্থ্যকর তিতা ভাজি।",
+    "description": "সময় বাঁচিয়ে ঝরঝরে করলা ভাজি! করলার শক্ত বিচি ফেলে আলুর সাথে সমান পাতলা স্লাইস করে প্যাক করা।",
+    "regularPrice": 85,
+    "salePrice": 72,
+    "stockQuantity": 30,
+    "thumbnail": "https://images.pexels.com/photos/6824475/pexels-photo-6824475.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/6824475/pexels-photo-6824475.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "alt": "করলা আলু ভাজি প্যাক",
+        "order": 0
+      }
+    ],
+    "status": "published",
+    "productType": "ready_veg",
+    "subCategory": "ভাজি কাট",
+    "unitLabel": "৫০০ গ্রাম প্যাক",
+    "prepBadge": "বিচি ছাড়ানো কাট",
+    "weight": 500,
+    "packOptions": [
+      {
+        "label": "৫০০ গ্রাম প্যাক",
+        "weightGrams": 500,
+        "regularPrice": 85,
+        "salePrice": 72,
+        "stockQuantity": 30
+      },
+      {
+        "label": "১ কেজি প্যাক",
+        "weightGrams": 1000,
+        "regularPrice": 160,
+        "salePrice": 135,
+        "stockQuantity": 20
+      }
+    ],
+    "prepGroups": [
+      {
+        "key": "vegCut",
+        "label": "কাটিং ধরন",
+        "required": true,
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "পাতলা ভাজি স্লাইস",
+            "extraPrice": 0,
+            "isDefault": true
+          },
+          {
+            "label": "মাঝারি টুকরা (চচ্চড়ি)",
+            "extraPrice": 0,
+            "isDefault": false
+          }
+        ]
+      },
+      {
+        "key": "addon",
+        "label": "অ্যাড-অন (ঐচ্ছিক)",
+        "required": false,
+        "multiSelect": true,
+        "options": [
+          {
+            "label": "পেঁয়াজ কুচি যোগ করুন",
+            "extraPrice": 15,
+            "isDefault": false
+          }
+        ]
+      }
+    ],
+    "freshnessMeta": {
+      "source": "দেশি খামার",
+      "packagingType": "Food-Grade Pouch",
+      "shelfLifeDays": 2,
+      "netWeightNote": "বিচি বাদ দিয়ে ১০০% ব্যবহারযোগ্য ওজন।",
+      "storageInstruction": "ফ্রিজে রাখুন এবং ২ দিনের মধ্যে ভাজি করুন।",
+      "suitableFor": [
+        "ভাজি",
+        "ডায়াবেটিক মিল",
+        "চচ্চড়ি"
+      ],
+      "processingTimeMins": 15,
+      "cookDifficulty": "সহজ"
+    },
+    "pairedSlugs": [
+      "onion-chili-ginger-mix-pack",
+      "tengra-3.5-4kg-boro"
+    ],
+    "tags": [
+      "করলা",
+      "আলু",
+      "ভাজি",
+      "ready-veg"
+    ],
+    "features": [
+      "বিচি ফেলে পাতলা স্লাইস করা",
+      "অতিরিক্ত তিতা ভাব কমাতে লবণ-পানিতে ধোয়া"
+    ],
+    "specifications": [
+      {
+        "key": "ধরন",
+        "value": "ভাজি কাট"
+      },
+      {
+        "key": "ন্যূনতম প্যাক",
+        "value": "৫০০ গ্রাম"
+      }
+    ],
+    "featured": false,
+    "trending": false,
+    "bestseller": false,
+    "ratings": {
+      "average": 4.7,
+      "count": 43
+    }
+  }
+]

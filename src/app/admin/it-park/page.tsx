@@ -10,7 +10,7 @@ import { ITEvent } from "@/models/ITEvent";
 import ITParkAdminClient from "./ITParkAdminClient";
 
 export const metadata = {
-  title: "আইটি পার্ক অ্যাডমিন কন্ট্রোল | BASAR Group",
+  title: "আইটি পার্ক অ্যাডমিন কন্ট্রোল",
   description: "বাছার আইটি পার্কের কোর্স এনরোলমেন্ট, জব পোর্টাল, ইভেন্ট ও কো-ওয়ার্কিং নিয়ন্ত্রণ প্যানেল",
 };
 

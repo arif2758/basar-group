@@ -1,122 +1,82 @@
 "use client";
-// src/components/ImpactCounters.tsx
 
-import { useState, useEffect, useRef } from "react";
-import { impactCounters } from "@/lib/data";
 import {
-  FaUserGraduate,
-  FaBook,
-  FaBriefcase,
-  FaUtensils,
-  FaChalkboardTeacher,
-} from "react-icons/fa";
+  GraduationCap,
+  BookOpen,
+  Users,
+  Sparkles,
+  Briefcase,
+} from "lucide-react";
 
-interface CounterProps {
-  target: number;
-  suffix: string;
-  isVisible: boolean;
-}
-
-function Counter({ target, suffix, isVisible }: CounterProps) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!isVisible) return;
-
-    const duration = 2000;
-    const steps = 60;
-    const increment = target / steps;
-    const stepDuration = duration / steps;
-
-    let current = 0;
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= target) {
-        setCount(target);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(current));
-      }
-    }, stepDuration);
-
-    return () => clearInterval(timer);
-  }, [target, isVisible]);
-
-  return (
-    <span className="font-bold text-3xl sm:text-4xl lg:text-5xl text-blue-600 dark:text-blue-400">
-      {count.toLocaleString()}
-      {suffix}
-    </span>
-  );
-}
+const METRICS = [
+  {
+    id: "students",
+    value: "১২৫০+",
+    label: "শিক্ষার্থী সহায়তা",
+    icon: GraduationCap,
+    iconClass: "bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400",
+  },
+  {
+    id: "books",
+    value: "৫০০+",
+    label: "গ্রন্থাগারের বই",
+    icon: BookOpen,
+    iconClass:
+      "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400",
+  },
+  {
+    id: "members",
+    value: "২০০+",
+    label: "সক্রিয় সদস্য",
+    icon: Users,
+    iconClass: "bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400",
+  },
+  {
+    id: "jobs",
+    value: "৮৫+",
+    label: "স্থানীয় কর্মসংস্থান",
+    icon: Briefcase,
+    iconClass:
+      "bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400",
+  },
+  {
+    id: "projects",
+    value: "১৫+",
+    label: "কমিউনিটি প্রকল্প",
+    icon: Sparkles,
+    iconClass:
+      "bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400",
+  },
+];
 
 export default function ImpactCounters() {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  const icons = [
-    {
-      id: "students",
-      icon: <FaUserGraduate size={36} className="text-blue-600 dark:text-blue-400" />,
-    },
-    { id: "books", icon: <FaBook size={36} className="text-emerald-600 dark:text-emerald-400" /> },
-    { id: "jobs", icon: <FaBriefcase size={36} className="text-indigo-600 dark:text-indigo-400" /> },
-    { id: "meals", icon: <FaUtensils size={36} className="text-amber-600 dark:text-amber-400" /> },
-    {
-      id: "mentor",
-      icon: <FaChalkboardTeacher size={36} className="text-purple-600 dark:text-purple-400" />,
-    },
-  ];
-
   return (
-    <section className="relative py-20 bg-white dark:bg-[#070b14] transition-colors duration-200">
+    <section
+      aria-label="আমাদের প্রভাব"
+      className="py-8 sm:py-10 bg-slate-50/70 dark:bg-[#0b101d] border-b border-slate-200/70 dark:border-slate-800/60 transition-colors duration-200"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <h2 className="font-poppins text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-3">
-            আমাদের প্রভাব
-          </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">
-            সংখ্যায় দেখুন আমরা কতটা পরিবর্তন এনেছি আমাদের কমিউনিটিতে
-          </p>
-        </div>
-
-        <div
-          ref={ref}
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5"
-        >
-          {impactCounters.map((counter, index) => (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+          {METRICS.map(({ id, value, label, icon: Icon, iconClass }, idx) => (
             <div
-              key={counter.id}
-              className="bg-slate-50 dark:bg-[#141414] rounded-xl text-center shadow-[0_1px_2px_0_rgba(0,0,0,0.03)] hover:shadow-[0_6px_16px_0_rgba(0,0,0,0.08)] transition-all duration-200 hover:-translate-y-0.5 p-6 border border-slate-200 dark:border-[#303030] group"
+              key={id}
+              className={`flex items-center gap-3 bg-white dark:bg-[#141414] rounded-xl px-4 py-3.5 border border-slate-200/80 dark:border-[#2a2a2a] shadow-xs ${
+                idx === METRICS.length - 1 ? "col-span-2 sm:col-span-1" : ""
+              }`}
             >
-              <div className="flex justify-center mb-4 transition-transform duration-200 group-hover:scale-110">
-                {icons[index].icon}
+              <div
+                className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${iconClass}`}
+              >
+                <Icon className="w-5 h-5" />
               </div>
-              <Counter
-                target={counter.value}
-                suffix={counter.suffix}
-                isVisible={isVisible}
-              />
-              <p className="text-slate-700 dark:text-slate-300 font-medium text-sm mt-3">
-                {counter.label}
-              </p>
+              <div className="min-w-0">
+                <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white leading-tight whitespace-nowrap">
+                  {value}
+                </div>
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium truncate">
+                  {label}
+                </p>
+              </div>
             </div>
           ))}
         </div>

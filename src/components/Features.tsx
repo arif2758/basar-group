@@ -83,6 +83,12 @@ export default function Features() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {features.map((feature, index) => {
             const IconComponent = iconMap[feature.icon as keyof typeof iconMap];
+            const iconGradients = [
+              "from-emerald-500 to-emerald-600",
+              "from-blue-500 to-blue-600",
+              "from-amber-500 to-amber-600",
+              "from-purple-500 to-purple-600",
+            ];
 
             return (
               <Link
@@ -93,7 +99,7 @@ export default function Features() {
                 }}
                 className="group bg-white dark:bg-[#141414] border border-slate-200 dark:border-[#303030] rounded-2xl p-6 shadow-sm hover:shadow-[0_6px_16px_0_rgba(0,0,0,0.08)] dark:hover:shadow-[0_6px_16px_0_rgba(0,0,0,0.4)] transition-all duration-300 flex flex-col items-center text-center"
               >
-                <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200 shadow-sm">
+                <div className={`w-12 h-12 bg-gradient-to-br ${iconGradients[index % iconGradients.length]} rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200 shadow-sm`}>
                   <IconComponent className="w-6 h-6 text-white" />
                 </div>
                 <h3 className="font-semibold text-lg text-slate-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">

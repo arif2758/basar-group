@@ -8,7 +8,7 @@ import { FoundationAidRequest } from "@/models/FoundationAidRequest";
 import FoundationAdminClient from "./FoundationAdminClient";
 
 export const metadata = {
-  title: "ফাউন্ডেশন অ্যাডমিন কন্ট্রোল | BASAR Group",
+  title: "ফাউন্ডেশন অ্যাডমিন কন্ট্রোল",
   description: "বাছার ফাউন্ডেশনের ফান্ড ব্যবস্থাপনা, অনুদান ট্র্যাকিং, প্রকল্প ও সাহায্য আবেদন নিয়ন্ত্রণ",
 };
 

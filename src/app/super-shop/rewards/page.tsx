@@ -761,7 +761,7 @@ export default function RewardsPage() {
               {/* CTA Section */}
               <div className="mt-12 text-center">
                 <Link
-                  href="/super-shop/shop"
+                  href="/super-shop/products"
                   className="group bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-8 py-4 rounded-2xl font-bold text-lg transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-1 inline-flex items-center space-x-3 cursor-pointer"
                 >
                   <Gift className="w-5 h-5" />

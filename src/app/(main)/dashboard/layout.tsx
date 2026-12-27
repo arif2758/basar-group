@@ -2,7 +2,7 @@ import React from "react";
 import DashboardSubNavbar from "./DashboardSubNavbar";
 
 export const metadata = {
-  title: "ইউজার ড্যাশবোর্ড | BASAR Group",
+  title: "ইউজার ড্যাশবোর্ড",
   description: "আপনার বাছার গ্রুপ অ্যাকাউন্ট ও চার ডিপার্টমেন্ট পরিচালনা",
 };
 

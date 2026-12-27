@@ -8,7 +8,7 @@ import ShopAdminClient from "./ShopAdminClient";
 import type { IOrderSerializable } from "@/types/order";
 
 export const metadata = {
-  title: "সুপার শপ অ্যাডমিন | BASAR Group",
+  title: "সুপার শপ অ্যাডমিন",
   description: "অর্ডার ব্যবস্থাপনা, স্ট্যাটাস আপডেট ও কাস্টমার ট্র্যাকিং",
 };
 

@@ -2,17 +2,19 @@
 
 import { useState, useEffect, useCallback, Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useSearchParams } from "next/navigation";
 import {
-  House,
-  ShoppingBag,
-  Tag,
+  LayoutGrid,
+  Fish,
+  Leaf,
+  Boxes,
   PackageSearch,
-  PhoneCall,
   Search,
   Menu,
   X,
   ChevronUp,
+  ArrowLeft,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -23,11 +25,11 @@ import ThemeSwitcher from "@/components/ThemeSwitcher";
 import { WhatsAppIcon } from "@/socialCustomSVGIcon/SocialCustomSVGIcon";
 
 const NAV_ITEMS = [
-  { label: "হোম", href: "/super-shop", icon: House },
-  { label: "প্রোডাক্টস", href: "/super-shop/products", icon: ShoppingBag },
-  { label: "অফারস", href: "/super-shop/products?sale=true", icon: Tag },
+  { label: "সব", href: "/super-shop/products", icon: LayoutGrid },
+  { label: "ফিশ", href: "/super-shop/ready-fish", icon: Fish },
+  { label: "কম্বো", href: "/super-shop/combos", icon: Boxes },
+  { label: "শাক-সবজি", href: "/super-shop/ready-veg", icon: Leaf },
   { label: "অর্ডার ট্র্যাক", href: "/super-shop/track-order", icon: PackageSearch },
-  { label: "যোগাযোগ", href: "/super-shop/contact", icon: PhoneCall },
 ];
 
 // ✅ Desktop Nav Links
@@ -142,6 +144,16 @@ function MobileNavLinks({ onClose }: { onClose: () => void }) {
           </Link>
         );
       })}
+      <Link
+        href="/"
+        onClick={onClose}
+        className="flex items-center gap-3 px-4 py-3 mt-1 border-t border-slate-100 dark:border-[#2a2a2a] rounded-xl text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+      >
+        <div className="flex size-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-[#262626]">
+          <ArrowLeft className="size-4" />
+        </div>
+        <span>বাছার গ্রুপ মূল সাইট</span>
+      </Link>
     </nav>
   );
 }
@@ -200,11 +212,26 @@ export default function NavbarClient() {
           {/* Logo */}
           <Link
             href="/super-shop"
-            className="flex items-center transition-transform hover:opacity-90 active:scale-95 shrink-0"
-            aria-label="Super Shop"
+            className="flex items-center gap-1.5 sm:gap-2 transition-transform hover:opacity-90 active:scale-95 shrink-0"
+            aria-label="BASAR Super Shop"
           >
-            <span className="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
-              Super Shop
+            <Image
+              src="/logo/super-shop-logo.svg"
+              alt="BASAR Super Shop"
+              width={32}
+              height={32}
+              priority
+              unoptimized
+              className="h-7 w-7 sm:h-8 sm:w-8 shrink-0"
+            />
+            <span className="flex flex-col leading-none">
+              <span className="text-[13px] min-[400px]:text-[14.5px] sm:text-[15.5px] font-black tracking-tight whitespace-nowrap">
+                <span className="text-slate-900 dark:text-white">Super</span>{" "}
+                <span className="text-emerald-600 dark:text-emerald-400">Shop</span>
+              </span>
+              <span className="hidden sm:block text-[9px] font-bold tracking-[0.16em] text-slate-400 dark:text-slate-500 uppercase mt-0.5">
+                BASAR
+              </span>
             </span>
           </Link> 
 
@@ -290,13 +317,14 @@ export default function NavbarClient() {
       <div className="fixed bottom-20 right-4 z-40 flex flex-col gap-3">
         {/* WhatsApp */}
         <Link
-          href="https://wa.me/8801568390014"
+          href="https://wa.me/8801742413416"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex size-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-all duration-300 hover:scale-110 active:scale-95 hover:bg-[#20ba5a] group"
+          style={{ backgroundColor: "#25D366", color: "#ffffff" }}
+          className="flex size-11 items-center justify-center rounded-full shadow-lg ring-2 ring-white/80 dark:ring-[#1f1f1f] transition-all duration-300 hover:scale-110 hover:brightness-95 active:scale-95 group"
           aria-label="Chat on WhatsApp"
         >
-          <WhatsAppIcon className="size-6 text-white" />
+          <WhatsAppIcon className="size-6" fill="#ffffff" />
         </Link>
 
         {/* Scroll to Top */}

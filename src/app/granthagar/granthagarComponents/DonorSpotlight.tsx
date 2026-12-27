@@ -28,7 +28,7 @@ const DonorSpotlight: React.FC = () => {
     quote:
       "জ্ঞান ভাগ করে নিলে তা বৃদ্ধি পায়। শিক্ষার্থীদের নতুন চিন্তা ও দিগন্ত উন্মোচনে সহায়তা করতে আমি বই দান করি।",
     achievement: "মাসের সেরা দাতা",
-    joinDate: "January 2023",
+    joinDate: "জানুয়ারি ২০২৫",
   };
 
   useScrollAnimation();

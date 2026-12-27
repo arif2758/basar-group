@@ -4,7 +4,7 @@ import { dbConnect } from "@/lib/db";
 import { ITCourse } from "@/models/ITCourse";
 
 export const metadata = {
-  title: "প্রযুক্তি কোর্স ও বুটক্যাম্প | বাছার আইটি পার্ক",
+  title: "প্রযুক্তি কোর্স ও বুটক্যাম্প",
   description: "ওয়েব ডেভেলপমেন্ট, UI/UX ডিজাইন, পাইথন ও ডিজিটাল মার্কেটিং লাইভ কোর্স এবং সরাসরি অনলাইন ভর্তি।",
 };
 

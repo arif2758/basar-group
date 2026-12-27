@@ -1,5 +1,6 @@
 "use client";
 import React, { useRef } from "react";
+import Link from "next/link";
 import { gsap, useGSAP, ScrollTrigger } from "@/utils/mockGsap";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import {
@@ -10,6 +11,7 @@ import {
   Calendar,
   Star,
   TrendingUp,
+  Info,
 } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -113,7 +115,7 @@ const ReadingTracker: React.FC = () => {
     {
       title: "Atomic Habits",
       author: "James Clear",
-      completedDate: "2024-01-28",
+      completedDate: "2026-11-28",
       rating: 5,
       pages: 320,
       timeSpent: "8 ঘণ্টা",
@@ -121,7 +123,7 @@ const ReadingTracker: React.FC = () => {
     {
       title: "The Alchemist",
       author: "Paulo Coelho",
-      completedDate: "2024-01-15",
+      completedDate: "2026-11-15",
       rating: 4,
       pages: 163,
       timeSpent: "4 ঘণ্টা",
@@ -129,7 +131,7 @@ const ReadingTracker: React.FC = () => {
     {
       title: "1984",
       author: "George Orwell",
-      completedDate: "2024-01-02",
+      completedDate: "2026-11-02",
       rating: 5,
       pages: 328,
       timeSpent: "10 ঘণ্টা",
@@ -149,10 +151,14 @@ const ReadingTracker: React.FC = () => {
     <div ref={containerRef} className="min-h-screen bg-slate-50 dark:bg-[#070b14] text-slate-900 dark:text-white transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div ref={headerRef} className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
-            পড়ার অগ্রগতির ট্র্যাকার (Reading Tracker)
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800/50 text-sky-700 dark:text-sky-300 text-[11px] font-semibold mb-3">
+            <Info className="w-3.5 h-3.5 shrink-0" />
+            <span>নমুনা প্রিভিউ — সদস্য অ্যাকাউন্টের ব্যক্তিগত রিডিং ডেটা চালু হলে এখানে দেখাবে</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
+            পড়ার অগ্রগতির ট্র্যাকার
           </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
+          <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
             আপনার বই পড়ার ধারাবাহিক অগ্রগতি ট্র্যাক করুন, অর্জন উদযাপন করুন এবং নিয়মিত পড়ার অভ্যাস গড়ে তুলুন।
           </p>
         </div>
@@ -171,7 +177,7 @@ const ReadingTracker: React.FC = () => {
                     <BookOpen className="w-5 h-5" />
                   </div>
                   <div className="stat-number text-2xl font-bold text-slate-900 dark:text-white mb-0.5">
-                    {userStats.booksRead}
+                    {userStats.booksRead.toLocaleString("bn-BD")}
                   </div>
                   <div className="text-xs text-slate-500 dark:text-slate-400">পঠিত মোট বই</div>
                 </div>
@@ -181,7 +187,7 @@ const ReadingTracker: React.FC = () => {
                     <Target className="w-5 h-5" />
                   </div>
                   <div className="stat-number text-2xl font-bold text-slate-900 dark:text-white mb-0.5">
-                    {userStats.pagesRead.toLocaleString()}
+                    {userStats.pagesRead.toLocaleString("bn-BD")}
                   </div>
                   <div className="text-xs text-slate-500 dark:text-slate-400">পঠিত মোট পৃষ্ঠা</div>
                 </div>
@@ -191,7 +197,7 @@ const ReadingTracker: React.FC = () => {
                     <Flame className="w-5 h-5" />
                   </div>
                   <div className="stat-number text-2xl font-bold text-slate-900 dark:text-white mb-0.5">
-                    {userStats.currentStreak}
+                    {userStats.currentStreak.toLocaleString("bn-BD")}
                   </div>
                   <div className="text-xs text-slate-500 dark:text-slate-400">দিনের স্ট্রিক</div>
                 </div>
@@ -201,7 +207,7 @@ const ReadingTracker: React.FC = () => {
                     <Calendar className="w-5 h-5" />
                   </div>
                   <div className="stat-number text-2xl font-bold text-slate-900 dark:text-white mb-0.5">
-                    {userStats.readingHours}
+                    {userStats.readingHours.toLocaleString("bn-BD")}
                   </div>
                   <div className="text-xs text-slate-500 dark:text-slate-400">পড়ার মোট ঘণ্টা</div>
                 </div>
@@ -220,7 +226,7 @@ const ReadingTracker: React.FC = () => {
                       মাসিক লক্ষ্য
                     </span>
                     <span className="text-slate-500 dark:text-slate-400">
-                      {userStats.monthlyGoal} টির মধ্যে 1 টি বই সম্পন্ন
+                      {userStats.monthlyGoal.toLocaleString("bn-BD")} টির মধ্যে ১ টি বই সম্পন্ন
                     </span>
                   </div>
                   <div className="w-full bg-slate-100 dark:bg-[#262626] rounded-full h-2">
@@ -237,7 +243,7 @@ const ReadingTracker: React.FC = () => {
                       বার্ষিক লক্ষ্য
                     </span>
                     <span className="text-slate-500 dark:text-slate-400">
-                      {userStats.yearlyGoal} টির মধ্যে {userStats.booksRead} টি বই সম্পন্ন
+                      {userStats.yearlyGoal.toLocaleString("bn-BD")} টির মধ্যে {userStats.booksRead.toLocaleString("bn-BD")} টি বই সম্পন্ন
                     </span>
                   </div>
                   <div className="w-full bg-slate-100 dark:bg-[#262626] rounded-full h-2">
@@ -252,7 +258,7 @@ const ReadingTracker: React.FC = () => {
               <div className="mt-5 bg-slate-50 dark:bg-[#1a1a1a] rounded-lg p-3.5 border border-slate-200 dark:border-[#262626] flex items-center space-x-2.5">
                 <TrendingUp className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
                 <p className="text-xs text-slate-600 dark:text-slate-300">
-                  আপনি আপনার বার্ষিক পাঠ লক্ষ্যমাত্রার চেয়ে 50% এগিয়ে আছেন। দারুণ এই গতি বজায় রাখুন!
+                  আপনার বার্ষিক পাঠ লক্ষ্যমাত্রার ৫০% সম্পন্ন হয়েছে — দারুণ এই গতি বজায় রাখুন!
                 </p>
               </div>
             </div>
@@ -388,24 +394,27 @@ const ReadingTracker: React.FC = () => {
                 দ্রুত অ্যাকশন
               </h2>
               <div className="space-y-2.5">
-                <a
+                <Link
                   href="/granthagar/request-book"
-                  className="w-full block text-center bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 px-4 rounded-lg font-medium text-xs shadow-sm transition-colors active:scale-[0.99]"
+                  style={{ backgroundColor: "#059669", color: "#ffffff", borderColor: "transparent" }}
+                  className="w-full h-10 flex items-center justify-center rounded-xl font-bold text-xs shadow-sm hover:brightness-110 transition-all active:scale-[0.99]"
                 >
                   নতুন বইয়ের অনুরোধ
-                </a>
-                <a
+                </Link>
+                <Link
                   href="/granthagar/books-catalog"
-                  className="w-full block text-center bg-slate-100 dark:bg-[#1f1f1f] hover:bg-slate-200 dark:hover:bg-[#262626] text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-[#303030] py-2.5 px-4 rounded-lg font-medium text-xs transition-colors"
+                  style={{ backgroundColor: "#1677ff", color: "#ffffff", borderColor: "transparent" }}
+                  className="w-full h-10 flex items-center justify-center rounded-xl font-bold text-xs hover:brightness-110 transition-all"
                 >
                   ক্যাটালগ ব্রাউজ করুন
-                </a>
-                <a
-                  href="/granthagar/membership"
-                  className="w-full block text-center bg-slate-100 dark:bg-[#1f1f1f] hover:bg-slate-200 dark:hover:bg-[#262626] text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-[#303030] py-2.5 px-4 rounded-lg font-medium text-xs transition-colors"
+                </Link>
+                <Link
+                  href="/granthagar/membership#apply"
+                  style={{ backgroundColor: "#0f172a", color: "#ffffff", borderColor: "transparent" }}
+                  className="w-full h-10 flex items-center justify-center rounded-xl font-bold text-xs hover:brightness-125 transition-all"
                 >
-                  মেম্বারশিপ সুবিধা দেখুন
-                </a>
+                  সদস্যপদ আবেদন
+                </Link>
               </div>
             </div>
 
@@ -417,11 +426,11 @@ const ReadingTracker: React.FC = () => {
               <Flame className="w-8 h-8 mx-auto mb-2 text-amber-400" />
               <h2 className="text-base font-semibold mb-1 text-white">পড়ার ধারাবাহিকতা (Streak)</h2>
               <div className="text-3xl font-bold text-amber-400 mb-0.5">
-                {userStats.currentStreak}
+                {userStats.currentStreak.toLocaleString("bn-BD")}
               </div>
               <div className="text-xs text-slate-400 mb-3">টানা প্রতিদিন পড়া হচ্ছে</div>
               <div className="text-xs text-slate-400 pt-3 border-t border-slate-800 dark:border-[#262626]">
-                সর্বোচ্চ রেকর্ড: টানা {userStats.longestStreak} দিন
+                সর্বোচ্চ রেকর্ড: টানা {userStats.longestStreak.toLocaleString("bn-BD")} দিন
               </div>
             </div>
           </div>

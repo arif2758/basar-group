@@ -8,7 +8,7 @@ import { User as UserModel } from "@/models/User";
 import LibraryDashboardClient from "./LibraryDashboardClient";
 
 export const metadata = {
-  title: "গ্রন্থাগার ড্যাশবোর্ড | BASAR Group",
+  title: "গ্রন্থাগার ড্যাশবোর্ড",
   description: "আপনার ধার নেওয়া বইয়ের লাইভ ট্র্যাকিং, জমা দেওয়ার শেষ তারিখ ও বুক রিকোয়েস্ট ব্যবস্থাপনা",
 };
 

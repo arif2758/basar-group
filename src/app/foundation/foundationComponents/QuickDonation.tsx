@@ -477,10 +477,10 @@ export default function QuickDonation({ selectedCauseTitle }: QuickDonationProps
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {[
-                  { id: "bkash", name: "bKash (বিকাশ)", num: "01712-345678 (মার্চেন্ট)" },
-                  { id: "nagad", name: "Nagad (নগদ)", num: "01987-654321 (মার্চেন্ট)" },
-                  { id: "rocket", name: "Rocket (রকেট)", num: "01811-223344 (মার্চেন্ট)" },
-                  { id: "bank", name: "Bank Transfer", num: "Islami Bank / City Bank" },
+                  { id: "bkash", name: "bKash (বিকাশ)", num: "01742-413416 (কল করে নিশ্চিত করুন)" },
+                  { id: "nagad", name: "Nagad (নগদ)", num: "01742-413416 (কল করে নিশ্চিত করুন)" },
+                  { id: "rocket", name: "Rocket (রকেট)", num: "01742-413416 (কল করে নিশ্চিত করুন)" },
+                  { id: "bank", name: "Bank Transfer", num: "বিস্তারিত জানতে 01742-413416" },
                 ].map((method) => (
                   <div
                     key={method.id}

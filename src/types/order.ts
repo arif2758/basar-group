@@ -7,14 +7,26 @@ import type {
   OrderStatus,
   ID,
 } from "./index";
+import type { IPrepSelection } from "./product";
 
 export type DeliveryZone = "inside_dhaka" | "outside_dhaka" | "sub_dhaka" | string;
+
+export type DeliverySlotId = "morning" | "afternoon" | "evening";
+
+export interface IDeliverySlot {
+  date: string; // YYYY-MM-DD
+  slotId: DeliverySlotId;
+  label: string; // e.g., "সকাল (৮:০০ – ১২:০০)"
+}
 
 export interface IOrderItem {
   product: ID;
   variant?: ID;
   color?: string;
   size?: string;
+  packLabel?: string;
+  packWeightGrams?: number;
+  prepSelections?: IPrepSelection[];
   productTitle: string;
   productSlug: string;
   productImage: string;
@@ -101,6 +113,8 @@ export interface IOrderBase {
   customerPhone: string;
   items: IOrderItem[];
   shipping: IOrderShipping;
+  isPerishableOrder?: boolean;
+  deliverySlot?: IDeliverySlot;
   subtotal: Price;
   shippingCost: Price;
   totalWeightGrams?: number;

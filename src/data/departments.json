@@ -2,10 +2,10 @@
   "departments": [
     {
       "id": "library",
-      "slug": "library",
+      "slug": "granthagar",
       "color": "#0B6E4F",
       "image": "https://res.cloudinary.com/tanjumart/image/upload/v1755513186/granthagar_uqnpjn.svg",
-      "name": { "en": "BASAR Library", "bn": "বাসার লাইব্রেরি" },
+      "name": { "en": "BASAR Library", "bn": "বাছার গ্রন্থাগার" },
       "tagline": { "en": "Knowledge for All", "bn": "সবার জন্য জ্ঞান" },
       "description": {
         "en": "A comprehensive community library providing free access to books, digital resources, and educational programs for learners of all ages.",
@@ -15,7 +15,7 @@
       "impact": { "en": "85% literacy improvement", "bn": "85% সাক্ষরতা বৃদ্ধি" },
       "features": {
         "en": [
-          "10,000+ books in Bengali & English",
+          "500+ books in Bengali & English",
           "Digital learning resources",
           "Study spaces & reading rooms",
           "Children's storytelling sessions",
@@ -23,11 +23,11 @@
           "Computer & internet access"
         ],
         "bn": [
-          "10,000+ বাংলা ও ইংরেজি বই",
-          "ডিজিটাল শিক্ষামূলক রিসোর্স",
+          "৫০০+ বাংলা ও ইংরেজি বই",
+          "৩০ মিনিটে ফ্রি বই ডেলিভারি",
           "অধ্যয়ন ও পাঠাগারের স্থান",
           "শিশুদের গল্প বলার সেশন",
-          "প্রাপ্তবয়স্কদের সাক্ষরতা প্রোগ্রাম",
+          "মাসিক কুইজ ও পুরস্কার",
           "কম্পিউটার ও ইন্টারনেট অ্যাক্সেস"
         ]
       }
@@ -37,7 +37,7 @@
       "slug": "foundation",
       "color": "#2B6CB0",
       "image": "https://res.cloudinary.com/tanjumart/image/upload/v1755513185/foundation_v17yzx.svg",
-      "name": { "en": "BASAR Foundation", "bn": "বাসার ফাউন্ডেশন" },
+      "name": { "en": "BASAR Foundation", "bn": "বাছার ফাউন্ডেশন" },
       "tagline": { "en": "Empowering Communities", "bn": "সম্প্রদায়কে ক্ষমতায়ন" },
       "description": {
         "en": "Supporting vulnerable families through education scholarships, healthcare assistance, and emergency relief programs.",
@@ -67,9 +67,9 @@
     {
       "id": "super-shop",
       "slug": "super-shop",
-      "color": "#FFB84D",
+      "color": "#D97706",
       "image": "https://res.cloudinary.com/tanjumart/image/upload/v1755513186/super-shop_v6bap0.svg",
-      "name": { "en": "BASAR Super Shop", "bn": "বাসার সুপার শপ" },
+      "name": { "en": "BASAR Super Shop", "bn": "বাছার সুপার শপ" },
       "tagline": { "en": "Community Commerce", "bn": "সম্প্রদায় ব্যবসা" },
       "description": {
         "en": "A cooperative marketplace providing essential goods at fair prices while creating local employment and supporting community development.",
@@ -100,8 +100,8 @@
       "id": "it-park",
       "slug": "it-park",
       "color": "#8B5CF6",
-      "image": "https://res.cloudinary.com/tanjumart/image/upload/v1755513185/it-park_ch9wsq.svg",
-      "name": { "en": "BASAR IT Park", "bn": "বাসার আইটি পার্ক" },
+      "image": "https://res.cloudinary.com/tanjumart/image/upload/v1794798055/eco_garden_it_park_balashur_1794719680535_vzsjip.jpg",
+      "name": { "en": "BASAR IT Park", "bn": "বাছার আইটি পার্ক" },
       "tagline": { "en": "Digital Innovation Hub", "bn": "ডিজিটাল উদ্ভাবন কেন্দ্র" },
       "description": {
         "en": "Technology training center offering courses in web development, digital marketing, and freelancing to bridge the digital divide.",

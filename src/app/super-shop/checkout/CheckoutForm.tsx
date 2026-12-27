@@ -13,6 +13,12 @@ import {
   getWeightTierLabel,
   DeliveryZone,
 } from "@/lib/shipping";
+import {
+  DELIVERY_TIME_SLOTS,
+  FREE_DELIVERY_THRESHOLD,
+  getDeliveryDateOptions,
+  isSlotAvailableForDate,
+} from "@/lib/readyToCookUtils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -30,6 +36,11 @@ import {
   User,
   CreditCard,
   Copy,
+  Clock,
+  CalendarDays,
+  Sun,
+  CloudSun,
+  Moon,
 } from "lucide-react";
 import { formatPrice } from "@/lib/priceUtils";
 import Image from "next/image";
@@ -46,6 +57,8 @@ const CheckoutSchema = z
     receiverPhone: z.string().optional(),
     addressLine1: z.string().min(5, "বিস্তারিত ঠিকানা দিন"),
     deliveryArea: z.enum(["dhaka", "suburbs", "outside"] as const),
+    deliverySlotDate: z.string().optional(),
+    deliverySlotId: z.enum(["morning", "afternoon", "evening"] as const).optional(),
     paymentMethod: z.enum(["cod", "mobile"] as const),
     paymentProvider: z.enum(["bkash", "nagad", "rocket"] as const).optional(),
     senderNumber: z.string().optional(),
@@ -73,6 +86,7 @@ interface CheckoutFormProps {
   cart: {
     items: IPopulatedCartItem[];
     total: number;
+    hasPerishableItems?: boolean;
   };
   user?: {
     name?: string | null;
@@ -117,6 +131,12 @@ export function CheckoutForm({ cart, user }: CheckoutFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  const dateOptions = getDeliveryDateOptions();
+  const defaultDate = dateOptions[0]?.date || "";
+  const defaultSlot =
+    DELIVERY_TIME_SLOTS.find((s) => isSlotAvailableForDate(s.id, defaultDate))
+      ?.id || "morning";
+
   const {
     register,
     handleSubmit,
@@ -132,6 +152,8 @@ export function CheckoutForm({ cart, user }: CheckoutFormProps) {
       receiverName: "",
       receiverPhone: "",
       deliveryArea: "dhaka",
+      deliverySlotDate: cart.hasPerishableItems ? defaultDate : undefined,
+      deliverySlotId: cart.hasPerishableItems ? defaultSlot : undefined,
       paymentMethod: "cod",
       paymentProvider: "bkash",
     },
@@ -157,6 +179,8 @@ export function CheckoutForm({ cart, user }: CheckoutFormProps) {
 
   const isGift = useWatch({ control, name: "isGift" });
   const deliveryArea = useWatch({ control, name: "deliveryArea" });
+  const deliverySlotDate = useWatch({ control, name: "deliverySlotDate" }) || defaultDate;
+  const deliverySlotId = useWatch({ control, name: "deliverySlotId" }) || defaultSlot;
   const paymentMethod = useWatch({ control, name: "paymentMethod" });
   const paymentProvider = useWatch({
     control,
@@ -165,15 +189,17 @@ export function CheckoutForm({ cart, user }: CheckoutFormProps) {
 
   // Total cart weight
   const totalWeightGrams = cart.items.reduce((sum, item) => {
-    const w = (item.product as { weight?: number })?.weight || 500;
+    const w = item.weightGrams || item.product?.weight || 500;
     return sum + w * item.itemQuantity;
   }, 0);
 
-  // Delivery Charge Calculation
-  const deliveryCharge = calculateShippingCost(
+  // Delivery Charge Calculation (Free above FREE_DELIVERY_THRESHOLD)
+  const baseDeliveryCharge = calculateShippingCost(
     deliveryArea as DeliveryZone,
     totalWeightGrams,
   );
+  const isFreeDelivery = cart.total >= FREE_DELIVERY_THRESHOLD;
+  const deliveryCharge = isFreeDelivery ? 0 : baseDeliveryCharge;
   const grandTotal = cart.total + deliveryCharge;
 
   const handleCopy = (num: string) => {
@@ -196,10 +222,15 @@ export function CheckoutForm({ cart, user }: CheckoutFormProps) {
       });
 
       const result = await createOrder(formData);
-      if (result && "orderNumber" in result) {
+      if (result && "orderNumber" in result && result.orderNumber) {
         queryClient.invalidateQueries({ queryKey: ["cart-count"] });
         queryClient.invalidateQueries({ queryKey: ["cart-details"] });
-        router.push(`/super-shop/checkout/success?order=${result.orderNumber}`);
+        const params = new URLSearchParams({ order: String(result.orderNumber) });
+        if (cart.hasPerishableItems && data.deliverySlotDate && data.deliverySlotId) {
+          const matched = DELIVERY_TIME_SLOTS.find((s) => s.id === data.deliverySlotId);
+          if (matched) params.set("slot", `${data.deliverySlotDate} • ${matched.shortLabel}`);
+        }
+        router.push(`/super-shop/checkout/success?${params.toString()}`);
       } else if (result && result.error) {
         toast.error(typeof result.error === "string" ? result.error : "কিছু ভুল হয়েছে, দয়া করে আবার চেষ্টা করুন।");
       }
@@ -322,16 +353,16 @@ export function CheckoutForm({ cart, user }: CheckoutFormProps) {
               )}
               <div className="md:col-span-2 space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-1">
-                  <Label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 ml-0.5">
-                    বিস্তারিত ঠিকানা (Full Address)
+                  <Label className="text-xs font-bold text-slate-600 dark:text-slate-400 ml-0.5">
+                    বিস্তারিত ঠিকানা
                   </Label>
                   <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                    (গ্রাম/এরিয়া, থানা, জেলা)
+                    (গ্রাম/পাড়া, ইউনিয়ন, থানা)
                   </span>
                 </div>
                 <Textarea
                   {...register("addressLine1")}
-                  placeholder="গ্রাম/এরিয়া, থানা, জেলা..."
+                  placeholder="উদা: গ্রাম/পাড়া, কাছের মসজিদ, স্কুল বা বাজার, ইউনিয়ন, থানা"
                   className="min-h-22 rounded-xl bg-slate-50 dark:bg-[#141414] border-slate-200 dark:border-[#303030] resize-none text-sm p-3.5 leading-relaxed text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#141414] focus:border-[#1677ff] dark:focus:border-[#1668dc] focus:ring-2 focus:ring-[#1677ff]/15"
                 />
                 {errors.addressLine1 ? (
@@ -339,15 +370,15 @@ export function CheckoutForm({ cart, user }: CheckoutFormProps) {
                     {errors.addressLine1.message}
                   </p>
                 ) : (
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 ml-0.5">
-                    দয়া করে আপনার পূর্ণাঙ্গ ঠিকানা দিন যাতে ডেলিভারিম্যান সহজেই পার্সেল পৌঁছাতে পারে।
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 ml-0.5 leading-relaxed">
+                    ডেলিভারিম্যান যেন সহজেই খুঁজে পান—গ্রাম/পাড়া, কাছের কোনো পরিচিত জায়গা (মসজিদ, স্কুল বা বাজার) এবং ইউনিয়ন/থানার নাম স্পষ্ট করে লিখুন।
                   </p>
                 )}
               </div>
             </div>
           </div>
 
-          {/* Section 2: Delivery Area */}
+          {/* Section 2: Delivery Area (আপাতত কমেন্ট করে রাখা হলো — পরে অপ্টিমাইজ করা হবে)
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
@@ -396,14 +427,12 @@ export function CheckoutForm({ cart, user }: CheckoutFormProps) {
                         : "border border-slate-200 dark:border-[#303030] bg-white dark:bg-[#1f1f1f] hover:border-[#91caff] dark:hover:border-[#15325b] hover:bg-[#e6f4ff]/20 dark:hover:bg-[#111a2c]/20 shadow-xs",
                     )}
                   >
-                    {/* Top right checkmark badge */}
                     {isSelected && (
                       <div className="absolute top-0 right-0 bg-[#1677ff] dark:bg-[#1668dc] text-white px-1.5 py-0.5 rounded-bl-lg shadow-xs flex items-center justify-center animate-in fade-in zoom-in duration-200">
                         <Check className="size-3.5 stroke-[3.5]" />
                       </div>
                     )}
 
-                    {/* Header with Ant Design filled radio */}
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <div
@@ -433,7 +462,6 @@ export function CheckoutForm({ cart, user }: CheckoutFormProps) {
                       </span>
                     </div>
 
-                    {/* Subtitle */}
                     <div className={cn(
                       "mt-3 pt-2.5 text-[11px] leading-snug text-center border-t",
                       isSelected
@@ -447,6 +475,116 @@ export function CheckoutForm({ cart, user }: CheckoutFormProps) {
               })}
             </div>
           </div>
+          */}
+
+          {/* Section 2.5: Same-Day Time Slot Picker (For Ready-to-Cook Orders) */}
+          {cart.hasPerishableItems && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <div className="size-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+                    <Clock className="size-4" />
+                  </div>
+                  <div>
+                    <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                      সেম-ডে ডেলিভারি টাইম স্লট
+                    </h2>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      মাছ ও শাক-সবজি তাজা পেতে পছন্দের তারিখ ও সময় বেছে নিন
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white dark:bg-[#1f1f1f] p-4 sm:p-5 rounded-2xl border border-emerald-200/80 dark:border-emerald-900/50 space-y-4">
+                {/* Date Pills */}
+                <div className="space-y-2">
+                  <p className="text-xs font-bold text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
+                    <CalendarDays className="size-3.5" />
+                    তারিখ নির্বাচন করুন
+                  </p>
+                  <div className="grid grid-cols-3 gap-2">
+                    {dateOptions.map((d) => {
+                      const active = deliverySlotDate === d.date;
+                      return (
+                        <button
+                          key={d.date}
+                          type="button"
+                          onClick={() => {
+                            setValue("deliverySlotDate", d.date);
+                            if (!isSlotAvailableForDate(deliverySlotId, d.date)) {
+                              const nextSlot = DELIVERY_TIME_SLOTS.find((s) =>
+                                isSlotAvailableForDate(s.id, d.date)
+                              );
+                              if (nextSlot) setValue("deliverySlotId", nextSlot.id);
+                            }
+                          }}
+                          className={cn(
+                            "p-2.5 rounded-xl border text-center transition-all cursor-pointer",
+                            active
+                              ? "border-2 border-emerald-600 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-500"
+                              : "border-slate-200 dark:border-[#303030] bg-slate-50/50 dark:bg-[#141414] text-slate-700 dark:text-slate-300 hover:border-emerald-300"
+                          )}
+                        >
+                          <p className="text-xs font-bold">{d.label}</p>
+                          <p className="text-[10px] opacity-80">{d.subLabel}</p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Time Slot Pills */}
+                <div className="space-y-2">
+                  <p className="text-xs font-bold text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
+                    <Clock className="size-3.5" />
+                    সময় নির্বাচন করুন
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {DELIVERY_TIME_SLOTS.map((slot) => {
+                      const available = isSlotAvailableForDate(
+                        slot.id,
+                        deliverySlotDate
+                      );
+                      const active = deliverySlotId === slot.id && available;
+                      const SlotIcon =
+                        slot.id === "morning"
+                          ? Sun
+                          : slot.id === "afternoon"
+                            ? CloudSun
+                            : Moon;
+                      return (
+                        <button
+                          key={slot.id}
+                          type="button"
+                          disabled={!available}
+                          onClick={() => setValue("deliverySlotId", slot.id)}
+                          className={cn(
+                            "flex items-center gap-2.5 p-3 rounded-xl border text-left transition-all",
+                            !available
+                              ? "opacity-40 cursor-not-allowed bg-slate-100 dark:bg-[#181818] border-slate-200 dark:border-[#2a2a2a]"
+                              : active
+                                ? "border-2 border-emerald-600 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200 dark:border-emerald-500 cursor-pointer"
+                                : "border-slate-200 dark:border-[#303030] bg-slate-50/50 dark:bg-[#141414] text-slate-700 dark:text-slate-300 hover:border-emerald-300 cursor-pointer"
+                          )}
+                        >
+                          <SlotIcon className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold truncate">
+                              {slot.shortLabel}
+                            </p>
+                            <p className="text-[10px] opacity-75 truncate">
+                              {available ? slot.subtext : "সময় শেষ"}
+                            </p>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Section 3: Payment */}
           <div className="rounded-2xl border border-slate-200/80 dark:border-[#303030] bg-white dark:bg-[#1f1f1f] p-5 sm:p-6 shadow-xs space-y-4">
@@ -697,7 +835,7 @@ export function CheckoutForm({ cart, user }: CheckoutFormProps) {
             <div className="space-y-3.5 max-h-72 overflow-y-auto pr-1">
               {cart.items.map((item) => (
                 <div
-                  key={`${item.product._id}-${item.color || ''}-${item.size || ''}`}
+                  key={`${item.product._id}-${item.optionHash || ""}-${item.color || ""}-${item.size || ""}`}
                   className="flex gap-3.5 items-center"
                 >
                   <div className="relative size-13 rounded-xl overflow-hidden shrink-0 border border-slate-200 dark:border-[#303030] bg-slate-50 dark:bg-[#141414] aspect-square">
@@ -716,13 +854,26 @@ export function CheckoutForm({ cart, user }: CheckoutFormProps) {
                     <h4 className="text-xs font-bold leading-snug line-clamp-1 text-slate-900 dark:text-white">
                       {item.product.title}
                     </h4>
-                    {(item.color || item.size) && (
-                      <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
-                        {[item.color && `কালার: ${item.color}`, item.size && `সাইজ: ${item.size}`].filter(Boolean).join(" | ")}
+                    {(item.packLabel ||
+                      (item.prepSelections && item.prepSelections.length > 0) ||
+                      item.color ||
+                      item.size) && (
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">
+                        {[
+                          item.packLabel,
+                          ...(item.prepSelections || []).map((p) => p.value),
+                          item.color && `কালার: ${item.color}`,
+                          item.size && `সাইজ: ${item.size}`,
+                        ]
+                          .filter(Boolean)
+                          .join(" • ")}
                       </p>
                     )}
                     <p className="text-xs font-bold text-[#1677ff] dark:text-[#3c89e8] mt-0.5">
-                      {formatPrice(item.product.salePrice || item.product.regularPrice)}
+                      {formatPrice(
+                        item.unitPrice ??
+                          (item.product.salePrice || item.product.regularPrice)
+                      )}
                     </p>
                   </div>
                   <p className="text-xs font-black text-slate-900 dark:text-white shrink-0">
@@ -741,9 +892,15 @@ export function CheckoutForm({ cart, user }: CheckoutFormProps) {
               </div>
               <div className="flex justify-between text-slate-600 dark:text-slate-400 font-medium">
                 <span>ডেলিভারি চার্জ</span>
-                <span className="text-[#1677ff] dark:text-[#3c89e8] font-bold">
-                  + {formatPrice(deliveryCharge)}
-                </span>
+                {isFreeDelivery ? (
+                  <span className="text-emerald-600 dark:text-emerald-400 font-bold">
+                    ফ্রি!
+                  </span>
+                ) : (
+                  <span className="text-[#1677ff] dark:text-[#3c89e8] font-bold">
+                    + {formatPrice(deliveryCharge)}
+                  </span>
+                )}
               </div>
               <div className="border-t border-slate-200 dark:border-[#262626] pt-3 flex justify-between items-baseline">
                 <span className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">

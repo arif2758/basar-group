@@ -1,27 +1,25 @@
 import React from "react";
 import Link from "next/link";
 import {
-  Laptop,
   GraduationCap,
   Briefcase,
   Calendar,
   Building2,
   Shield,
   ArrowRight,
-  Sparkles,
-  Users,
-  Award,
-  CheckCircle2,
-  TrendingUp,
-  Globe
+  PhoneCall,
+  MessageSquare,
 } from "lucide-react";
 import { dbConnect } from "@/lib/db";
 import { ITCourse } from "@/models/ITCourse";
 import ITParkDesignCarousel from "./ITcomponents/ITParkDesignCarousel";
+import { HeroBannerCarousel } from "@/components/common/HeroBannerCarousel";
+import { IT_PARK_HERO_SLIDES } from "@/data/heroBanners";
 
 export const metadata = {
-  title: "বাছার আইটি পার্ক | BASAR IT Park - Learn. Earn. Empower.",
-  description: "প্রযুক্তি শিক্ষা, আন্তর্জাতিক স্কিল বুটক্যাম্প, ফ্রিল্যান্সিং ক্যারিয়ার ও ডিজিটাল কর্মসংস্থান প্ল্যাটফর্ম।",
+  title: "বাছার আইটি পার্ক",
+  description:
+    "উত্তর বালাশুর, শ্রীনগর, মুন্সীগঞ্জে প্রযুক্তি শিক্ষা, স্কিল বুটক্যাম্প, ফ্রিল্যান্সিং ক্যারিয়ার ও ডিজিটাল কর্মসংস্থান প্ল্যাটফর্ম।",
 };
 
 export const dynamic = "force-dynamic";
@@ -34,7 +32,8 @@ const DEFAULT_PREVIEW_COURSES = [
     discountFee: 8500,
     courseFee: 12000,
     instructorName: "ইঞ্জি. মো আরিফ বাছার",
-    description: "আধুনিক ওয়েব অ্যাপ তৈরি, API ডিজাইন, ক্লাউড ডিপ্লয়মেন্ট ও ফ্রিল্যান্সিং মার্কেটপ্লেসে কাজ পাওয়ার পূর্ণাঙ্গ বুটক্যাম্প।",
+    description:
+      "আধুনিক ওয়েব অ্যাপ তৈরি, API ডিজাইন, ক্লাউড ডিপ্লয়মেন্ট ও ফ্রিল্যান্সিং মার্কেটপ্লেসে কাজ পাওয়ার পূর্ণাঙ্গ বুটক্যাম্প।",
   },
   {
     _id: "c2",
@@ -43,7 +42,8 @@ const DEFAULT_PREVIEW_COURSES = [
     discountFee: 6500,
     courseFee: 10000,
     instructorName: "তানভীর আহমেদ",
-    description: "ইউজার রিসার্চ, ওয়্যারফ্রেম, আধুনিক মোবাইল ও ওয়েব ইন্টারফেস ডিজাইন এবং ইন্টারঅ্যাক্টিভ প্রোটোটাইপিং।",
+    description:
+      "ইউজার রিসার্চ, ওয়্যারফ্রেম, আধুনিক মোবাইল ও ওয়েব ইন্টারফেস ডিজাইন এবং ইন্টারঅ্যাক্টিভ প্রোটোটাইপিং।",
   },
 ];
 
@@ -61,89 +61,63 @@ export default async function ITParkOverviewPage() {
     console.error("Error fetching overview data:", err);
   }
 
-  const displayCourses = courses.length > 0 ? courses.slice(0, 2) : DEFAULT_PREVIEW_COURSES;
+  const isPreview = courses.length === 0;
+  const displayCourses = isPreview ? DEFAULT_PREVIEW_COURSES : courses.slice(0, 2);
 
   return (
-    <div className="space-y-12">
-      {/* Proposed IT Park Architectural Design Image Carousel */}
-      <ITParkDesignCarousel />
+    <div className="space-y-8 sm:space-y-10">
+      {/* Unified Hero Banner Carousel */}
+      <div className="space-y-4">
+        <HeroBannerCarousel
+          slides={IT_PARK_HERO_SLIDES}
+          accent="sky"
+          rounded
+          heightClass="h-[380px] sm:h-[430px] md:h-[470px]"
+          ariaLabel="বাছার আইটি পার্ক হিরো ব্যানার"
+        />
 
-      {/* Hero Banner with Stats */}
-      <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-3xl p-6 sm:p-10 shadow-sm relative overflow-hidden">
-        <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
-            <Sparkles className="w-4 h-4" />
-            ডিজিটাল বাংলাদেশ বিনির্মাণে প্রযুক্তি দক্ষতা
+        {/* Compact Honest Highlights Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-2xl p-4 sm:p-5 shadow-xs">
+          <div className="space-y-0.5 text-center sm:text-left sm:px-2">
+            <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">৪+</span>
+            <p className="text-xs text-slate-500 dark:text-slate-400">কোর স্কিল ট্র্যাক</p>
           </div>
-
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
-            আন্তর্জাতিক মানের আইটি স্কিল অর্জন করুন, স্বাবলম্বী হোন
-          </h2>
-
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-            বাছার আইটি পার্ক তরুণ প্রজন্মকে প্রযুক্তিগত শিক্ষায় দক্ষ করে ফ্রিল্যান্সিং, রিমোট জব ও আন্তর্জাতিক আইটি ক্যারিয়ারের জন্য সম্পূর্ণ প্রস্তুত করে তোলে।
-          </p>
-
-          <div className="pt-3 flex flex-wrap items-center gap-3">
-            <Link
-              href="/it-park/courses"
-              className="px-6 py-3 bg-[#1677ff] hover:bg-[#4096ff] text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-blue-500/20 transition-all flex items-center gap-2 cursor-pointer"
-            >
-              <GraduationCap className="w-4 h-4" />
-              কোর্স ও বুটক্যাম্প দেখুন
-            </Link>
-            <Link
-              href="/it-park/jobs"
-              className="px-6 py-3 bg-slate-100 dark:bg-[#141414] hover:bg-slate-200 dark:hover:bg-[#262626] text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-[#303030] transition-all flex items-center gap-2 cursor-pointer"
-            >
-              <Briefcase className="w-4 h-4 text-emerald-500" />
-              চাকরির সার্কুলার
-            </Link>
+          <div className="space-y-0.5 text-center sm:text-left sm:px-2">
+            <span className="text-xl sm:text-2xl font-black text-[#1677ff]">১০০%</span>
+            <p className="text-xs text-slate-500 dark:text-slate-400">প্রজেক্ট-ভিত্তিক শেখা</p>
           </div>
-        </div>
-
-        {/* 4 Stats Chips */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 pt-8 border-t border-slate-100 dark:border-[#262626]">
-          <div className="space-y-0.5">
-            <span className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">৫০০+</span>
-            <p className="text-xs text-slate-500 dark:text-slate-400">প্রশিক্ষণপ্রাপ্ত শিক্ষার্থী</p>
+          <div className="space-y-0.5 text-center sm:text-left sm:px-2">
+            <span className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400">৫টি</span>
+            <p className="text-xs text-slate-500 dark:text-slate-400">ডেডিকেটেড সেবাকর্নার</p>
           </div>
-          <div className="space-y-0.5">
-            <span className="text-2xl sm:text-3xl font-black text-[#1677ff]">৮৫%</span>
-            <p className="text-xs text-slate-500 dark:text-slate-400">জব ও ফ্রিল্যান্সিং সাকসেস</p>
-          </div>
-          <div className="space-y-0.5">
-            <span className="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400">১২+</span>
-            <p className="text-xs text-slate-500 dark:text-slate-400">আন্তর্জাতিক স্কিল কোর্স</p>
-          </div>
-          <div className="space-y-0.5">
-            <span className="text-2xl sm:text-3xl font-black text-purple-600 dark:text-purple-400">২৪/৭</span>
-            <p className="text-xs text-slate-500 dark:text-slate-400">হাই-স্পিড কো-ওয়ার্কিং ল্যাব</p>
+          <div className="space-y-0.5 text-center sm:text-left sm:px-2">
+            <span className="text-xl sm:text-2xl font-black text-purple-600 dark:text-purple-400">ইকো</span>
+            <p className="text-xs text-slate-500 dark:text-slate-400">উত্তর বালাশুর ক্যাম্পাস</p>
           </div>
         </div>
       </div>
 
-      {/* 6 Quick Nav Hub Cards */}
+      {/* 6 Quick Nav Hub Cards (all clickable) */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
             আইটি পার্কের প্রধান সেবাসমূহ
-          </h3>
-          <span className="text-xs text-slate-400">৬টি ডেডিকেটেড কর্নার</span>
+          </h2>
+          <span className="text-xs text-slate-500 dark:text-slate-400">সব সেকশনে দ্রুত যান</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <Link
             href="/it-park/courses"
-            className="p-5 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-2xl shadow-sm hover:border-[#1677ff]/60 hover:-translate-y-0.5 transition-all space-y-2.5 group cursor-pointer"
+            className="p-5 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-2xl shadow-xs hover:border-[#1677ff]/60 hover:-translate-y-0.5 transition-all space-y-2.5 group cursor-pointer"
           >
             <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-[#1677ff] flex items-center justify-center">
               <GraduationCap className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-[#1677ff] transition-colors flex items-center justify-between">
-              <span>প্রযুক্তি কোর্স ও বুটক্যাম্প</span>
-              <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
-            </h4>
+            <h3 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-[#1677ff] transition-colors flex items-center justify-between">
+              <span className="text-slate-900 dark:text-white group-hover:text-[#1677ff]">প্রযুক্তি কোর্স ও বুটক্যাম্প</span>
+              <ArrowRight className="w-4 h-4 text-[#1677ff] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+            </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               ওয়েব ডেভেলপমেন্ট, UI/UX ডিজাইন, পাইথন ও ডিজিটাল মার্কেটিং লাইভ কোর্স।
             </p>
@@ -151,97 +125,109 @@ export default async function ITParkOverviewPage() {
 
           <Link
             href="/it-park/jobs"
-            className="p-5 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-2xl shadow-sm hover:border-[#1677ff]/60 hover:-translate-y-0.5 transition-all space-y-2.5 group cursor-pointer"
+            className="p-5 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-2xl shadow-xs hover:border-[#1677ff]/60 hover:-translate-y-0.5 transition-all space-y-2.5 group cursor-pointer"
           >
             <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
               <Briefcase className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-[#1677ff] transition-colors flex items-center justify-between">
-              <span>আইটি জব পোর্টাল</span>
-              <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
-            </h4>
+            <h3 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-[#1677ff] transition-colors flex items-center justify-between">
+              <span className="text-slate-900 dark:text-white group-hover:text-[#1677ff]">আইটি জব পোর্টাল</span>
+              <ArrowRight className="w-4 h-4 text-[#1677ff] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+            </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              প্রযুক্তি পদের সরাসরি চাকরির সার্কুলার ও তাৎক্ষণিক সিভি সাবমিশন সুবিধা।
+              প্রযুক্তি পদের চাকরির সার্কুলার ও সরাসরি অনলাইন সিভি সাবমিশন সুবিধা।
             </p>
           </Link>
 
           <Link
             href="/it-park/events"
-            className="p-5 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-2xl shadow-sm hover:border-[#1677ff]/60 hover:-translate-y-0.5 transition-all space-y-2.5 group cursor-pointer"
+            className="p-5 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-2xl shadow-xs hover:border-[#1677ff]/60 hover:-translate-y-0.5 transition-all space-y-2.5 group cursor-pointer"
           >
             <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center">
               <Calendar className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-[#1677ff] transition-colors flex items-center justify-between">
-              <span>সেমিনার ও হ্যাকাথন</span>
-              <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
-            </h4>
+            <h3 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-[#1677ff] transition-colors flex items-center justify-between">
+              <span className="text-slate-900 dark:text-white group-hover:text-[#1677ff]">সেমিনার ও হ্যাকাথন</span>
+              <ArrowRight className="w-4 h-4 text-[#1677ff] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+            </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              টেক ওয়ার্কশপ, ফ্রিল্যান্সিং সেমিনার ও বার্ষিক হ্যাকাথনে অংশগ্রহণ করুন।
+              টেক ওয়ার্কশপ, ফ্রিল্যান্সিং সেমিনার ও হ্যাকাথনে অংশগ্রহণ করুন।
             </p>
           </Link>
 
           <Link
             href="/it-park/coworking"
-            className="p-5 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-2xl shadow-sm hover:border-[#1677ff]/60 hover:-translate-y-0.5 transition-all space-y-2.5 group cursor-pointer"
+            className="p-5 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-2xl shadow-xs hover:border-[#1677ff]/60 hover:-translate-y-0.5 transition-all space-y-2.5 group cursor-pointer"
           >
             <div className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center">
               <Building2 className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-[#1677ff] transition-colors flex items-center justify-between">
-              <span>কো-ওয়ার্কিং স্পেস</span>
-              <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
-            </h4>
+            <h3 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-[#1677ff] transition-colors flex items-center justify-between">
+              <span className="text-slate-900 dark:text-white group-hover:text-[#1677ff]">কো-ওয়ার্কিং স্পেস</span>
+              <ArrowRight className="w-4 h-4 text-[#1677ff] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+            </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              ফ্রিল্যান্সার ও স্টার্টআপদের জন্য ১০০ Mbps ইন্টারনেট সহ ওয়ার্কিং ডেস্ক।
+              ফ্রিল্যান্সার ও স্টার্টআপদের জন্য হাই-স্পিড ইন্টারনেট ও নিরিবিলি ডেস্ক।
             </p>
           </Link>
 
           <Link
             href="/it-park/guardian"
-            className="p-5 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-2xl shadow-sm hover:border-[#1677ff]/60 hover:-translate-y-0.5 transition-all space-y-2.5 group cursor-pointer"
+            className="p-5 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-2xl shadow-xs hover:border-[#1677ff]/60 hover:-translate-y-0.5 transition-all space-y-2.5 group cursor-pointer"
           >
             <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 flex items-center justify-center">
               <Shield className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-[#1677ff] transition-colors flex items-center justify-between">
-              <span>অভিভাবক গাইড</span>
-              <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
-            </h4>
+            <h3 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-[#1677ff] transition-colors flex items-center justify-between">
+              <span className="text-slate-900 dark:text-white group-hover:text-[#1677ff]">অভিভাবক গাইড</span>
+              <ArrowRight className="w-4 h-4 text-[#1677ff] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+            </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               সন্তানের প্রযুক্তির সঠিক ব্যবহার ও সাইবার সিকিউরিটি সচেতনতা গাইড।
             </p>
           </Link>
 
-          <div className="p-5 bg-slate-50 dark:bg-[#141414] border border-slate-200 dark:border-[#303030] rounded-2xl shadow-sm space-y-2.5">
+          <Link
+            href="/contact"
+            className="p-5 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-2xl shadow-xs hover:border-[#1677ff]/60 hover:-translate-y-0.5 transition-all space-y-2.5 group cursor-pointer"
+          >
             <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 flex items-center justify-center">
-              <Globe className="w-5 h-5" />
+              <MessageSquare className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-sm text-slate-900 dark:text-white">
-              আন্তর্জাতিক মেন্টরশিপ
-            </h4>
+            <h3 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-[#1677ff] transition-colors flex items-center justify-between">
+              <span className="text-slate-900 dark:text-white group-hover:text-[#1677ff]">পরামর্শ ও যোগাযোগ</span>
+              <ArrowRight className="w-4 h-4 text-[#1677ff] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+            </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              সিলিকন ভ্যালি ও ইউরোপে কর্মরত অভিজ্ঞ বাংলাদেশি ইঞ্জিনিয়ারদের সেশন।
+              কোর্স, কো-ওয়ার্কিং বা মেন্টরশিপ বিষয়ে সরাসরি আমাদের সাথে কথা বলুন।
             </p>
-          </div>
+          </Link>
         </div>
       </div>
 
       {/* Featured Courses Callout */}
-      <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-3xl p-5 sm:p-8 shadow-xs space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <GraduationCap className="w-5 h-5 text-[#1677ff]" />
-              আসন্ন জনপ্রিয় বুটক্যাম্পসমূহ
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              সীমিত আসনের ব্যাচে এখনই যুক্ত হোন
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <GraduationCap className="w-5 h-5 text-[#1677ff]" />
+                জনপ্রিয় কোর্স ও বুটক্যাম্প
+              </h2>
+              {isPreview && (
+                <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50">
+                  নমুনা সূচি
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              আসন্ন ব্যাচগুলোতে প্রাক-নিবন্ধন ও বিস্তারিত সিলেবাস দেখুন
             </p>
           </div>
           <Link
             href="/it-park/courses"
-            className="text-xs font-bold text-[#1677ff] hover:underline flex items-center gap-1 cursor-pointer"
+            className="text-xs font-bold hover:underline flex items-center gap-1 cursor-pointer shrink-0"
+            style={{ color: "#1677ff" }}
           >
             সব কোর্স দেখুন <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -258,16 +244,17 @@ export default async function ITParkOverviewPage() {
                   {c.batchNumber || "New Batch"}
                 </span>
                 <span className="text-sm font-black text-slate-900 dark:text-white">
-                  ৳ {(c.discountFee || c.courseFee || 8500).toLocaleString()}
+                  ৳ {(c.discountFee || c.courseFee || 8500).toLocaleString("bn-BD")}
                 </span>
               </div>
-              <h4 className="font-bold text-base text-slate-900 dark:text-white">{c.title}</h4>
-              <p className="text-xs text-slate-500 line-clamp-2">{c.description}</p>
+              <h3 className="font-bold text-base text-slate-900 dark:text-white">{c.title}</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">{c.description}</p>
               <div className="pt-2 flex items-center justify-between">
-                <span className="text-xs text-slate-400 font-medium">{c.instructorName}</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">{c.instructorName}</span>
                 <Link
                   href="/it-park/courses"
-                  className="text-xs font-bold text-[#1677ff] hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold hover:underline flex items-center gap-1 cursor-pointer"
+                  style={{ color: "#1677ff" }}
                 >
                   ভর্তি আবেদন <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -276,6 +263,47 @@ export default async function ITParkOverviewPage() {
           ))}
         </div>
       </div>
+
+      {/* Proposed IT Park Architectural Design Gallery (8 Designs + Lightbox) */}
+      <section id="campus-gallery" className="scroll-mt-20">
+        <ITParkDesignCarousel />
+      </section>
+
+      {/* Compact CTA Band (consistent with /about) */}
+      <section className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950 p-6 sm:p-8 text-white shadow-sm border border-slate-800">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="space-y-1.5 max-w-xl">
+            <h2 className="text-lg sm:text-xl font-extrabold text-white">
+              প্রযুক্তি দক্ষতায় নিজেকে এগিয়ে নিতে চান?
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              কোর্স নির্বাচন, ফি, কো-ওয়ার্কিং বুকিং বা মেন্টরশিপ বিষয়ে জানতে সরাসরি আমাদের সাথে যোগাযোগ করুন।
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+            <Link
+              href="/it-park/courses"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl text-xs sm:text-sm font-bold transition-opacity hover:opacity-90"
+              style={{ backgroundColor: "#1677ff", color: "#ffffff" }}
+            >
+              <GraduationCap className="w-4 h-4" />
+              কোর্সসমূহ দেখুন
+            </Link>
+            <a
+              href="tel:+8801742413416"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl text-xs sm:text-sm font-bold transition-colors hover:bg-white/15"
+              style={{
+                backgroundColor: "rgba(255,255,255,0.08)",
+                color: "#ffffff",
+                border: "1px solid rgba(255,255,255,0.2)",
+              }}
+            >
+              <PhoneCall className="w-4 h-4" />
+              01742-413416
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

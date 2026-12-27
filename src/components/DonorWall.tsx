@@ -87,8 +87,8 @@ export default function DonorWall() {
               duration: 2,
               ease: "power2.out",
               onUpdate: () => {
-                if (counter.textContent?.includes("Tk")) {
-                  counter.textContent = `Tk ${Math.round(obj.value).toLocaleString()}`;
+                if (counter.textContent?.includes("৳")) {
+                  counter.textContent = `৳${Math.round(obj.value).toLocaleString("en-IN")}`;
                 } else {
                   counter.textContent = Math.round(obj.value).toString();
                 }
@@ -116,8 +116,8 @@ export default function DonorWall() {
           {/* Donor Wall */}
           <div className="space-y-8">
             <div className="main-heading">
-              <h2 className="font-poppins text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent mb-6 flex items-center">
-                <FiHeart className="heart-icon w-8 h-8 lg:w-10 lg:h-10 text-rose-500 mr-3 drop-shadow-sm" />
+              <h2 className="font-poppins text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-6 flex items-center">
+                <FiHeart className="heart-icon w-8 h-8 lg:w-10 lg:h-10 text-rose-500 mr-3 drop-shadow-sm shrink-0" />
                 আমাদের দাতাগণ
               </h2>
             </div>
@@ -176,8 +176,8 @@ export default function DonorWall() {
 
               <div ref={statsRef} className="grid grid-cols-2 gap-4 lg:gap-6 mb-8">
                 <div className="stat-card bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 rounded-2xl p-6 text-center">
-                  <div className="counter-number text-2xl lg:text-3xl font-bold text-emerald-600 dark:text-emerald-400 mb-2">
-                    Tk 2,45,000
+                  <div className="counter-number text-xl lg:text-2xl font-bold text-emerald-600 dark:text-emerald-400 mb-2 whitespace-nowrap">
+                    ৳2,45,000
                   </div>
                   <div className="text-sm text-emerald-700 dark:text-emerald-300 font-medium">
                     এ মাসে দান
@@ -203,10 +203,6 @@ export default function DonorWall() {
             </div>
           </div>
         </div>
-      </div>
-
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none">
-        <div className="w-2 h-2 bg-emerald-400 rounded-full opacity-60 animate-pulse"></div>
       </div>
     </section>
   );

@@ -1,10 +1,15 @@
 import type { ID, ItemQuantity } from "./index";
+import type { IPackOption, IPrepSelection, ProductType } from "./product";
 
 export interface ICartItem {
   product: ID;
   variant?: ID;
   color?: string;
   size?: string;
+  optionHash?: string;
+  packLabel?: string;
+  packWeightGrams?: number;
+  prepSelections?: IPrepSelection[];
   itemQuantity: ItemQuantity;
   addedAt: Date;
 }
@@ -19,10 +24,17 @@ export interface IPopulatedCartItem extends Omit<ICartItem, "product"> {
     salePrice?: number;
     stockQuantity: number;
     status: string;
+    weight?: number;
+    productType?: ProductType;
+    unitLabel?: string;
+    prepBadge?: string;
+    packOptions?: IPackOption[];
     category?: {
       slug: string;
     };
   };
+  unitPrice?: number;
+  weightGrams?: number;
   subtotal: number;
 }
 

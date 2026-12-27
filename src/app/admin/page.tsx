@@ -1,13 +1,19 @@
 import React from "react";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
-import mongoose from "mongoose";
+import { dbConnect } from "@/lib/db";
 import { User as UserModel } from "@/models/User";
 import { FamilyMemberModel } from "@/models/FamilyMember";
 import { FamilyRequestModel } from "@/models/FamilyRequest";
 import { Product as ProductModel } from "@/models/Product";
 import { Order as OrderModel } from "@/models/Order";
 import { BookBorrow } from "@/models/BookBorrow";
+import { FoundationProject } from "@/models/FoundationProject";
+import { FoundationDonation } from "@/models/FoundationDonation";
+import { FoundationAidRequest } from "@/models/FoundationAidRequest";
+import { ITCourse } from "@/models/ITCourse";
+import { ITCourseEnrollment } from "@/models/ITCourseEnrollment";
+import { ITJob } from "@/models/ITJob";
 import AdminOverviewClient, {
   AdminStatsData,
 } from "@/components/admin/AdminOverviewClient";
@@ -16,32 +22,23 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata = {
-  title: "সেন্ট্রাল অ্যাডমিন কন্ট্রোল | BASAR Group",
-  description: "বাছার গ্রুপের ৫টি উইংসের সেন্ট্রাল ড্যাশবোর্ড ও নিয়ন্ত্রণ প্যানেল",
+  title: "সেন্ট্রাল অ্যাডমিন কন্ট্রোল",
+  description: "বাছার গ্রুপের ৪টি ডিপার্টমেন্ট ও ফ্যামিলি ট্রির সেন্ট্রাল অ্যাডমিন প্যানেল",
 };
-
-async function connectToDB() {
-  if (mongoose.connection.readyState >= 1) return;
-  if (!process.env.MONGODB_URI) return;
-  return mongoose.connect(process.env.MONGODB_URI);
-}
 
 export default async function AdminOverviewPage() {
   const session = await auth();
 
-  // Redirect if not logged in
   if (!session?.user) {
     redirect("/login?callbackUrl=/admin");
   }
 
-  // Check role
   const userRole = session.user.role as string | undefined;
   const isAdmin = userRole === "ADMIN" || userRole === "admin";
   if (!isAdmin) {
     redirect("/dashboard");
   }
 
-  // Fetch real database metrics with safe defaults
   const ACTIVE_BORROW_STATUSES = [
     "approved",
     "accepted",
@@ -62,13 +59,20 @@ export default async function AdminOverviewPage() {
     totalBorrows: 0,
     pendingBorrows: 0,
     activeBorrows: 0,
+    activeFoundationProjects: 0,
+    pendingDonations: 0,
+    pendingAidRequests: 0,
+    totalITCourses: 0,
+    totalITEnrollments: 0,
+    pendingITEnrollments: 0,
+    activeITJobs: 0,
     recentFamilyRequests: [],
     recentOrders: [],
     recentBorrows: [],
   };
 
   try {
-    await connectToDB();
+    await dbConnect();
 
     const [
       totalUsers,
@@ -80,6 +84,13 @@ export default async function AdminOverviewPage() {
       totalBorrows,
       pendingBorrows,
       activeBorrows,
+      activeFoundationProjects,
+      pendingDonations,
+      pendingAidRequests,
+      totalITCourses,
+      totalITEnrollments,
+      pendingITEnrollments,
+      activeITJobs,
       recentFamilyReqs,
       recentOrdersRaw,
       recentBorrowsRaw,
@@ -89,12 +100,17 @@ export default async function AdminOverviewPage() {
       FamilyRequestModel.countDocuments({ status: "pending" }).catch(() => 0),
       ProductModel.countDocuments().catch(() => 0),
       OrderModel.countDocuments().catch(() => 0),
-      OrderModel.countDocuments({
-        $or: [{ status: "pending" }, { status: "Pending" }],
-      }).catch(() => 0),
+      OrderModel.countDocuments({ orderStatus: "pending" }).catch(() => 0),
       BookBorrow.countDocuments().catch(() => 0),
       BookBorrow.countDocuments({ status: "pending" }).catch(() => 0),
       BookBorrow.countDocuments({ status: { $in: ACTIVE_BORROW_STATUSES } }).catch(() => 0),
+      FoundationProject.countDocuments({ status: "active" }).catch(() => 0),
+      FoundationDonation.countDocuments({ status: "pending" }).catch(() => 0),
+      FoundationAidRequest.countDocuments({ status: "pending" }).catch(() => 0),
+      ITCourse.countDocuments().catch(() => 0),
+      ITCourseEnrollment.countDocuments({ status: { $ne: "cancelled" } }).catch(() => 0),
+      ITCourseEnrollment.countDocuments({ status: "pending" }).catch(() => 0),
+      ITJob.countDocuments({ status: "active" }).catch(() => 0),
       FamilyRequestModel.find({ status: "pending" })
         .sort({ createdAt: -1 })
         .limit(4)
@@ -103,6 +119,7 @@ export default async function AdminOverviewPage() {
       OrderModel.find({})
         .sort({ createdAt: -1 })
         .limit(4)
+        .select("_id orderNumber customerPhone total subtotal orderStatus createdAt")
         .lean()
         .catch(() => []),
       BookBorrow.find({ status: "pending" })
@@ -122,6 +139,13 @@ export default async function AdminOverviewPage() {
       totalBorrows,
       pendingBorrows,
       activeBorrows,
+      activeFoundationProjects,
+      pendingDonations,
+      pendingAidRequests,
+      totalITCourses,
+      totalITEnrollments,
+      pendingITEnrollments,
+      activeITJobs,
       recentFamilyRequests: recentFamilyReqs.map((r: any) => ({
         _id: r._id.toString(),
         title: r.title || "সদস্য আবেদন",
@@ -134,8 +158,8 @@ export default async function AdminOverviewPage() {
         _id: o._id.toString(),
         orderNumber: o.orderNumber || "",
         customerPhone: o.customerPhone || "",
-        totalAmount: o.totalAmount || o.subtotal || 0,
-        status: o.status || "pending",
+        totalAmount: o.total ?? o.subtotal ?? 0,
+        status: o.orderStatus || "pending",
         createdAt: o.createdAt ? new Date(o.createdAt).toISOString() : "",
       })),
       recentBorrows: recentBorrowsRaw.map((b: any) => ({

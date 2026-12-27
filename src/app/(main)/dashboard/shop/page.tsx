@@ -30,8 +30,8 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "সুপার শপ ড্যাশবোর্ড | BASAR Group",
-  description: "আপনার গ্যাজেট ও সুপার শপ অর্ডার ট্র্যাকিং, উইশলিস্ট এবং অ্যাকাউন্ট পরিচালনা",
+  title: "সুপার শপ ড্যাশবোর্ড",
+  description: "আপনার রেডি-টু-কুক ফিশ, কম্বো ও শাক-সবজি অর্ডার ট্র্যাকিং, উইশলিস্ট এবং অ্যাকাউন্ট পরিচালনা",
 };
 
 export const dynamic = "force-dynamic";
@@ -168,21 +168,23 @@ export default async function ShopDashboardPage() {
             স্বাগতম, {displayName}! 👋
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
-            আপনার গ্যাজেট ও সুপার শপের সকল অর্ডার, ট্র্যাকিং স্ট্যাটাস, উইশলিস্ট এবং সংরক্ষিত ঠিকানা সহজে পরিচালনা করুন।
+            আপনার রেডি-টু-কুক ফিশ, কম্বো ও শাক-সবজির সকল অর্ডার, ট্র্যাকিং স্ট্যাটাস, উইশলিস্ট এবং সংরক্ষিত ঠিকানা সহজে পরিচালনা করুন।
           </p>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto shrink-0">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 w-full sm:w-auto shrink-0">
           <Link
             href="/super-shop"
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-[#262626] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#303030] border border-slate-200 dark:border-[#303030] transition-colors whitespace-nowrap"
+            className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 h-10 rounded-xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+            style={{ backgroundColor: "#f1f5f9", color: "#0f172a", border: "1px solid #cbd5e1" }}
           >
-            <ShoppingCart className="size-3.5 sm:size-4 text-amber-600 dark:text-amber-400 shrink-0" />
+            <ShoppingCart className="size-3.5 sm:size-4 text-amber-600 shrink-0" />
             <span>শপ ভিজিট করুন</span>
           </Link>
           <Link
             href="/super-shop/track-order"
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#1677ff] hover:bg-[#1677ff]/90 text-white transition-colors shadow-xs whitespace-nowrap"
+            className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 h-10 rounded-xl text-xs sm:text-sm font-semibold transition-opacity hover:opacity-90 shadow-xs whitespace-nowrap"
+            style={{ backgroundColor: "#1677ff", color: "#ffffff" }}
           >
             <Truck className="size-3.5 sm:size-4 shrink-0" />
             <span>অর্ডার ট্র্যাকিং</span>
@@ -196,7 +198,7 @@ export default async function ShopDashboardPage() {
           <div className="size-10 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#1677ff] dark:text-blue-400 flex items-center justify-center mb-3">
             <ShoppingBag className="size-5" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-white">{stats.orderCount} টি</p>
+          <p className="text-2xl font-bold text-slate-900 dark:text-white">{stats.orderCount.toLocaleString("bn-BD")} টি</p>
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">মোট অর্ডার</p>
         </div>
 
@@ -204,7 +206,7 @@ export default async function ShopDashboardPage() {
           <div className="size-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
             <Clock className="size-5" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-white">{stats.activeOrdersCount} টি</p>
+          <p className="text-2xl font-bold text-slate-900 dark:text-white">{stats.activeOrdersCount.toLocaleString("bn-BD")} টি</p>
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">চলমান অর্ডার</p>
         </div>
 
@@ -212,7 +214,7 @@ export default async function ShopDashboardPage() {
           <div className="size-10 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-3">
             <Heart className="size-5" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-white">{stats.wishlistCount} টি</p>
+          <p className="text-2xl font-bold text-slate-900 dark:text-white">{stats.wishlistCount.toLocaleString("bn-BD")} টি</p>
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">পছন্দের পণ্য (Wishlist)</p>
         </div>
 
@@ -269,7 +271,7 @@ export default async function ShopDashboardPage() {
                   পছন্দের পণ্য (Wishlist)
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  সংরক্ষিত প্রিয় গ্যাজেট তালিকা
+                  সংরক্ষিত প্রিয় পণ্যের তালিকা
                 </p>
               </div>
             </div>
@@ -410,11 +412,12 @@ export default async function ShopDashboardPage() {
                   আপনার কোনো সাম্প্রতিক অর্ডার নেই
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
-                  আমাদের সুপার শপ থেকে প্রিমিয়াম গ্যাজেট, স্মার্টওয়াচ ও নিত্যপ্রয়োজনীয় পণ্য সহজে অর্ডার করুন।
+                  আমাদের সুপার শপ থেকে তাজা রেডি-টু-কুক ফিশ, কম্বো ও শাক-সবজি সহজে অর্ডার করুন।
                 </p>
                 <Link
                   href="/super-shop"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#1677ff] hover:bg-[#1677ff]/90 text-white transition-colors shadow-xs"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-opacity hover:opacity-90 shadow-xs"
+                  style={{ backgroundColor: "#1677ff", color: "#ffffff" }}
                 >
                   <ShoppingCart className="size-3.5" />
                   <span>কেনাকাটা শুরু করুন</span>

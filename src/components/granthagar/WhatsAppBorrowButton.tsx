@@ -28,7 +28,7 @@ export default function WhatsAppBorrowButton({
   quantity = 1,
 }: WhatsAppBorrowButtonProps) {
   // Library admin WhatsApp contact
-  const phoneNumber = "8801568390014";
+  const phoneNumber = "8801742413416";
 
   const message =
     `*বাছার গ্রন্থাগার — বই ধার নেওয়ার রিকোয়েস্ট* 📖\n\n` +

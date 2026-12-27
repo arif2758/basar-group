@@ -21,7 +21,7 @@ async function getInitialData() {
     const productsDocs = await Product.find({ status: "published" })
       .populate("category", "name slug")
       .sort({ createdAt: -1 })
-      .limit(20)
+      .limit(60)
       .lean();
 
     const categoriesDocs = await Category.find().lean<ICategory[]>();

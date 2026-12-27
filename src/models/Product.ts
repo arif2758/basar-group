@@ -1,4 +1,4 @@
-import mongoose, { Schema, models, model, Document } from "mongoose";
+import mongoose, { Schema, Document } from "mongoose";
 import type { IProduct } from "@/types/product";
 
 const ProductVariantAttributeSchema = new Schema(
@@ -20,6 +20,65 @@ const ProductVariantSchema = new Schema(
     variantAttributes: [ProductVariantAttributeSchema],
   },
   { _id: true }
+);
+
+const PackOptionSchema = new Schema(
+  {
+    label: { type: String, required: true, trim: true },
+    weightGrams: { type: Number, required: true, min: 100 },
+    regularPrice: { type: Number, required: true, min: 0 },
+    salePrice: { type: Number, min: 0 },
+    stockQuantity: { type: Number, required: true, min: 0, default: 0 },
+  },
+  { _id: false }
+);
+
+const PrepOptionItemSchema = new Schema(
+  {
+    label: { type: String, required: true, trim: true },
+    extraPrice: { type: Number, default: 0, min: 0 },
+    isDefault: { type: Boolean, default: false },
+  },
+  { _id: false }
+);
+
+const PrepGroupSchema = new Schema(
+  {
+    key: { type: String, required: true, trim: true },
+    label: { type: String, required: true, trim: true },
+    required: { type: Boolean, default: false },
+    multiSelect: { type: Boolean, default: false },
+    options: { type: [PrepOptionItemSchema], default: [] },
+  },
+  { _id: false }
+);
+
+const FreshnessMetaSchema = new Schema(
+  {
+    source: { type: String, trim: true },
+    packagingType: { type: String, trim: true },
+    shelfLifeDays: { type: Number, min: 0 },
+    netWeightNote: { type: String, trim: true },
+    storageInstruction: { type: String, trim: true },
+    suitableFor: { type: [String], default: [] },
+    processingTimeMins: { type: Number, min: 0 },
+    cookDifficulty: { type: String, enum: ["সহজ", "মাঝারি", "কঠিন"] },
+    texture: { type: String, trim: true },
+    fatContent: { type: String, trim: true },
+    smellIntensity: { type: String, trim: true },
+  },
+  { _id: false }
+);
+
+const ComboItemSchema = new Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    defaultQty: { type: String, required: true, trim: true },
+    isOptional: { type: Boolean, default: false },
+    selectedByDefault: { type: Boolean, default: true },
+    extraPrice: { type: Number, default: 0, min: 0 },
+  },
+  { _id: false }
 );
 
 const ProductImageSchema = new Schema(
@@ -60,6 +119,22 @@ const ProductSchema = new Schema<IProduct & Document>(
       enum: ["published", "draft", "archived"],
       default: "draft",
     },
+
+    // Ready-to-Cook Unified Fields
+    productType: {
+      type: String,
+      enum: ["general", "ready_fish", "ready_veg", "combo_package"],
+      default: "general",
+    },
+    subCategory: { type: String, trim: true },
+    unitLabel: { type: String, trim: true },
+    prepBadge: { type: String, trim: true },
+    packOptions: { type: [PackOptionSchema], default: [] },
+    prepGroups: { type: [PrepGroupSchema], default: [] },
+    freshnessMeta: { type: FreshnessMetaSchema },
+    comboItems: { type: [ComboItemSchema], default: [] },
+    pairedSlugs: { type: [String], default: [] },
+
     brand: { type: Schema.Types.ObjectId, ref: "Brand" },
     variants: { type: [ProductVariantSchema], default: [] },
     supplier: { type: String, trim: true },
@@ -85,6 +160,8 @@ const ProductSchema = new Schema<IProduct & Document>(
 ProductSchema.index({ category: 1 });
 ProductSchema.index({ brand: 1 });
 ProductSchema.index({ status: 1 });
+ProductSchema.index({ productType: 1, status: 1 });
+ProductSchema.index({ productType: 1, subCategory: 1, status: 1 });
 ProductSchema.index({ featured: 1, status: 1 });
 ProductSchema.index({ trending: 1, status: 1 });
 ProductSchema.index({ bestseller: 1, status: 1 });

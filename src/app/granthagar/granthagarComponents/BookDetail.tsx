@@ -40,14 +40,14 @@ const BookDetail: React.FC = () => {
     donor: "আহমেদ রহমান",
     donorPhoto:
       "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=150",
-    donorLocation: "ধানমন্ডি",
+    donorLocation: "উত্তর বালাশুর",
     status: "Available",
     category: "দর্শন ও জীবনধারা",
     pages: 163,
     language: "English / অনুবাদ",
     publishYear: 1988,
     isbn: "978-0062315007",
-    dateAdded: "15 জানুয়ারি, 2024",
+    dateAdded: "১৫ জানুয়ারি, ২০২৬",
     description:
       "The Alchemist ব্রাজিলিয়ান লেখক পাওলো কোয়েলহোর এক বিশ্বখ্যাত ক্লাসিক উপন্যাস যা প্রথম প্রকাশিত হয় 1988 সালে। মূল পর্তুগিজ ভাষায় রচিত এই বইটি বিশ্বের অন্যতম সর্বাধিক অনূদিত বেস্টসেলার। এক তরুণ মেষপালকের আন্দালুসিয়া থেকে মিশরের পিরামিডের দিকে গুপ্তধনের সন্ধানে দীর্ঘ যাত্রার মাধ্যমে নিজের স্বপ্নপূরণ ও সত্য উপলব্ধির গল্প ফুটে উঠেছে এতে।",
     keyLearnings: [

@@ -63,7 +63,7 @@ const causesData: Cause[] = [
     title: "বিধবা ও দুস্থ মায়েদের স্বাবলম্বীকরণ (সেলাই মেশিন ও জীবিকা)",
     category: "স্বাবলম্বীকরণ ও জীবিকা",
     categoryColor: "bg-purple-50 text-purple-600 dark:bg-[#1f1135] dark:text-[#b37feb] border-purple-200 dark:border-[#4d1f87]",
-    image: "https://images.pexels.com/photos/2132227/pexels-photo-2132227.jpeg?auto=compress&cs=tinysrgb&w=800",
+    image: "https://images.pexels.com/photos/6646944/pexels-photo-6646944.jpeg?auto=compress&cs=tinysrgb&w=800",
     targetAmount: 400000,
     raisedAmount: 280000,
     donorsCount: 195,
@@ -95,7 +95,7 @@ export default function UrgentCauses() {
 
         {/* Causes Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {causesData.map((cause) => {
+          {causesData.map((cause, idx) => {
             const progressPercent = Math.min(100, Math.round((cause.raisedAmount / cause.targetAmount) * 100));
 
             return (
@@ -109,6 +109,7 @@ export default function UrgentCauses() {
                     src={cause.image}
                     alt={cause.title}
                     fill
+                    priority={idx === 0}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
@@ -128,11 +129,11 @@ export default function UrgentCauses() {
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white/90 text-xs">
                     <span className="flex items-center gap-1">
                       <Users className="size-3.5 text-amber-400" />
-                      {cause.donorsCount} জন দাতা
+                      {cause.donorsCount.toLocaleString("bn-BD")} জন দাতা
                     </span>
                     <span className="flex items-center gap-1 font-medium">
                       <Clock className="size-3.5 text-sky-400" />
-                      {cause.daysLeft} দিন বাকি
+                      {cause.daysLeft.toLocaleString("bn-BD")} দিন বাকি
                     </span>
                   </div>
                 </div>
@@ -155,7 +156,7 @@ export default function UrgentCauses() {
                         <span className="text-slate-500 dark:text-slate-400 font-medium">উত্তোলিত:</span>
                         <span className="font-extrabold text-[#1677ff] dark:text-[#4096ff]">
                           ৳{cause.raisedAmount.toLocaleString("bn-BD")}{" "}
-                          <span className="text-[10px] text-slate-400 font-normal">({progressPercent}%)</span>
+                          <span className="text-[10px] text-slate-400 font-normal">({progressPercent.toLocaleString("bn-BD")}%)</span>
                         </span>
                       </div>
                       <div className="w-full h-1.5 rounded-full bg-slate-100 dark:bg-[#141414] overflow-hidden">
@@ -173,7 +174,12 @@ export default function UrgentCauses() {
                     {/* Action Button */}
                     <Link
                       href="/foundation/donate"
-                      className="w-full h-10 rounded-xl text-xs font-bold bg-[#1677ff] hover:bg-[#4096ff] active:bg-[#0958d9] text-white transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
+                      style={{
+                        backgroundColor: "#1677ff",
+                        color: "#ffffff",
+                        borderColor: "transparent",
+                      }}
+                      className="w-full h-10 rounded-xl text-xs font-bold hover:brightness-110 transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
                     >
                       <Heart className="size-3.5 fill-current" />
                       <span>অনুদানে অংশ নিন</span>
@@ -203,7 +209,12 @@ export default function UrgentCauses() {
           </div>
           <Link
             href="/foundation/donors"
-            className="shrink-0 px-4 py-2 rounded-xl text-xs font-bold text-[#1677ff] dark:text-[#4096ff] bg-slate-50 dark:bg-[#141414] border border-slate-200 dark:border-[#303030] hover:bg-slate-100 dark:hover:bg-[#262626] transition-colors shadow-xs"
+            style={{
+              backgroundColor: "#0f172a",
+              color: "#ffffff",
+              borderColor: "transparent",
+            }}
+            className="shrink-0 px-4 py-2 rounded-xl text-xs font-bold hover:brightness-125 transition-colors shadow-xs whitespace-nowrap"
           >
             ডোনর লিস্ট দেখুন
           </Link>

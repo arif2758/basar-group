@@ -1,117 +1,80 @@
 "use client";
 
-import React, { useRef } from "react";
-import { Crown, Award, Star, Heart, ArrowRight, Sparkles, Building2 } from "lucide-react";
+import React from "react";
+import {
+  Crown,
+  Award,
+  Star,
+  Heart,
+  ArrowRight,
+  Sparkles,
+  Building2,
+  Info,
+  ChevronRight,
+} from "lucide-react";
 import Link from "next/link";
-import { gsap, useGSAP, ScrollTrigger } from "@/utils/mockGsap";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import {
+  formatBDT,
+  type DonorTierGroup,
+  type RecentDonationItem,
+} from "@/lib/foundation-donor-utils";
 
-gsap.registerPlugin(ScrollTrigger);
+interface DonorWallProps {
+  tiers: DonorTierGroup[];
+  recentDonors: RecentDonationItem[];
+  corporatePartners: Array<{ name: string; role: string }>;
+  isSampleData: boolean;
+}
 
-const DonorWall = () => {
-  const containerRef = useRef(null);
+const TIER_ICONS = {
+  platinum: Crown,
+  gold: Award,
+  silver: Star,
+  supporter: Heart,
+};
 
-  const donorTiers = [
-    {
-      title: "প্লাটিনাম পৃষ্ঠপোষক (Platinum Patrons)",
-      icon: Crown,
-      color: "from-purple-500 to-indigo-600",
-      minAmount: "৳১,০০,০০০+",
-      donors: [
-        {
-          name: "বাছার ফ্যামিলি ট্রাস্ট",
-          amount: "৳২,৫০,০০০",
-          year: "২০২৬",
-        },
-        { name: "আলহাজ্ব শফিকুল ইসলাম মেমোরিয়াল ফান্ড", amount: "৳১,৫০,০০০", year: "২০২৬" },
-        { name: "বেনামী সমাজসেবী (Anonymous Donor)", amount: "৳১,২০,০০০", year: "২০২৬" },
-      ],
-    },
-    {
-      title: "গোল্ডেন শুভাকাঙ্ক্ষী (Gold Supporters)",
-      icon: Award,
-      color: "from-amber-500 to-orange-600",
-      minAmount: "৳৫০,০০০+",
-      donors: [
-        { name: "মো. রফিকুল আহসান ও পরিবার (প্রবাসী)", amount: "৳৮০,০০০", year: "২০২৬" },
-        { name: "মেঘনা ট্রেডিং কর্পোরেশন", amount: "৳৭৫,০০০", year: "২০২৬" },
-        { name: "ডা. মাহমুদুর রহমান ও ডা. ফাহমিদা", amount: "৳৬০,০০০", year: "২০২৬" },
-        { name: "ইউনাইটেড ফ্রেন্ডস ফোরাম", amount: "৳৫০,০০০", year: "২০২৬" },
-      ],
-    },
-    {
-      title: "সিলভার অংশীদার (Silver Contributors)",
-      icon: Star,
-      color: "from-sky-500 to-blue-600",
-      minAmount: "৳১০,০০০+",
-      donors: [
-        { name: "ইঞ্জি. মোস্তাফিজুর রহমান", amount: "৳৩০,০০০", year: "২০২৬" },
-        { name: "মাদারীপুর প্রবাসী কল্যাণ পরিষদ", amount: "৳২৫,০০০", year: "২০২৬" },
-        { name: "কাজী তানভীর আহমেদ", amount: "৳২০,০০০", year: "২০২৬" },
-        { name: "সানশাইন যুব সংঘ", amount: "৳১৫,০০০", year: "২০২৬" },
-        { name: "আহমেদ জুবায়ের হাসান", amount: "৳১২,০০০", year: "২০২৬" },
-        { name: "বেনামী শুভাকাঙ্ক্ষী", amount: "৳১০,০০০", year: "২০২৬" },
-      ],
-    },
-  ];
-
-  const recentDonors = [
-    { name: "তানজিমুল হাসান", amount: "৳৫,০০০", timeAgo: "১ ঘণ্টা আগে" },
-    { name: "ডা. নওশাদ আলী", amount: "৳২,৫০০", timeAgo: "৩ ঘণ্টা আগে" },
-    { name: "বেনামী শুভাকাঙ্ক্ষী", amount: "৳১,০০০", timeAgo: "৫ ঘণ্টা আগে" },
-    { name: "ফাহিমা আক্তার", amount: "৳৭,৫০০", timeAgo: "৮ ঘণ্টা আগে" },
-    { name: "রাশেদুল ইসলাম", amount: "৳৩,০০০", timeAgo: "১০ ঘণ্টা আগে" },
-  ];
-
-  const corporatePartners = [
-    { name: "BASAR Super Shop", role: "খাদ্য প্যাকেজ ও লজিস্টিক পার্টনার" },
-    { name: "BASAR IT Park", role: "ডিজিটাল ও আইটি প্রশিক্ষণ পার্টনার" },
-    { name: "বাছার গ্রন্থাগার", role: "শিক্ষা ও পাঠাগার উন্নয়ন পার্টনার" },
-    { name: "মাদারীপুর কমিউনিটি হসপিটাল", role: "বিনামূল্যে স্বাস্থ্যসেবা ও ক্যাম্প পার্টনার" },
-  ];
-
-  useScrollAnimation();
-  useGSAP(() => {
-    gsap.from(".donor-header", {
-      scrollTrigger: {
-        trigger: ".donor-header",
-        start: "top 80%",
-        toggleActions: "play none none reverse",
-      },
-      y: 40,
-      opacity: 0,
-      duration: 0.8,
-      ease: "power2.out",
-    });
-  }, { scope: containerRef });
-
+const DonorWall = ({
+  tiers,
+  recentDonors,
+  corporatePartners,
+  isSampleData,
+}: DonorWallProps) => {
   return (
-    <section ref={containerRef} className="py-12 sm:py-16 bg-slate-50 dark:bg-[#141414] transition-colors duration-200">
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="donor-header text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 dark:bg-[#2b2111] text-amber-600 dark:text-[#d89614] border border-amber-200/80 dark:border-[#594214] text-xs font-bold mb-4 tracking-wide shadow-xs">
+    <section className="py-8 sm:py-12 bg-slate-50 dark:bg-[#0b101d] transition-colors duration-200">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+        <div className="text-center mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 dark:bg-[#2b2111] text-amber-600 dark:text-[#d89614] border border-amber-200/80 dark:border-[#594214] text-xs font-bold mb-3.5 tracking-wide shadow-xs">
             <Sparkles className="size-3.5" />
             <span>সম্মানিত দাতাদের প্রাচীর</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white mb-3 tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-2.5 tracking-tight">
             যাঁদের উদারতায় দূর হচ্ছে সমাজের অন্ধকার
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            সম্মানিত পৃষ্ঠপোষক ও দাতাদের সহযোগিতায় প্রতিবছর হাজারো সুবিধাবঞ্চিত মানুষের জীবনে নতুন আশার আলো জ্বলে ওঠে।
+            যেকোনো দাতার নামের ওপর ক্লিক করলেই তাঁর মোট অবদান ও অনুদানের সম্পূর্ণ ইতিহাস দেখতে পারবেন।
           </p>
+
+          {isSampleData && (
+            <div className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800/50 text-sky-700 dark:text-sky-300 text-[11px] font-semibold">
+              <Info className="size-3.5 shrink-0" />
+              <span>নমুনা তালিকা — যাচাইকৃত আসল অনুদান যুক্ত হলে স্বয়ংক্রিয়ভাবে আপডেট হবে</span>
+            </div>
+          )}
         </div>
 
         {/* Donor Tiers */}
-        <div className="space-y-6 max-w-5xl mx-auto">
-          {donorTiers.map((tier, tierIndex) => {
-            const TierIcon = tier.icon;
+        <div className="space-y-6">
+          {tiers.map((tier) => {
+            const TierIcon = TIER_ICONS[tier.key] ?? Star;
             return (
               <div
-                key={tierIndex}
-                className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-[#303030] shadow-xs"
+                key={tier.key}
+                className="bg-white dark:bg-[#141414] rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-[#303030] shadow-xs"
               >
                 <div className="flex items-center gap-3 mb-5">
-                  <div className={`bg-gradient-to-r ${tier.color} p-2.5 rounded-xl text-white shadow-xs`}>
+                  <div
+                    className={`bg-gradient-to-r ${tier.color} p-2.5 rounded-xl text-white shadow-xs shrink-0`}
+                  >
                     <TierIcon className="size-4.5" />
                   </div>
                   <div>
@@ -119,79 +82,160 @@ const DonorWall = () => {
                       {tier.title}
                     </h3>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                      অনুদান সীমা {tier.minAmount}
+                      অনুদান সীমা {tier.minAmountLabel}
                     </p>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                  {tier.donors.map((donor, donorIndex) => (
-                    <div
-                      key={donorIndex}
-                      className="bg-slate-50 dark:bg-[#141414] p-4 rounded-xl border border-slate-200 dark:border-[#303030] flex flex-col justify-between hover:border-[#1677ff] dark:hover:border-[#1677ff] transition-colors shadow-xs"
-                    >
-                      <div>
-                        <h4 className="font-bold text-xs sm:text-sm text-slate-900 dark:text-white line-clamp-1">
-                          {donor.name}
-                        </h4>
-                        <span className="text-[10px] text-slate-400 block mt-0.5">বছর: {donor.year}</span>
-                      </div>
-                      <div className="mt-3 pt-2 border-t border-slate-200 dark:border-[#262626] flex justify-between items-baseline">
-                        <span className="text-[10px] uppercase font-bold text-slate-400">অবদান:</span>
-                        <span className="text-sm sm:text-base font-extrabold text-[#1677ff] dark:text-[#4096ff]">
-                          {donor.amount}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
+                <div
+                  className={`grid grid-cols-1 sm:grid-cols-2 ${
+                    tier.donors.length === 4 ? "lg:grid-cols-2" : "lg:grid-cols-3"
+                  } gap-3.5`}
+                >
+                  {tier.donors.map((donor) => {
+                    const cardInner = (
+                      <>
+                        <div className="min-w-0">
+                          <div className="flex items-start justify-between gap-2">
+                            <h4 className="font-bold text-xs sm:text-sm text-slate-900 dark:text-white line-clamp-1">
+                              {donor.name}
+                            </h4>
+                            {!donor.isAnonymous && (
+                              <ChevronRight className="size-4 text-slate-400 group-hover:text-[#1677ff] group-hover:translate-x-0.5 transition-all shrink-0 mt-0.5" />
+                            )}
+                          </div>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5">
+                            <span>বছর: {donor.latestYear}</span>
+                            <span>•</span>
+                            <span>
+                              {donor.donationCount.toLocaleString("bn-BD")} বার অনুদান
+                            </span>
+                          </p>
+                        </div>
+
+                        <div className="mt-3 pt-2.5 border-t border-slate-200/80 dark:border-[#262626] flex justify-between items-baseline gap-2">
+                          <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                            {donor.isAnonymous ? "মোট অবদান" : "ইতিহাস দেখুন"}
+                          </span>
+                          <span className="text-sm sm:text-base font-extrabold text-[#1677ff] dark:text-[#4096ff]">
+                            {formatBDT(donor.totalAmount)}
+                          </span>
+                        </div>
+                      </>
+                    );
+
+                    if (donor.isAnonymous) {
+                      return (
+                        <div
+                          key={donor.slug}
+                          className="bg-slate-50 dark:bg-[#1b1b1b] p-4 rounded-xl border border-slate-200 dark:border-[#2a2a2a] flex flex-col justify-between"
+                        >
+                          {cardInner}
+                        </div>
+                      );
+                    }
+
+                    return (
+                      <Link
+                        key={donor.slug}
+                        href={`/foundation/donors/${donor.slug}`}
+                        className="group bg-slate-50 dark:bg-[#1b1b1b] p-4 rounded-xl border border-slate-200 dark:border-[#2a2a2a] flex flex-col justify-between hover:border-[#1677ff] dark:hover:border-[#1677ff] hover:shadow-sm transition-all"
+                      >
+                        {cardInner}
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Recent Micro Donors */}
-        <div className="mt-8 max-w-5xl mx-auto rounded-2xl bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] p-5 shadow-xs">
-          <div className="flex items-center justify-between mb-4">
+        {/* Recent Donations */}
+        <div className="mt-8 rounded-2xl bg-white dark:bg-[#141414] border border-slate-200 dark:border-[#303030] p-5 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Heart className="size-4 text-rose-500 fill-current" />
-              <span>সাম্প্রতিক অনুদানসমূহ (Recent Micro Donations)</span>
+              <span>সাম্প্রতিক অনুদানসমূহ</span>
             </h4>
-            <span className="text-[11px] text-slate-400 font-medium">সরাসরি অনলাইন আপডেট</span>
+            <span className="text-[11px] text-slate-400 font-medium">
+              {isSampleData ? "নমুনা আপডেট" : "যাচাইকৃত আপডেট"}
+            </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-            {recentDonors.map((rd, i) => (
-              <div key={i} className="p-3 rounded-xl bg-slate-50 dark:bg-[#141414] border border-slate-200 dark:border-[#303030] text-xs">
-                <p className="font-bold text-slate-900 dark:text-white truncate">{rd.name}</p>
-                <p className="text-emerald-600 dark:text-[#49aa19] font-extrabold mt-0.5">{rd.amount}</p>
-                <p className="text-[10px] text-slate-400 mt-0.5">{rd.timeAgo}</p>
-              </div>
-            ))}
+            {recentDonors.map((rd) => {
+              const content = (
+                <>
+                  <p className="font-bold text-slate-900 dark:text-white truncate">
+                    {rd.donorName}
+                  </p>
+                  <p className="text-emerald-600 dark:text-[#49aa19] font-extrabold mt-0.5">
+                    {formatBDT(rd.amount)}
+                  </p>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                    {rd.dateLabel}
+                  </p>
+                </>
+              );
+
+              if (rd.donorSlug && !rd.isAnonymous) {
+                return (
+                  <Link
+                    key={rd.id}
+                    href={`/foundation/donors/${rd.donorSlug}`}
+                    className="p-3 rounded-xl bg-slate-50 dark:bg-[#1b1b1b] border border-slate-200 dark:border-[#2a2a2a] hover:border-[#1677ff] text-xs transition-colors"
+                  >
+                    {content}
+                  </Link>
+                );
+              }
+
+              return (
+                <div
+                  key={rd.id}
+                  className="p-3 rounded-xl bg-slate-50 dark:bg-[#1b1b1b] border border-slate-200 dark:border-[#2a2a2a] text-xs"
+                >
+                  {content}
+                </div>
+              );
+            })}
           </div>
         </div>
 
         {/* Strategic Partners */}
-        <div className="mt-10 max-w-5xl mx-auto">
-          <h4 className="text-center text-[11px] uppercase tracking-wider font-bold text-slate-400 mb-4">
+        <div className="mt-8">
+          <h4 className="text-center text-[11px] uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mb-4">
             প্রাতিষ্ঠানিক ও কৌশলগত অংশীদারবৃন্দ
           </h4>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {corporatePartners.map((cp, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] text-center">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {corporatePartners.map((cp) => (
+              <div
+                key={cp.name}
+                className="p-4 rounded-xl bg-white dark:bg-[#141414] border border-slate-200 dark:border-[#303030] text-center"
+              >
                 <Building2 className="size-5 text-[#1677ff] dark:text-[#4096ff] mx-auto mb-1.5" />
-                <h5 className="text-xs font-bold text-slate-900 dark:text-white">{cp.name}</h5>
-                <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{cp.role}</p>
+                <h5 className="text-xs font-bold text-slate-900 dark:text-white">
+                  {cp.name}
+                </h5>
+                <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  {cp.role}
+                </p>
               </div>
             ))}
           </div>
         </div>
 
         {/* CTA to Donate */}
-        <div className="mt-12 text-center">
+        <div className="mt-10 text-center">
           <Link
             href="/foundation/donate"
-            className="inline-flex items-center gap-2 px-7 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#1677ff] hover:bg-[#4096ff] active:scale-[0.98] transition-all shadow-xs"
+            style={{
+              backgroundColor: "#1677ff",
+              color: "#ffffff",
+              borderColor: "transparent",
+            }}
+            className="inline-flex items-center gap-2 px-7 py-3 rounded-xl text-xs sm:text-sm font-bold hover:brightness-110 active:scale-[0.98] transition-all shadow-xs"
           >
             <Heart className="size-4 fill-current" />
             <span>আপনিও মানবতার এই অভিযাত্রায় যুক্ত হোন</span>

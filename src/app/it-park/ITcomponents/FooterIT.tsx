@@ -7,14 +7,11 @@ import Link from "next/link";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import {
   FaEnvelope,
-  FaFacebook,
   FaGraduationCap,
-  FaInstagram,
-  FaLinkedin,
   FaMapMarkerAlt,
   FaPhone,
-  FaTwitter,
 } from "react-icons/fa";
+import SocialLinks from "@/components/common/SocialLinks";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, Observer);
 
@@ -166,12 +163,7 @@ function FooterIT() {
             <p className="text-gray-400 mb-6">
               প্রযুক্তি শিক্ষার মাধ্যমে কমিউনিটিকে ক্ষমতায়ন এবং তরুণদের জন্য অর্থনৈতিক সমৃদ্ধি ও উজ্জ্বল ভবিষ্যৎ বিনির্মাণ।
             </p>
-            <div className="flex space-x-4">
-              <FaFacebook className="social-icon text-2xl cursor-pointer" />
-              <FaTwitter className="social-icon text-2xl cursor-pointer" />
-              <FaInstagram className="social-icon text-2xl cursor-pointer" />
-              <FaLinkedin className="social-icon text-2xl cursor-pointer" />
-            </div>
+            <SocialLinks variant="dark" />
           </div>
 
           <div className="footer-section">
@@ -179,7 +171,7 @@ function FooterIT() {
             <ul className="space-y-3">
               <li>
                 <Link
-                  href="#about"
+                  href="/about"
                   className="nav-link text-gray-400 cursor-pointer"
                 >
                   আমাদের সম্পর্কে
@@ -187,7 +179,7 @@ function FooterIT() {
               </li>
               <li>
                 <Link
-                  href="#skills"
+                  href="/it-park/courses"
                   className="nav-link text-gray-400 cursor-pointer"
                 >
                   আইটি কোর্সসমূহ
@@ -195,7 +187,7 @@ function FooterIT() {
               </li>
               <li>
                 <Link
-                  href="#jobs"
+                  href="/it-park/jobs"
                   className="nav-link text-gray-400 cursor-pointer"
                 >
                   ক্যারিয়ার ও চাকরি
@@ -203,7 +195,7 @@ function FooterIT() {
               </li>
               <li>
                 <Link
-                  href="#events"
+                  href="/it-park/events"
                   className="nav-link text-gray-400 cursor-pointer"
                 >
                   ইভেন্ট ও কর্মশালা
@@ -211,10 +203,10 @@ function FooterIT() {
               </li>
               <li>
                 <Link
-                  href="#guardian"
+                  href="/it-park/guardian"
                   className="nav-link text-gray-400 cursor-pointer"
                 >
-                  অভিভাবক অ্যাক্সেস
+                  অভিভাবক গাইড
                 </Link>
               </li>
             </ul>
@@ -247,16 +239,20 @@ function FooterIT() {
               <div className="flex items-center space-x-3">
                 <FaMapMarkerAlt className="text-emerald-400" />
                 <span className="text-gray-400">
-                  বাছার কমিউনিটি সেন্টার, মাদারীপুর, বাংলাদেশ
+                  উত্তর বালাশুর, শ্রীনগর, মুন্সীগঞ্জ
                 </span>
               </div>
               <div className="flex items-center space-x-3">
                 <FaPhone className="text-emerald-400" />
-                <span className="text-gray-400">+880 123 456 789</span>
+                <a href="tel:+8801742413416" className="text-gray-400 hover:text-white transition-colors">
+                  01742-413416
+                </a>
               </div>
               <div className="flex items-center space-x-3">
                 <FaEnvelope className="text-emerald-400" />
-                <span className="text-gray-400">info@basaritpark.com</span>
+                <a href="mailto:info@basargroup.org" className="text-gray-400 hover:text-white transition-colors">
+                  info@basargroup.org
+                </a>
               </div>
             </div>
           </div>
@@ -266,23 +262,23 @@ function FooterIT() {
           <div className="footer-divider absolute left-0 right-0 h-px bg-gray-800"></div>
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-400 mb-4 md:mb-0">
-              © 2025 বাছার IT Park. সর্বস্বত্ব সংরক্ষিত। মেধা ও সমাজ কল্যাণে নিবেদিত।
+              © {new Date().getFullYear()} বাছার IT Park. সর্বস্বত্ব সংরক্ষিত। মেধা ও সমাজ কল্যাণে নিবেদিত।
             </p>
             <div className="flex space-x-6">
               <Link
-                href="#"
+                href="/privacy"
                 className="nav-link text-gray-400 cursor-pointer"
               >
                 গোপনীয়তা নীতি
               </Link>
               <Link
-                href="#"
+                href="/terms"
                 className="nav-link text-gray-400 cursor-pointer"
               >
                 ব্যবহারের শর্তাবলী
               </Link>
               <Link
-                href="#"
+                href="/contact"
                 className="nav-link text-gray-400 cursor-pointer"
               >
                 হেল্প ও সাপোর্ট

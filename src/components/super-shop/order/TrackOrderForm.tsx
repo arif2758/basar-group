@@ -643,7 +643,7 @@ export function TrackOrderForm() {
 
               <div className="grid grid-cols-2 gap-3 pt-2">
                 <a
-                  href={`https://wa.me/8801754154374?text=${encodeURIComponent(
+                  href={`https://wa.me/8801742413416?text=${encodeURIComponent(
                     `হ্যালো, আমি অর্ডার #${order.orderNumber} সম্পর্কে জানতে চাই।`,
                   )}`}
                   target="_blank"
@@ -655,7 +655,7 @@ export function TrackOrderForm() {
                 </a>
 
                 <a
-                  href="tel:01754154374"
+                  href="tel:+8801742413416"
                   className="flex items-center justify-center gap-2 h-11 rounded-xl bg-[#1677ff]/10 hover:bg-[#1677ff]/20 text-[#1677ff] dark:text-[#1668dc] border border-[#1677ff]/30 text-xs font-bold transition-all"
                 >
                   <Phone className="size-4" />

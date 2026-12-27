@@ -1,5 +1,6 @@
 // src/app/api/cart/count/route.ts
 import { NextResponse } from "next/server";
+import mongoose from "mongoose";
 import { auth } from "@/auth";
 import { dbConnect } from "@/lib/db";
 import Cart from "@/models/Cart";
@@ -16,7 +17,7 @@ export async function GET() {
 
     let count = 0;
 
-    if (session?.user?.id) {
+    if (session?.user?.id && mongoose.Types.ObjectId.isValid(session.user.id)) {
       const cart = await Cart.findOne({ user: session.user.id })
         .select("items")
         .lean<Pick<ICart, "items">>();

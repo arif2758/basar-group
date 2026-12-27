@@ -1,13 +1,24 @@
 "use client";
 
-import React, { useState, useRef } from "react";
-import { gsap, useGSAP, ScrollTrigger } from "@/utils/mockGsap";
-import { Plus, Calendar, Clock, BookOpen, Send } from "lucide-react";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import React, { useState } from "react";
+import Link from "next/link";
+import {
+  Plus,
+  Calendar,
+  Clock,
+  BookOpen,
+  Send,
+  CheckCircle2,
+  Loader2,
+  AlertCircle,
+  Info,
+} from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
+import { submitContactForm } from "@/actions/contact";
 
-gsap.registerPlugin(ScrollTrigger);
+const WA_NUMBER_RAW = "8801742413416";
 
-interface Book {
+interface IncomingBook {
   id: number;
   title: string;
   author: string;
@@ -16,88 +27,61 @@ interface Book {
   status: string;
 }
 
+const INCOMING_BOOKS: IncomingBook[] = [
+  {
+    id: 1,
+    title: "The Power of Now",
+    author: "Eckhart Tolle",
+    requestedBy: "স্থানীয় পাঠক",
+    expectedDate: "১০ জানুয়ারি, ২০২৭",
+    status: "নিশ্চিত হয়েছে",
+  },
+  {
+    id: 2,
+    title: "Rich Dad Poor Dad",
+    author: "Robert Kiyosaki",
+    requestedBy: "মাহমুদ হাসান",
+    expectedDate: "১৫ জানুয়ারি, ২০২৭",
+    status: "পথে রয়েছে",
+  },
+  {
+    id: 3,
+    title: "The 7 Habits of Highly Effective People",
+    author: "Stephen Covey",
+    requestedBy: "আয়েশা সিদ্দিকা",
+    expectedDate: "২০ জানুয়ারি, ২০২৭",
+    status: "প্রক্রিয়াধীন",
+  },
+];
+
 const RequestBook: React.FC = () => {
-  const [activeTab, setActiveTab] = useState("request");
-  const containerRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const tabsRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
+  const [activeTab, setActiveTab] = useState<"request" | "incoming">("request");
+  const [prebookedTitle, setPrebookedTitle] = useState("");
 
-  useScrollAnimation();
-  useGSAP(
-    () => {
-      // Header Animation
-      gsap.fromTo(
-        headerRef.current,
-        { opacity: 0, y: 40 },
-        { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }
-      );
-    },
-    { scope: containerRef }
-  );
-
-  const handleTabChange = (tab: string) => {
-    gsap.to(contentRef.current, {
-      opacity: 0,
-      y: 10,
-      duration: 0.2,
-      ease: "power2.out",
-      onComplete: () => {
-        setActiveTab(tab);
-        gsap.fromTo(
-          contentRef.current,
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }
-        );
-      },
-    });
+  const handlePrebook = (book: IncomingBook) => {
+    setPrebookedTitle(`${book.title} — ${book.author}`);
+    setActiveTab("request");
   };
 
-  const incomingBooks = [
-    {
-      id: 1,
-      title: "The Power of Now",
-      author: "Eckhart Tolle",
-      requestedBy: "আপনি",
-      expectedDate: "2024-02-10",
-      status: "নিশ্চিত হয়েছে",
-    },
-    {
-      id: 2,
-      title: "Rich Dad Poor Dad",
-      author: "Robert Kiyosaki",
-      requestedBy: "মাহমুদ হাসান",
-      expectedDate: "2024-02-15",
-      status: "পথে রয়েছে (In Transit)",
-    },
-    {
-      id: 3,
-      title: "The 7 Habits of Highly Effective People",
-      author: "Stephen Covey",
-      requestedBy: "আয়েশা সিদ্দিকা",
-      expectedDate: "2024-02-20",
-      status: "প্রক্রিয়াধীন",
-    },
-  ];
-
   return (
-    <div ref={containerRef} className="min-h-screen bg-slate-50 dark:bg-[#070b14] text-slate-900 dark:text-white transition-colors duration-200">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div ref={headerRef} className="mb-8 text-center sm:text-left">
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
-            বইয়ের অনুরোধ ও পরামর্শ (Request a Book)
+    <div className="min-h-screen bg-slate-50 dark:bg-[#070b14] text-slate-900 dark:text-white transition-colors duration-200">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div className="mb-7 text-center sm:text-left">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
+            বইয়ের অনুরোধ ও পরামর্শ
           </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
-            আপনার কাঙ্ক্ষিত বইটি লাইব্রেরিতে খুঁজে পাচ্ছেন না? অনুরোধ জানান, আমরা আমাদের সংগ্রহে যুক্ত করার সর্বোচ্চ চেষ্টা করব!
+          <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+            আপনার পছন্দের বইটি গ্রন্থাগারে খুঁজে পাচ্ছেন না? অনুরোধ জানান, আমরা সংগ্রহে যুক্ত করার সর্বোচ্চ চেষ্টা করব।
           </p>
         </div>
 
-        {/* Tabs */}
-        <div ref={tabsRef} className="bg-white dark:bg-[#141414] rounded-xl border border-slate-200 dark:border-[#303030] shadow-[0_1px_2px_0_rgba(0,0,0,0.03)] mb-8 overflow-hidden">
-          <div className="flex bg-slate-50/50 dark:bg-[#1a1a1a]/50">
+        {/* Tabs Card */}
+        <div className="bg-white dark:bg-[#141414] rounded-2xl border border-slate-200 dark:border-[#303030] shadow-xs overflow-hidden">
+          <div className="flex bg-slate-50/70 dark:bg-[#1a1a1a]/60 border-b border-slate-200 dark:border-[#262626]">
             <button
-              onClick={() => handleTabChange("request")}
-              className={`flex-1 py-3.5 px-6 font-medium text-xs sm:text-sm transition-colors border-b-2 ${
+              type="button"
+              onClick={() => setActiveTab("request")}
+              className={`flex-1 py-3.5 px-4 sm:px-6 font-bold text-xs sm:text-sm transition-colors border-b-2 cursor-pointer ${
                 activeTab === "request"
                   ? "border-emerald-600 text-emerald-600 dark:text-emerald-400 bg-white dark:bg-[#141414]"
                   : "border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
@@ -106,8 +90,9 @@ const RequestBook: React.FC = () => {
               নতুন বইয়ের অনুরোধ
             </button>
             <button
-              onClick={() => handleTabChange("incoming")}
-              className={`flex-1 py-3.5 px-6 font-medium text-xs sm:text-sm transition-colors border-b-2 ${
+              type="button"
+              onClick={() => setActiveTab("incoming")}
+              className={`flex-1 py-3.5 px-4 sm:px-6 font-bold text-xs sm:text-sm transition-colors border-b-2 cursor-pointer ${
                 activeTab === "incoming"
                   ? "border-emerald-600 text-emerald-600 dark:text-emerald-400 bg-white dark:bg-[#141414]"
                   : "border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
@@ -117,11 +102,14 @@ const RequestBook: React.FC = () => {
             </button>
           </div>
 
-          <div ref={contentRef} className="p-6 sm:p-8">
+          <div className="p-5 sm:p-8">
             {activeTab === "request" ? (
-              <RequestForm />
+              <RequestForm
+                initialBook={prebookedTitle}
+                onClearInitial={() => setPrebookedTitle("")}
+              />
             ) : (
-              <IncomingBooks books={incomingBooks} />
+              <IncomingBooks books={INCOMING_BOOKS} onPrebook={handlePrebook} />
             )}
           </div>
         </div>
@@ -130,227 +118,475 @@ const RequestBook: React.FC = () => {
   );
 };
 
-const RequestForm: React.FC = () => {
-  const formRef = useRef<HTMLDivElement>(null);
-
-  useScrollAnimation();
-  useGSAP(
-    () => {
-      // Form elements animation
-      const formElements = formRef.current?.querySelectorAll(".form-element");
-      formElements?.forEach((element, index) => {
-        gsap.fromTo(
-          element,
-          { opacity: 0, y: 20 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            delay: index * 0.08,
-            ease: "power2.out",
-          }
-        );
-      });
-    },
-    { scope: formRef }
+function RequestForm({
+  initialBook,
+  onClearInitial,
+}: {
+  initialBook: string;
+  onClearInitial: () => void;
+}) {
+  const [formData, setFormData] = useState({
+    fullName: "",
+    phone: "",
+    title: initialBook ? initialBook.split(" — ")[0] : "",
+    author: initialBook ? initialBook.split(" — ")[1] || "" : "",
+    category: "",
+    priority: "সাধারণ",
+    reason: "",
+    extra: "",
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submittedVia, setSubmittedVia] = useState<"discord" | "whatsapp" | null>(
+    null
   );
+  const [lastWaUrl, setLastWaUrl] = useState("");
+
+  React.useEffect(() => {
+    if (initialBook) {
+      const [t, a] = initialBook.split(" — ");
+      setFormData((prev) => ({ ...prev, title: t || "", author: a || "" }));
+      onClearInitial();
+    }
+  }, [initialBook, onClearInitial]);
+
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
+    if (submitError) setSubmitError("");
+  };
+
+  const validate = () => {
+    const next: Record<string, string> = {};
+    if (!formData.fullName.trim()) next.fullName = "আপনার নাম লিখুন";
+    const digits = formData.phone.replace(/\D/g, "");
+    if (!formData.phone.trim()) {
+      next.phone = "মোবাইল বা WhatsApp নম্বর লিখুন";
+    } else if (digits.length < 10 || digits.length > 14) {
+      next.phone = "সঠিক ১১ ডিজিটের মোবাইল নম্বর লিখুন";
+    }
+    if (!formData.title.trim()) next.title = "বইয়ের নাম লিখুন";
+    if (!formData.author.trim()) next.author = "লেখকের নাম লিখুন";
+    if (!formData.reason.trim()) next.reason = "সংক্ষেপে প্রয়োজনের কারণ লিখুন";
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
+
+  const buildMessage = () =>
+    [
+      `বইয়ের নাম: ${formData.title.trim()}`,
+      `লেখক: ${formData.author.trim()}`,
+      formData.category ? `ক্যাটাগরি: ${formData.category}` : null,
+      `অগ্রাধিকার: ${formData.priority}`,
+      `প্রয়োজনের কারণ: ${formData.reason.trim()}`,
+      formData.extra.trim() ? `অতিরিক্ত তথ্য: ${formData.extra.trim()}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+  const buildWaUrl = () => {
+    const text = [
+      `বাছার গ্রন্থাগার — নতুন বইয়ের অনুরোধ`,
+      `নাম: ${formData.fullName.trim()}`,
+      `মোবাইল/WhatsApp: ${formData.phone.trim()}`,
+      buildMessage(),
+    ].join("\n");
+    return `https://wa.me/${WA_NUMBER_RAW}?text=${encodeURIComponent(text)}`;
+  };
+
+  const sendToDiscord = async () => {
+    setSubmitError("");
+    setIsSubmitting(true);
+    try {
+      const fd = new FormData();
+      fd.append("name", formData.fullName.trim());
+      fd.append("phone", formData.phone.trim());
+      fd.append("subject", `বইয়ের অনুরোধ — ${formData.title.trim()}`);
+      fd.append("message", buildMessage());
+      fd.append("source", "গ্রন্থাগার বই অনুরোধ (/granthagar/request-book)");
+
+      const res = await submitContactForm(fd);
+      if (!res.success) {
+        setSubmitError(
+          res.error || "অনুরোধ পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।"
+        );
+        return false;
+      }
+      setLastWaUrl(buildWaUrl());
+      setSubmittedVia("discord");
+      return true;
+    } catch {
+      setSubmitError("নেটওয়ার্ক সমস্যা হয়েছে। আবার চেষ্টা করুন বা WhatsApp করুন।");
+      return false;
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validate()) return;
+    await sendToDiscord();
+  };
+
+  const handleWhatsApp = () => {
+    if (!validate()) return;
+    const url = buildWaUrl();
+    setLastWaUrl(url);
+    setSubmittedVia("whatsapp");
+    if (typeof window !== "undefined") {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  };
+
+  const handleReset = () => {
+    setSubmittedVia(null);
+    setSubmitError("");
+    setErrors({});
+    setFormData({
+      fullName: "",
+      phone: "",
+      title: "",
+      author: "",
+      category: "",
+      priority: "সাধারণ",
+      reason: "",
+      extra: "",
+    });
+  };
+
+  if (submittedVia) {
+    return (
+      <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 p-6 text-center space-y-4">
+        <div className="w-14 h-14 mx-auto rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+          <CheckCircle2 className="w-7 h-7" />
+        </div>
+        <div>
+          <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1">
+            {submittedVia === "discord"
+              ? `ধন্যবাদ, ${formData.fullName}!`
+              : "WhatsApp অনুরোধ প্রস্তুত হয়েছে"}
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            {submittedVia === "discord"
+              ? "আপনার বইয়ের অনুরোধ সফলভাবে পৌঁছেছে। বইটি সংগ্রহে যুক্ত হলে আমরা জানাব।"
+              : "WhatsApp না থাকলে বা না খুললে নিচের বাটন থেকে সরাসরি পাঠিয়ে দিন।"}
+          </p>
+        </div>
+        {submitError && (
+          <div className="flex items-start gap-2 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/50 px-3.5 py-2.5 text-xs text-red-700 dark:text-red-300 text-left">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+            <span>{submitError}</span>
+          </div>
+        )}
+        <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 justify-center">
+          {submittedVia === "whatsapp" ? (
+            <>
+              <button
+                type="button"
+                onClick={sendToDiscord}
+                disabled={isSubmitting}
+                style={{ backgroundColor: "#1677ff", color: "#ffffff" }}
+                className="h-10 px-5 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2 hover:brightness-110 transition-all cursor-pointer disabled:opacity-70"
+              >
+                {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                <span>WhatsApp ছাড়া পাঠান</span>
+              </button>
+              <a
+                href={lastWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ backgroundColor: "#25D366", color: "#ffffff" }}
+                className="h-10 px-5 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2 hover:brightness-105 transition-all"
+              >
+                <FaWhatsapp className="w-4 h-4" />
+                <span>WhatsApp খুলুন</span>
+              </a>
+            </>
+          ) : (
+            <a
+              href={lastWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ backgroundColor: "#25D366", color: "#ffffff" }}
+              className="h-10 px-5 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2 hover:brightness-105 transition-all"
+            >
+              <FaWhatsapp className="w-4 h-4" />
+              <span>WhatsApp-এও পাঠান</span>
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={handleReset}
+            className="h-10 px-5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-[#3a3a3a] bg-white dark:bg-[#1f1f1f] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#262626] transition-colors cursor-pointer"
+          >
+            আরেকটি অনুরোধ
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div ref={formRef}>
-      <div className="form-element mb-6">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-1">
-          নতুন বইয়ের জন্য অনুরোধ ফর্ম
+    <div>
+      <div className="mb-5">
+        <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-1">
+          নতুন বইয়ের অনুরোধ ফর্ম
         </h2>
-        <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm">
-          নিচের ফর্মটি পূরণ করে আপনার কাঙ্ক্ষিত বইটির তথ্য প্রদান করুন।
+        <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm">
+          তথ্য দিয়ে সাবমিট করলেই অনুরোধটি সরাসরি আমাদের টিমের কাছে পৌঁছে যাবে।
         </p>
       </div>
 
-      <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-        <div className="form-element grid grid-cols-1 md:grid-cols-2 gap-4">
+      <form className="space-y-4" onSubmit={handleSubmit} noValidate>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label
-              htmlFor="title"
-              className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-            >
-              বইয়ের নাম *
+            <label htmlFor="req-name" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              আপনার নাম <span className="text-red-500">*</span>
             </label>
             <input
+              id="req-name"
+              name="fullName"
               type="text"
-              id="title"
-              className="w-full px-3.5 py-2.5 border border-slate-300 dark:border-[#303030] rounded-lg bg-white dark:bg-[#1f1f1f] text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
-              placeholder="বইয়ের নাম লিখুন"
-              required
+              autoComplete="name"
+              value={formData.fullName}
+              onChange={handleChange}
+              placeholder="যেমন: মাহমুদ হাসান"
+              className={`w-full px-3.5 py-2.5 border rounded-xl bg-slate-50/70 dark:bg-[#1a1a1a] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 ${
+                errors.fullName ? "border-red-400" : "border-slate-200 dark:border-[#303030] focus:border-emerald-500"
+              }`}
             />
+            {errors.fullName && <p className="text-red-500 text-xs mt-1">{errors.fullName}</p>}
           </div>
 
           <div>
-            <label
-              htmlFor="author"
-              className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-            >
-              লেখকের নাম *
+            <label htmlFor="req-phone" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              মোবাইল / WhatsApp নম্বর <span className="text-red-500">*</span>
             </label>
             <input
-              type="text"
-              id="author"
-              className="w-full px-3.5 py-2.5 border border-slate-300 dark:border-[#303030] rounded-lg bg-white dark:bg-[#1f1f1f] text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
-              placeholder="লেখকের নাম লিখুন"
-              required
+              id="req-phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              inputMode="tel"
+              value={formData.phone}
+              onChange={handleChange}
+              placeholder="01XXXXXXXXX"
+              className={`w-full px-3.5 py-2.5 border rounded-xl bg-slate-50/70 dark:bg-[#1a1a1a] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 ${
+                errors.phone ? "border-red-400" : "border-slate-200 dark:border-[#303030] focus:border-emerald-500"
+              }`}
             />
+            {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
           </div>
         </div>
 
-        <div className="form-element grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label
-              htmlFor="category"
-              className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-            >
+            <label htmlFor="req-title" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              বইয়ের নাম <span className="text-red-500">*</span>
+            </label>
+            <input
+              id="req-title"
+              name="title"
+              type="text"
+              value={formData.title}
+              onChange={handleChange}
+              placeholder="বইয়ের নাম লিখুন"
+              className={`w-full px-3.5 py-2.5 border rounded-xl bg-slate-50/70 dark:bg-[#1a1a1a] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 ${
+                errors.title ? "border-red-400" : "border-slate-200 dark:border-[#303030] focus:border-emerald-500"
+              }`}
+            />
+            {errors.title && <p className="text-red-500 text-xs mt-1">{errors.title}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="req-author" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              লেখকের নাম <span className="text-red-500">*</span>
+            </label>
+            <input
+              id="req-author"
+              name="author"
+              type="text"
+              value={formData.author}
+              onChange={handleChange}
+              placeholder="লেখকের নাম লিখুন"
+              className={`w-full px-3.5 py-2.5 border rounded-xl bg-slate-50/70 dark:bg-[#1a1a1a] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 ${
+                errors.author ? "border-red-400" : "border-slate-200 dark:border-[#303030] focus:border-emerald-500"
+              }`}
+            />
+            {errors.author && <p className="text-red-500 text-xs mt-1">{errors.author}</p>}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor="req-category" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
               ক্যাটাগরি
             </label>
             <select
-              id="category"
-              className="w-full px-3.5 py-2.5 border border-slate-300 dark:border-[#303030] rounded-lg bg-white dark:bg-[#1f1f1f] text-slate-800 dark:text-slate-200 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
+              id="req-category"
+              name="category"
+              value={formData.category}
+              onChange={handleChange}
+              className="w-full px-3.5 py-2.5 border border-slate-200 dark:border-[#303030] rounded-xl bg-slate-50/70 dark:bg-[#1a1a1a] text-slate-800 dark:text-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
             >
               <option value="">ক্যাটাগরি নির্বাচন করুন</option>
-              <option value="fiction">ফিকশন</option>
-              <option value="non-fiction">নন-ফিকশন</option>
-              <option value="science">বিজ্ঞান ও প্রযুক্তি</option>
-              <option value="history">ইতিহাস</option>
-              <option value="philosophy">দর্শন</option>
-              <option value="self-help">আত্মউন্নয়ন (Self-Help)</option>
-              <option value="biography">জীবনী</option>
-              <option value="business">ব্যবসা ও ক্যারিয়ার</option>
+              <option value="ফিকশন">ফিকশন</option>
+              <option value="নন-ফিকশন">নন-ফিকশন</option>
+              <option value="বিজ্ঞান ও প্রযুক্তি">বিজ্ঞান ও প্রযুক্তি</option>
+              <option value="ইতিহাস">ইতিহাস</option>
+              <option value="দর্শন">দর্শন</option>
+              <option value="আত্মউন্নয়ন">আত্মউন্নয়ন</option>
+              <option value="জীবনী">জীবনী</option>
+              <option value="ইসলামি বই">ইসলামি বই</option>
+              <option value="ব্যবসা ও ক্যারিয়ার">ব্যবসা ও ক্যারিয়ার</option>
             </select>
           </div>
 
           <div>
-            <label
-              htmlFor="priority"
-              className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-            >
-              অনুরোধের অগ্রাধিকার (Priority)
+            <label htmlFor="req-priority" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              অনুরোধের অগ্রাধিকার
             </label>
             <select
-              id="priority"
-              className="w-full px-3.5 py-2.5 border border-slate-300 dark:border-[#303030] rounded-lg bg-white dark:bg-[#1f1f1f] text-slate-800 dark:text-slate-200 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
+              id="req-priority"
+              name="priority"
+              value={formData.priority}
+              onChange={handleChange}
+              className="w-full px-3.5 py-2.5 border border-slate-200 dark:border-[#303030] rounded-xl bg-slate-50/70 dark:bg-[#1a1a1a] text-slate-800 dark:text-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
             >
-              <option value="normal">সাধারণ (Normal)</option>
-              <option value="high">উচ্চ (অ্যাকাডেমিক প্রয়োজন)</option>
-              <option value="urgent">জরুরি (পরীক্ষা বা অ্যাসাইনমেন্ট)</option>
+              <option value="সাধারণ">সাধারণ</option>
+              <option value="উচ্চ (পড়াশোনার প্রয়োজন)">উচ্চ (পড়াশোনার প্রয়োজন)</option>
+              <option value="জরুরি (পরীক্ষা বা অ্যাসাইনমেন্ট)">জরুরি (পরীক্ষা বা অ্যাসাইনমেন্ট)</option>
             </select>
           </div>
         </div>
 
-        <div className="form-element">
-          <label
-            htmlFor="reason"
-            className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-          >
-            বইটি আপনার কেন প্রয়োজন? *
+        <div>
+          <label htmlFor="req-reason" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+            বইটি আপনার কেন প্রয়োজন? <span className="text-red-500">*</span>
           </label>
           <textarea
-            id="reason"
+            id="req-reason"
+            name="reason"
             rows={3}
-            className="w-full px-3.5 py-2.5 border border-slate-300 dark:border-[#303030] rounded-lg bg-white dark:bg-[#1f1f1f] text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
-            placeholder="বইটি আপনার জন্য কেন গুরুত্বপূর্ণ তা সংক্ষেপে লিখুন..."
-            required
-          ></textarea>
+            value={formData.reason}
+            onChange={handleChange}
+            className={`w-full px-3.5 py-2.5 border rounded-xl bg-slate-50/70 dark:bg-[#1a1a1a] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 resize-none ${
+              errors.reason ? "border-red-400" : "border-slate-200 dark:border-[#303030] focus:border-emerald-500"
+            }`}
+            placeholder="সংক্ষেপে লিখুন..."
+          />
+          {errors.reason && <p className="text-red-500 text-xs mt-1">{errors.reason}</p>}
         </div>
 
-        <div className="form-element">
-          <label
-            htmlFor="additional-info"
-            className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-          >
-            অতিরিক্ত তথ্য
+        <div>
+          <label htmlFor="req-extra" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+            অতিরিক্ত তথ্য <span className="text-slate-400 font-normal">(ঐচ্ছিক)</span>
           </label>
-          <textarea
-            id="additional-info"
-            rows={2}
-            className="w-full px-3.5 py-2.5 border border-slate-300 dark:border-[#303030] rounded-lg bg-white dark:bg-[#1f1f1f] text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
-            placeholder="যেমন: ISBN, প্রকাশনী বা সংস্করণের তথ্য..."
-          ></textarea>
+          <input
+            id="req-extra"
+            name="extra"
+            type="text"
+            value={formData.extra}
+            onChange={handleChange}
+            className="w-full px-3.5 py-2.5 border border-slate-200 dark:border-[#303030] rounded-xl bg-slate-50/70 dark:bg-[#1a1a1a] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+            placeholder="যেমন: প্রকাশনী, অনুবাদক বা সংস্করণ..."
+          />
         </div>
 
-        <div className="form-element bg-slate-50 dark:bg-[#1a1a1a] rounded-lg p-4 border border-slate-200 dark:border-[#262626]">
-          <h3 className="text-xs font-semibold text-slate-900 dark:text-white mb-2">
-            পরবর্তী ধাপসমূহ কী?
+        <div className="bg-slate-50 dark:bg-[#1a1a1a] rounded-xl p-4 border border-slate-200 dark:border-[#262626]">
+          <h3 className="text-xs font-bold text-slate-900 dark:text-white mb-1.5">
+            পরবর্তী ধাপসমূহ
           </h3>
           <ul className="space-y-1 text-xs text-slate-600 dark:text-slate-400">
-            <li>• 24 ঘণ্টার মধ্যে আমরা আপনার অনুরোধ পর্যালোচনা করব</li>
-            <li>• অনুমোদন পেলে দাতাদের মাধ্যমে বইটি সংগ্রহের উদ্যোগ নেওয়া হবে</li>
-            <li>• বইটি লাইব্রেরিতে যুক্ত হওয়ামাত্রই আপনাকে নোটিফিকেশন পাঠানো হবে</li>
-            <li>• অনুরোধকারী পাঠক হিসেবে বইটি প্রথম পড়ার অগ্রাধিকার পাবেন</li>
+            <li>• আমরা আপনার অনুরোধ দ্রুত পর্যালোচনা করব</li>
+            <li>• অনুমোদন পেলে দাতাদের মাধ্যমে বা ক্রয়ের মাধ্যমে সংগ্রহ করা হবে</li>
+            <li>• বইটি গ্রন্থাগারে যুক্ত হলে আপনার নম্বরে জানিয়ে দেওয়া হবে</li>
           </ul>
         </div>
 
-        <button
-          type="submit"
-          className="submit-button w-full bg-emerald-600 hover:bg-emerald-500 text-white py-3 px-6 rounded-xl font-medium text-sm flex items-center justify-center space-x-2 shadow-sm transition-colors active:scale-[0.99]"
-        >
-          <Send className="w-4 h-4" />
-          <span>অনুরোধ জমা দিন</span>
-        </button>
+        {submitError && (
+          <div className="flex items-start gap-2 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/50 px-3.5 py-2.5 text-xs text-red-700 dark:text-red-300">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+            <span>{submitError}</span>
+          </div>
+        )}
+
+        <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            style={{ backgroundColor: "#1677ff", color: "#ffffff" }}
+            className="w-full sm:flex-1 shrink-0 h-11 px-5 rounded-xl text-sm font-bold hover:brightness-110 active:scale-[0.99] transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+          >
+            {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+            <span>{isSubmitting ? "পাঠানো হচ্ছে..." : "অনুরোধ পাঠান"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleWhatsApp}
+            disabled={isSubmitting}
+            style={{ backgroundColor: "#25D366", color: "#ffffff" }}
+            className="w-full sm:w-auto shrink-0 h-11 px-5 rounded-xl text-sm font-bold hover:brightness-105 active:scale-[0.99] transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap disabled:opacity-70"
+          >
+            <FaWhatsapp className="w-4 h-4" />
+            <span>WhatsApp-এ পাঠান</span>
+          </button>
+        </div>
       </form>
     </div>
   );
-};
+}
 
-const IncomingBooks: React.FC<{ books: Book[] }> = ({ books }) => {
-  const booksRef = useRef<HTMLDivElement>(null);
-
-  useScrollAnimation();
-  useGSAP(
-    () => {
-      const bookCards = booksRef.current?.querySelectorAll(".book-card");
-      bookCards?.forEach((card, index) => {
-        gsap.fromTo(
-          card,
-          { opacity: 0, y: 20 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            delay: index * 0.1,
-            ease: "power2.out",
-          }
-        );
-      });
-    },
-    { scope: booksRef }
-  );
-
+function IncomingBooks({
+  books,
+  onPrebook,
+}: {
+  books: IncomingBook[];
+  onPrebook: (book: IncomingBook) => void;
+}) {
   return (
-    <div ref={booksRef}>
-      <div className="books-header mb-6">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-1">
-          শীঘ্রই লাইব্রেরিতে যুক্ত হচ্ছে
-        </h2>
-        <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm">
-          অনুরোধকৃত বইগুলোর বর্তমান স্থিতি ও আগমন ট্র্যাক করুন।
-        </p>
+    <div>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-0.5">
+            শীঘ্রই গ্রন্থাগারে যুক্ত হচ্ছে
+          </h2>
+          <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm">
+            পছন্দের বইটির জন্য অগ্রিম বুকিংয়ের অনুরোধ করতে পারেন।
+          </p>
+        </div>
+        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-50 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800/50 text-sky-700 dark:text-sky-300 text-[11px] font-semibold">
+          <Info className="w-3 h-3" />
+          <span>নমুনা তালিকা</span>
+        </span>
       </div>
 
       <div className="space-y-3">
         {books.map((book) => (
           <div
             key={book.id}
-            className="book-card border border-slate-200 dark:border-[#303030] bg-slate-50/50 dark:bg-[#1a1a1a] rounded-xl p-4 sm:p-5 shadow-[0_1px_2px_0_rgba(0,0,0,0.03)]"
+            className="border border-slate-200 dark:border-[#303030] bg-slate-50/60 dark:bg-[#1a1a1a] rounded-xl p-4 sm:p-5"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex-1 min-w-0">
-                <div className="flex items-center space-x-2 mb-1">
-                  <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                     {book.title}
                   </h3>
                   <span
-                    className={`px-2 py-0.5 rounded text-[11px] font-medium border ${
+                    className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
                       book.status === "নিশ্চিত হয়েছে"
                         ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/40"
-                        : book.status.includes("In Transit")
+                        : book.status === "পথে রয়েছে"
                         ? "bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800/40"
                         : "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800/40"
                     }`}
@@ -359,57 +595,55 @@ const IncomingBooks: React.FC<{ books: Book[] }> = ({ books }) => {
                   </span>
                 </div>
 
-                <p className="text-slate-500 dark:text-slate-400 text-xs mb-2">লেখক: {book.author}</p>
+                <p className="text-slate-600 dark:text-slate-400 text-xs mb-2">
+                  লেখক: {book.author}
+                </p>
 
-                <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
-                  <div className="flex items-center space-x-1">
+                <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                  <span className="inline-flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5" />
-                    <span>প্রত্যাশিত তারিখ: {book.expectedDate}</span>
-                  </div>
-                  <div className="flex items-center space-x-1">
+                    প্রত্যাশিত: {book.expectedDate}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" />
-                    <span>অনুরোধ করেছেন: {book.requestedBy}</span>
-                  </div>
+                    অনুরোধ: {book.requestedBy}
+                  </span>
                 </div>
               </div>
 
-              <div>
-                {book.requestedBy === "আপনি" ? (
-                  <span className="inline-block bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 px-3 py-1.5 rounded-lg text-xs font-medium border border-emerald-200 dark:border-emerald-800/40">
-                    আপনার অনুরোধ
-                  </span>
-                ) : (
-                  <button className="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-1.5 rounded-lg text-xs font-medium transition-colors shadow-sm active:scale-[0.99]">
-                    অগ্রিম বুকিং
-                  </button>
-                )}
-              </div>
+              <button
+                type="button"
+                onClick={() => onPrebook(book)}
+                style={{ backgroundColor: "#059669", color: "#ffffff" }}
+                className="shrink-0 h-9 px-4 rounded-xl text-xs font-bold hover:brightness-110 transition-all shadow-xs cursor-pointer"
+              >
+                অগ্রিম বুকিং
+              </button>
             </div>
           </div>
         ))}
       </div>
 
-      <div className="contact-section mt-8 bg-amber-500/10 dark:bg-amber-500/10 border border-amber-500/30 rounded-xl p-5">
-        <div className="flex items-start space-x-3">
-          <Plus className="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" />
-          <div>
-            <h3 className="text-sm font-semibold text-amber-800 dark:text-amber-400 mb-1">
-              আপনার অনুরোধকৃত বইটি কি তালিকায় নেই?
-            </h3>
-            <p className="text-slate-600 dark:text-slate-300 text-xs mb-3">
-              যদি আপনার অনুরোধকৃত বইটি তালিকায় না দেখতে পান, তবে তা এখনো পর্যালোচনাধীন থাকতে পারে। যেকোনো প্রয়োজনে আমাদের সাথে যোগাযোগ করুন।
-            </p>
-            <a
-              href="/contact"
-              className="inline-block bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-1.5 rounded-lg text-xs font-medium transition-colors shadow-sm"
-            >
-              যোগাযোগ করুন
-            </a>
-          </div>
+      <div className="mt-7 bg-amber-500/10 border border-amber-500/30 rounded-xl p-5 flex items-start gap-3">
+        <Plus className="w-5 h-5 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0" />
+        <div>
+          <h3 className="text-sm font-bold text-amber-800 dark:text-amber-300 mb-1">
+            আপনার অনুরোধকৃত বইটি তালিকায় নেই?
+          </h3>
+          <p className="text-slate-600 dark:text-slate-300 text-xs mb-3 leading-relaxed">
+            বইটি এখনো পর্যালোচনাধীন থাকতে পারে। যেকোনো প্রশ্নে আমাদের সাথে সরাসরি যোগাযোগ করুন।
+          </p>
+          <Link
+            href="/contact"
+            style={{ backgroundColor: "#059669", color: "#ffffff", borderColor: "transparent" }}
+            className="inline-flex items-center justify-center h-9 px-4 rounded-lg text-xs font-bold hover:brightness-110 transition-all shadow-xs"
+          >
+            যোগাযোগ করুন
+          </Link>
         </div>
       </div>
     </div>
   );
-};
+}
 
 export default RequestBook;

@@ -32,7 +32,7 @@ interface DonationOption {
 
 const DonationSection = () => {
   const [selectedOption, setSelectedOption] = useState<string>("general");
-  const [selectedAmount, setSelectedAmount] = useState<number>(0);
+  const [selectedAmount, setSelectedAmount] = useState<number>(500);
   const [customAmount, setCustomAmount] = useState<string>("");
   const [showModal, setShowModal] = useState(false);
   const [formData, setFormData] = useState({
@@ -54,51 +54,51 @@ const DonationSection = () => {
   const donationOptions: DonationOption[] = [
     {
       id: "general",
-      title: "সার্বিক সহায়তা (General Support)",
+      title: "সার্বিক সহায়তা",
       description:
         "আমাদের সকল কার্যক্রমে সহায়তা করুন যাতে জরুরি প্রয়োজনে তহবিল ব্যবহার করা যায়",
       icon: FiHeart,
-      amounts: [25, 50, 100, 250],
+      amounts: [250, 500, 1000, 2500],
       color: "#1E3A8A",
       gradient: "from-blue-600 to-indigo-600",
       focusRing: "focus:ring-blue-500",
     },
     {
       id: "education",
-      title: "শিক্ষার্থী স্পনসরশিপ (Student Sponsorship)",
-      description: "1 বছরের জন্য একজন শিক্ষার্থীর সম্পূর্ণ শিক্ষার খরচ বহন করুন",
+      title: "শিক্ষার্থী স্পনসরশিপ",
+      description: "১ বছরের জন্য একজন শিক্ষার্থীর শিক্ষা উপকরণ ও খরচ বহন করুন",
       icon: FiBook,
-      amounts: [120, 250, 500, 1000],
+      amounts: [500, 1000, 2500, 5000],
       color: "#059669",
       gradient: "from-emerald-500 to-green-600",
       focusRing: "focus:ring-emerald-500",
     },
     {
       id: "books",
-      title: "বই অনুদান (Book Donation)",
-      description: "আমাদের লাইব্রেরি ও ভ্রাম্যমাণ পাঠাগারের জন্য বই সংগ্রহে অনুদান দিন",
+      title: "বই অনুদান",
+      description: "আমাদের গ্রন্থাগার ও পাঠকদের জন্য বই সংগ্রহে অনুদান দিন",
       icon: FiUsers,
-      amounts: [15, 30, 75, 150],
-      color: "#F59E0B",
+      amounts: [200, 500, 1000, 2000],
+      color: "#D97706",
       gradient: "from-amber-500 to-orange-500",
       focusRing: "focus:ring-amber-500",
     },
     {
       id: "technology",
-      title: "প্রযুক্তি সরঞ্জাম (Tech Equipment)",
+      title: "প্রযুক্তি সরঞ্জাম",
       description: "IT প্রশিক্ষণ কর্মসূচির জন্য কম্পিউটার ও প্রযুক্তি সরঞ্জাম প্রদান করুন",
       icon: FiHome,
-      amounts: [200, 500, 1000, 2000],
+      amounts: [1000, 2500, 5000, 10000],
       color: "#2563EB",
       gradient: "from-blue-500 to-cyan-500",
       focusRing: "focus:ring-blue-500",
     },
     {
       id: "healthcare",
-      title: "স্বাস্থ্যসেবা সহায়তা (Healthcare Support)",
+      title: "স্বাস্থ্যসেবা সহায়তা",
       description: "ফ্রি মেডিকেল ক্যাম্প ও স্বাস্থ্য সুরক্ষা কার্যক্রমে আর্থিক সহায়তা দিন",
       icon: FiShield,
-      amounts: [50, 100, 200, 500],
+      amounts: [500, 1000, 2000, 5000],
       color: "#DC2626",
       gradient: "from-red-500 to-pink-500",
       focusRing: "focus:ring-red-500",
@@ -461,7 +461,7 @@ const DonationSection = () => {
               {/* Amount Selection */}
               <div ref={amountRef} className="mb-6">
                 <h4 className="text-sm font-semibold text-slate-900 dark:text-white mb-3 flex items-center">
-                  <FiDollarSign className="w-4 h-4 mr-1 text-emerald-500" />
+                  <span className="text-emerald-600 dark:text-emerald-400 font-bold mr-1.5">৳</span>
                   পরিমাণ নির্বাচন করুন
                 </h4>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
@@ -480,7 +480,7 @@ const DonationSection = () => {
                             : "border-slate-200 dark:border-[#303030] text-slate-700 dark:text-slate-300 hover:border-blue-400 bg-white dark:bg-[#1a1a1a]"
                         }`}
                       >
-                        ${amount}
+                        ৳{amount.toLocaleString("en-IN")}
                       </button>
                     );
                   })}
@@ -493,9 +493,11 @@ const DonationSection = () => {
                   </span>
                   <div className="flex-1 relative max-w-xs">
                     <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 font-medium text-sm">
-                      $
+                      ৳
                     </span>
                     <input
+                      id="donation-custom-amount"
+                      name="customAmount"
                       type="number"
                       placeholder="0"
                       value={customAmount}
@@ -517,7 +519,7 @@ const DonationSection = () => {
               >
                 <span className="flex items-center justify-center">
                   <FiHeart className="w-4 h-4 mr-2" />
-                  এখনই ${totalAmount || 0} অনুদান দিন
+                  এখনই ৳{(totalAmount || 0).toLocaleString("en-IN")} অনুদান দিন
                 </span>
               </button>
 
@@ -548,17 +550,17 @@ const DonationSection = () => {
                   {currentOption.id === "education" && (
                     <div className="text-center p-5 bg-emerald-50 dark:bg-emerald-950/20 rounded-xl border border-emerald-200 dark:border-emerald-800/40">
                       <div className="impact-counter text-3xl font-bold text-emerald-600 dark:text-emerald-400 mb-1">
-                        {Math.floor(totalAmount / 250)}
+                        {Math.max(1, Math.floor(totalAmount / 1000))}
                       </div>
                       <div className="text-xs text-emerald-700 dark:text-emerald-300 font-medium">
-                        শিক্ষার্থীর 1 বছরের শিক্ষা স্পনসর
+                        শিক্ষার্থীর শিক্ষা উপকরণ সহায়তা
                       </div>
                     </div>
                   )}
                   {currentOption.id === "books" && (
                     <div className="text-center p-5 bg-amber-50 dark:bg-amber-950/20 rounded-xl border border-amber-200 dark:border-amber-800/40">
                       <div className="impact-counter text-3xl font-bold text-amber-600 dark:text-amber-400 mb-1">
-                        {Math.floor(totalAmount / 15)}
+                        {Math.max(1, Math.floor(totalAmount / 200))}
                       </div>
                       <div className="text-xs text-amber-700 dark:text-amber-300 font-medium">
                         বই লাইব্রেরিতে সংযোজন
@@ -568,7 +570,7 @@ const DonationSection = () => {
                   {currentOption.id === "general" && (
                     <div className="text-center p-5 bg-blue-50 dark:bg-blue-950/20 rounded-xl border border-blue-200 dark:border-blue-800/40">
                       <div className="impact-counter text-3xl font-bold text-blue-600 dark:text-blue-400 mb-1">
-                        {Math.floor(totalAmount / 10)}
+                        {Math.max(1, Math.floor(totalAmount / 250))}
                       </div>
                       <div className="text-xs text-blue-700 dark:text-blue-300 font-medium">
                         পরিবারকে এই মাসে সহায়তা
@@ -578,17 +580,17 @@ const DonationSection = () => {
                   {currentOption.id === "technology" && (
                     <div className="text-center p-5 bg-cyan-50 dark:bg-cyan-950/20 rounded-xl border border-cyan-200 dark:border-cyan-800/40">
                       <div className="impact-counter text-3xl font-bold text-cyan-600 dark:text-cyan-400 mb-1">
-                        {Math.floor(totalAmount / 500)}
+                        {Math.max(1, Math.floor(totalAmount / 1000))}
                       </div>
                       <div className="text-xs text-cyan-700 dark:text-cyan-300 font-medium">
-                        কম্পিউটার প্রদান
+                        শিক্ষার্থীর প্র্যাকটিক্যাল ল্যাব সাপোর্ট
                       </div>
                     </div>
                   )}
                   {currentOption.id === "healthcare" && (
                     <div className="text-center p-5 bg-red-50 dark:bg-red-950/20 rounded-xl border border-red-200 dark:border-red-800/40">
                       <div className="impact-counter text-3xl font-bold text-red-600 dark:text-red-400 mb-1">
-                        {Math.floor(totalAmount / 50)}
+                        {Math.max(1, Math.floor(totalAmount / 500))}
                       </div>
                       <div className="text-xs text-red-700 dark:text-red-300 font-medium">
                         স্বাস্থ্য পরীক্ষা ও চিকিৎসা সহায়তা
@@ -618,21 +620,21 @@ const DonationSection = () => {
                 {[
                   {
                     name: "আহমেদ আর.",
-                    amount: 100,
+                    amount: 1000,
                     time: "2 ঘণ্টা আগে",
-                    type: "education",
+                    type: "শিক্ষা সহায়তা",
                   },
                   {
                     name: "ফাতিমা কে.",
-                    amount: 50,
+                    amount: 500,
                     time: "5 ঘণ্টা আগে",
-                    type: "books",
+                    type: "বই অনুদান",
                   },
                   {
                     name: "বেনামী দাতা",
-                    amount: 250,
+                    amount: 2500,
                     time: "1 দিন আগে",
-                    type: "general",
+                    type: "সার্বিক সহায়তা",
                   },
                 ].map((donor, index) => (
                   <div
@@ -652,8 +654,8 @@ const DonationSection = () => {
                         </div>
                       </div>
                     </div>
-                    <div className="font-semibold text-emerald-600 dark:text-emerald-400 text-xs">
-                      ${donor.amount}
+                    <div className="font-semibold text-emerald-600 dark:text-emerald-400 text-xs whitespace-nowrap">
+                      ৳{donor.amount.toLocaleString("en-IN")}
                     </div>
                   </div>
                 ))}
@@ -661,7 +663,7 @@ const DonationSection = () => {
 
               <div className="mt-4 p-3 bg-emerald-50 dark:bg-emerald-950/20 rounded-lg border border-emerald-100 dark:border-emerald-800/40 text-center">
                 <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400">
-                  $12,450
+                  ৳2,45,000
                 </div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">এই মাসে সংগৃহীত</div>
               </div>
@@ -776,7 +778,7 @@ const DonationSection = () => {
                     <div className="flex items-center justify-between text-base font-bold mb-4 p-3 bg-slate-50 dark:bg-[#1a1a1a] rounded-lg border border-slate-200 dark:border-[#252525]">
                       <span className="text-slate-700 dark:text-slate-300 text-sm">মোট পরিমাণ:</span>
                       <span className="text-blue-600 dark:text-blue-400">
-                        ${totalAmount}
+                        ৳{totalAmount.toLocaleString("en-IN")}
                       </span>
                     </div>
                     <button
@@ -874,7 +876,7 @@ const DonationSection = () => {
                 </div>
                 <div className="hidden sm:block w-1 h-1 bg-emerald-200 rounded-full"></div>
                 <div className="flex items-center space-x-2 text-emerald-100">
-                  <span className="text-2xl font-bold">$45,000+</span>
+                  <span className="text-2xl font-bold">৳18,50,000+</span>
                   <span>এ বছর সংগৃহীত</span>
                 </div>
                 <div className="hidden sm:block w-1 h-1 bg-emerald-200 rounded-full"></div>

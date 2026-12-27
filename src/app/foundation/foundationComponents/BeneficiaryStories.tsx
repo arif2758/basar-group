@@ -289,9 +289,14 @@ function BeneficiaryStories() {
               <p className="cta-text text-base text-slate-600 dark:text-slate-400 mb-6 max-w-xl mx-auto">
                 আপনার আজকের সহযোগিতা আগামীতে কারও জীবনের সবচেয়ে বড় রূপান্তর এনে দিতে পারে।
               </p>
-              <Link 
-                href="#contact"
-                className="cta-button inline-block bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3.5 rounded-xl text-base font-medium shadow-sm transition-all duration-200 active:scale-[0.98]"
+              <Link
+                href="/contact"
+                style={{
+                  backgroundColor: "#059669",
+                  color: "#ffffff",
+                  borderColor: "transparent",
+                }}
+                className="cta-button inline-flex items-center justify-center px-8 py-3.5 rounded-xl text-base font-bold shadow-sm hover:brightness-105 transition-all duration-200 active:scale-[0.98]"
               >
                 আজই সহযোগিতার হাত বাড়ান
               </Link>

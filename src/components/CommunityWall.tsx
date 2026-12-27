@@ -45,7 +45,7 @@ const CommunityWall = () => {
       id: 2,
       name: "ফাতিমা রহমান",
       image:
-        "https://images.unsplash.com/photo-1494790108755-2616b612b5bc?w=150&h=150&fit=crop&crop=face",
+        "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop",
       contribution: "মাসিক Scholarship ফান্ড",
       date: "2024-01-10",
       type: "education",
@@ -99,7 +99,7 @@ const CommunityWall = () => {
       name: "ড. সারাহ রহমান",
       role: "কমিউনিটি লিডার",
       image:
-        "https://images.unsplash.com/photo-1494790108755-2616b612b5bc?w=100&h=100&fit=crop&crop=face",
+        "https://images.pexels.com/photos/1181519/pexels-photo-1181519.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop",
       quote:
         "BASAR Group আমাদের সমাজের চিত্র বদলে দিয়েছে। শিক্ষা, প্রযুক্তি এবং বাণিজ্যের সমন্বিত প্রয়াস টেকসই উন্নয়নের সৃষ্টি করে।",
       rating: 5,
@@ -549,6 +549,7 @@ const CommunityWall = () => {
                 src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=900&h=700&fit=crop"
                 alt="Community gathering"
                 fill
+                sizes="(max-width: 1024px) 0px, 420px"
                 className="object-cover rounded-xl opacity-90"
               />
             </div>

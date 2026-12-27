@@ -7,19 +7,12 @@ import Link from "next/link";
 import { Mail, Lock, User as UserIcon, Eye, EyeOff } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import { toast } from "sonner";
+import { getSafeCallbackUrl } from "@/lib/authRedirect";
 
 function RegisterForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const rawCallbackUrl = searchParams.get("callbackUrl");
-  const callbackUrl =
-    rawCallbackUrl &&
-    !rawCallbackUrl.startsWith("/login") &&
-    !rawCallbackUrl.startsWith("/register") &&
-    rawCallbackUrl !== "/family-tree" &&
-    rawCallbackUrl !== "/admin/family-tree"
-      ? rawCallbackUrl
-      : "/dashboard";
+  const callbackUrl = getSafeCallbackUrl(searchParams.get("callbackUrl"));
 
   const [fullname, setFullname] = useState("");
   const [email, setEmail] = useState("");

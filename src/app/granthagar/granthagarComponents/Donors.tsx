@@ -5,6 +5,7 @@ import { gsap, useGSAP, ScrollTrigger } from "@/utils/mockGsap";
 import { Search, Heart, BookOpen, Award, MapPin, Star } from "lucide-react";
 import Image from "next/image";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import BookDonateForm from "./BookDonateForm";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,8 +23,8 @@ const Donors: React.FC = () => {
     photo:
       "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=300",
     totalDonations: 45,
-    location: "ধানমন্ডি",
-    joinDate: "জানুয়ারি 2023",
+    location: "উত্তর বালাশুর",
+    joinDate: "জানুয়ারি ২০২৫",
     recentBooks: [
       "The Intelligent Investor",
       "Thinking, Fast and Slow",
@@ -31,7 +32,7 @@ const Donors: React.FC = () => {
       "Man's Search for Meaning",
       "Principles",
     ],
-    badge: "সেরা দাতা 2024",
+    badge: "সেরা দাতা ২০২৬",
   };
 
   const donors = [
@@ -41,8 +42,8 @@ const Donors: React.FC = () => {
       photo:
         "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=150",
       totalDonations: 18,
-      location: "গুলশান",
-      joinDate: "মার্চ 2023",
+      location: "বালাশুর",
+      joinDate: "মার্চ ২০২৫",
       recentBooks: ["The Alchemist", "Sapiens", "Atomic Habits"],
       badge: "ধারাবাহিক দাতা",
     },
@@ -52,8 +53,8 @@ const Donors: React.FC = () => {
       photo:
         "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=150",
       totalDonations: 23,
-      location: "বনানী",
-      joinDate: "ফেব্রুয়ারি 2023",
+      location: "শ্রীনগর",
+      joinDate: "ফেব্রুয়ারি ২০২৫",
       recentBooks: ["1984", "To Kill a Mockingbird", "Pride and Prejudice"],
       badge: "সাহিত্য অনুরাগী",
     },
@@ -63,8 +64,8 @@ const Donors: React.FC = () => {
       photo:
         "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=150",
       totalDonations: 15,
-      location: "উত্তরা",
-      joinDate: "এপ্রিল 2023",
+      location: "ভাগ্যকুল",
+      joinDate: "এপ্রিল ২০২৫",
       recentBooks: ["Rich Dad Poor Dad", "The Lean Startup", "Good to Great"],
       badge: "ব্যবসায়িক বই সংগ্রাহক",
     },
@@ -74,8 +75,8 @@ const Donors: React.FC = () => {
       photo:
         "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=150",
       totalDonations: 12,
-      location: "মিরপুর",
-      joinDate: "মে 2023",
+      location: "বানিয়াবাড়ি",
+      joinDate: "মে ২০২৫",
       recentBooks: ["The Power of Now", "Becoming", "Educated"],
       badge: "আত্মউন্নয়ন অনুপ্রেরক",
     },
@@ -85,8 +86,8 @@ const Donors: React.FC = () => {
       photo:
         "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=150",
       totalDonations: 20,
-      location: "ওয়ারী",
-      joinDate: "জানুয়ারি 2023",
+      location: "রাঢ়ীখাল",
+      joinDate: "জানুয়ারি ২০২৫",
       recentBooks: [
         "A Brief History of Time",
         "Cosmos",
@@ -100,8 +101,8 @@ const Donors: React.FC = () => {
       photo:
         "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=150",
       totalDonations: 16,
-      location: "ধানমন্ডি",
-      joinDate: "জুন 2023",
+      location: "কামারগাঁও",
+      joinDate: "জুন ২০২৫",
       recentBooks: ["The Diary of a Young Girl", "Persepolis", "I Am Malala"],
       badge: "জীবনী সংগ্রাহক",
     },
@@ -377,7 +378,8 @@ const Donors: React.FC = () => {
 
                 <a
                   href="/granthagar/books-catalog"
-                  className="block text-center w-full bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 px-4 rounded-lg text-xs font-medium transition-colors shadow-sm active:scale-[0.99]"
+                  style={{ backgroundColor: "#059669", color: "#ffffff", borderColor: "transparent" }}
+                  className="block text-center w-full hover:brightness-110 py-2.5 px-4 rounded-lg text-xs font-bold transition-all shadow-sm active:scale-[0.99]"
                 >
                   সকল বই দেখুন
                 </a>
@@ -413,13 +415,17 @@ const Donors: React.FC = () => {
               </div>
             </div>
             <a
-              href="/granthagar/request-book"
-              className="inline-block bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3.5 rounded-xl font-medium text-base transition-colors shadow-sm active:scale-[0.99]"
+              href="#donate-book"
+              style={{ backgroundColor: "#059669", color: "#ffffff", borderColor: "transparent" }}
+              className="inline-flex items-center justify-center hover:brightness-110 px-8 py-3.5 rounded-xl font-bold text-base transition-all shadow-sm active:scale-[0.99]"
             >
               আপনার বই দান করুন
             </a>
           </div>
         </div>
+
+        {/* Real Book Donation Form */}
+        <BookDonateForm />
 
         {filteredDonors.length === 0 && searchTerm && (
           <div className="text-center py-16 bg-white dark:bg-[#141414] rounded-xl border border-slate-200 dark:border-[#303030] p-8 shadow-sm">

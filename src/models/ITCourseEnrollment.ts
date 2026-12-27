@@ -48,7 +48,7 @@ const ITCourseEnrollmentSchema = new Schema<IITCourseEnrollment>(
       default: "pending",
     },
     educationBackground: { type: String, trim: true },
-    district: { type: String, required: true, default: "ফরিদপুর" },
+    district: { type: String, required: true, default: "মুন্সীগঞ্জ" },
     notes: { type: String, trim: true },
     confirmedBy: { type: String, trim: true },
     confirmedAt: { type: Date },

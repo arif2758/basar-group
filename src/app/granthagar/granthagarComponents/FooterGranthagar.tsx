@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useRef } from 'react';
-import { BookOpen, Heart, Mail, Phone, MapPin, MessageCircle, ArrowRight, Star } from 'lucide-react';
+import Link from 'next/link';
+import { BookOpen, Heart, Mail, Phone, MapPin, ArrowRight, Star } from 'lucide-react';
 import { gsap, useGSAP, ScrollTrigger } from "@/utils/mockGsap";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import SocialLinks from "@/components/common/SocialLinks";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -135,15 +137,15 @@ const FooterGranthagar: React.FC = () => {
             {/* Stats */}
             <div className="grid grid-cols-3 gap-3 mt-8 p-4 bg-slate-800/80 dark:bg-[#141414] rounded-xl border border-slate-700/60 dark:border-[#303030]">
               <div className="text-center">
-                <div className="text-xl font-bold text-emerald-400">500+</div>
+                <div className="text-xl font-bold text-emerald-400">৫০০+</div>
                 <div className="text-xs text-slate-400">বই</div>
               </div>
               <div className="text-center">
-                <div className="text-xl font-bold text-teal-400">200+</div>
+                <div className="text-xl font-bold text-teal-400">২০০+</div>
                 <div className="text-xs text-slate-400">সদস্য</div>
               </div>
               <div className="text-center">
-                <div className="text-xl font-bold text-cyan-400">50+</div>
+                <div className="text-xl font-bold text-cyan-400">৫০+</div>
                 <div className="text-xs text-slate-400">দাতা</div>
               </div>
             </div>
@@ -164,10 +166,10 @@ const FooterGranthagar: React.FC = () => {
                 { name: 'ইভেন্টসমূহ', href: '/granthagar/events' }
               ].map((link, index) => (
                 <li key={index}>
-                  <a href={link.href} className="footer-link group flex items-center text-sm text-slate-400 hover:text-emerald-400 transition-colors">
+                  <Link href={link.href} className="footer-link group flex items-center text-sm text-slate-400 hover:text-emerald-400 transition-colors">
                     <ArrowRight className="w-3 h-3 mr-2 opacity-0 group-hover:opacity-100 transition-opacity" />
                     <span>{link.name}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -181,36 +183,39 @@ const FooterGranthagar: React.FC = () => {
             </h4>
             
             <div className="space-y-3">
-              <div className="contact-item flex items-center space-x-3 p-3 bg-slate-800/60 dark:bg-[#141414] rounded-lg border border-slate-700/60 dark:border-[#303030]">
-                <div className="w-7 h-7 bg-emerald-500/10 rounded-lg flex items-center justify-center text-emerald-400">
+              <a
+                href="tel:+8801742413416"
+                style={{ color: "#cbd5e1" }}
+                className="contact-item flex items-center space-x-3 p-3 bg-slate-800/60 dark:bg-[#141414] rounded-lg border border-slate-700/60 dark:border-[#303030] hover:border-emerald-500/50 transition-colors"
+              >
+                <div className="w-7 h-7 bg-emerald-500/10 rounded-lg flex items-center justify-center text-emerald-400 shrink-0">
                   <Phone className="w-3.5 h-3.5" />
                 </div>
-                <span className="text-xs sm:text-sm text-slate-300">+880 1234-567890</span>
-              </div>
-              
-              <div className="contact-item flex items-center space-x-3 p-3 bg-slate-800/60 dark:bg-[#141414] rounded-lg border border-slate-700/60 dark:border-[#303030]">
-                <div className="w-7 h-7 bg-teal-500/10 rounded-lg flex items-center justify-center text-teal-400">
+                <span className="text-xs sm:text-sm">01742-413416</span>
+              </a>
+
+              <a
+                href="mailto:info@basargroup.org"
+                style={{ color: "#cbd5e1" }}
+                className="contact-item flex items-center space-x-3 p-3 bg-slate-800/60 dark:bg-[#141414] rounded-lg border border-slate-700/60 dark:border-[#303030] hover:border-teal-500/50 transition-colors"
+              >
+                <div className="w-7 h-7 bg-teal-500/10 rounded-lg flex items-center justify-center text-teal-400 shrink-0">
                   <Mail className="w-3.5 h-3.5" />
                 </div>
-                <span className="text-xs sm:text-sm text-slate-300">info@basarlibrary.com</span>
-              </div>
-              
+                <span className="text-xs sm:text-sm truncate">info@basargroup.org</span>
+              </a>
+
               <div className="contact-item flex items-center space-x-3 p-3 bg-slate-800/60 dark:bg-[#141414] rounded-lg border border-slate-700/60 dark:border-[#303030]">
-                <div className="w-7 h-7 bg-cyan-500/10 rounded-lg flex items-center justify-center text-cyan-400">
+                <div className="w-7 h-7 bg-cyan-500/10 rounded-lg flex items-center justify-center text-cyan-400 shrink-0">
                   <MapPin className="w-3.5 h-3.5" />
                 </div>
-                <span className="text-xs sm:text-sm text-slate-300">ঢাকা, বাংলাদেশ</span>
+                <span className="text-xs sm:text-sm text-slate-300">উত্তর বালাশুর, শ্রীনগর, মুন্সীগঞ্জ</span>
               </div>
             </div>
 
-            {/* Social Links */}
-            <div className="flex space-x-2.5 mt-5">
-              <a href="#" className="social-icon w-8 h-8 bg-slate-800 dark:bg-[#141414] border border-slate-700 dark:border-[#303030] rounded-lg flex items-center justify-center text-slate-300 hover:text-emerald-400 hover:border-emerald-500 transition-colors">
-                <Heart className="w-4 h-4" />
-              </a>
-              <a href="#" className="social-icon w-8 h-8 bg-slate-800 dark:bg-[#141414] border border-slate-700 dark:border-[#303030] rounded-lg flex items-center justify-center text-slate-300 hover:text-emerald-400 hover:border-emerald-500 transition-colors">
-                <MessageCircle className="w-4 h-4" />
-              </a>
+            {/* Unified Social Links */}
+            <div className="mt-5">
+              <SocialLinks variant="dark" />
             </div>
           </div>
         </div>
@@ -221,10 +226,14 @@ const FooterGranthagar: React.FC = () => {
             <p className="text-center md:text-left">
               &copy; {new Date().getFullYear()} BASAR লাইব্রেরি। সর্বস্বত্ব সংরক্ষিত।
             </p>
-            <div className="flex items-center space-x-4 mt-3 md:mt-0">
-              <a href="#" className="hover:text-emerald-400 transition-colors">গোপনীয়তা নীতি</a>
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-3 md:mt-0">
+              <Link href="/" style={{ color: "#94a3b8" }} className="hover:text-emerald-400 transition-colors">মূল সাইট</Link>
               <span>•</span>
-              <a href="#" className="hover:text-emerald-400 transition-colors">ব্যবহারের শর্তাবলী</a>
+              <Link href="/privacy" style={{ color: "#94a3b8" }} className="hover:text-emerald-400 transition-colors">গোপনীয়তা নীতি</Link>
+              <span>•</span>
+              <Link href="/terms" style={{ color: "#94a3b8" }} className="hover:text-emerald-400 transition-colors">শর্তাবলী</Link>
+              <span>•</span>
+              <Link href="/refund-policy" style={{ color: "#94a3b8" }} className="hover:text-emerald-400 transition-colors">রিফান্ড পলিসি</Link>
             </div>
           </div>
         </div>

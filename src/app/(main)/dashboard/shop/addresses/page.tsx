@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "ডেলিভারি ঠিকানা | BASAR Group Super Shop",
+  title: "ডেলিভারি ঠিকানা",
   description: "আপনার সংরক্ষিত ডেলিভারি ঠিকানা পরিচালনা করুন",
 };
 
@@ -68,7 +68,8 @@ export default async function ShopAddressesPage() {
 
         <Link
           href="/dashboard/profile"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#1677ff] hover:bg-[#1677ff]/90 text-white transition-colors shadow-xs shrink-0 self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-opacity hover:opacity-90 shadow-xs shrink-0 self-start sm:self-auto"
+          style={{ backgroundColor: "#1677ff", color: "#ffffff" }}
         >
           <Plus className="size-3.5" />
           <span>ঠিকানা আপডেট করুন</span>

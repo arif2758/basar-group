@@ -84,13 +84,13 @@ const SAMPLE_ENROLLMENTS = [
     transactionId: "9K87LM01PX",
     admissionRoll: "ITP-2026-8912",
     status: "confirmed",
-    district: "ফরিদপুর",
+    district: "মুন্সীগঞ্জ",
     createdAt: new Date("2026-09-10").toISOString(),
   },
   {
     _id: "e2",
     studentName: "মোসাঃ ফারজানা আক্তার",
-    phone: "01822334455",
+    phone: "01742413416",
     email: "farzana@gmail.com",
     courseTitle: "প্রফেশনাল UI/UX ডিজাইন ও Figma",
     batchNumber: "Batch-05",
@@ -111,7 +111,7 @@ const SAMPLE_JOBS = [
     companyName: "BASAR Tech Solutions",
     category: "software_dev",
     jobType: "full_time",
-    location: "ফরিদপুর / হাইব্রিড",
+    location: "উত্তর বালাশুর, শ্রীনগর, মুন্সীগঞ্জ / হাইব্রিড",
     salaryRange: "৳ ২৫,০০০ - ৳ ৩৫,০০০",
     deadline: "২০২৬-১০-৩০",
     applicantCount: 14,
@@ -240,7 +240,7 @@ export default function ITParkAdminClient({
   const [jobTitle, setJobTitle] = useState("");
   const [jobCompany, setJobCompany] = useState("BASAR Tech Solutions");
   const [jobType, setJobType] = useState("full_time");
-  const [jobLocation, setJobLocation] = useState("ফরিদপুর / রিমোট");
+  const [jobLocation, setJobLocation] = useState("শ্রীনগর, মুন্সীগঞ্জ / রিমোট");
   const [jobSalary, setJobSalary] = useState("৳ ২৫,০০০ - ৳ ৩৫,০০০");
   const [jobDeadline, setJobDeadline] = useState("২০২৬-১০-৩০");
   const [jobDesc, setJobDesc] = useState("");

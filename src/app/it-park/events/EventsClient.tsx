@@ -15,6 +15,7 @@ import {
   Laptop
 } from "lucide-react";
 import { toast } from "sonner";
+import { submitContactForm } from "@/actions/contact";
 
 export interface EventData {
   _id: string;
@@ -65,7 +66,7 @@ const DEFAULT_EVENTS: EventData[] = [
   },
   {
     _id: "e3",
-    title: "হ্যান্ডস-অন ওয়ার্কশপ: Next.js 15 ও Tailwind CSS দিয়ে প্রো-লেভেল ওয়েবসাইট তৈরি",
+    title: "হ্যান্ডস-অন ওয়ার্কশপ: Next.js ও Tailwind CSS দিয়ে প্রো-লেভেল ওয়েবসাইট তৈরি",
     eventType: "workshop",
     eventDate: "২০২৬-১০-১৫",
     timeSchedule: "বিকাল ৪:০০ - সন্ধ্যা ৭:০০",
@@ -81,54 +82,78 @@ const DEFAULT_EVENTS: EventData[] = [
 ];
 
 export default function EventsClient({ initialEvents }: { initialEvents?: EventData[] }) {
-  const [events, setEvents] = useState<EventData[]>(
-    initialEvents && initialEvents.length > 0 ? initialEvents : DEFAULT_EVENTS
+  const isPreview = !initialEvents || initialEvents.length === 0;
+  const [events] = useState<EventData[]>(
+    isPreview ? DEFAULT_EVENTS : initialEvents
   );
 
   const [registerEvent, setRegisterEvent] = useState<EventData | null>(null);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [district, setDistrict] = useState("ফরিদপুর");
+  const [submitting, setSubmitting] = useState(false);
 
   // Digital Ticket Pass
   const [ticketPass, setTicketPass] = useState<any | null>(null);
 
-  const handleRegisterSubmit = (e: React.FormEvent) => {
+  const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!registerEvent || !name || !phone) {
+    if (!registerEvent || !name.trim() || !phone.trim()) {
       toast.error("অনুগ্রহ করে আপনার নাম ও মোবাইল নম্বর দিন!");
       return;
     }
+
+    if (submitting) return;
+    setSubmitting(true);
 
     const payload = {
       eventTitle: registerEvent.title,
       eventDate: registerEvent.eventDate,
       venue: registerEvent.venue,
       timeSchedule: registerEvent.timeSchedule,
-      name,
-      phone,
-      email,
+      name: name.trim(),
+      phone: phone.trim(),
+      email: email.trim(),
       ticketCode: `EVT-PASS-${Math.floor(1000 + Math.random() * 9000)}`,
       registeredAt: new Date().toISOString(),
     };
 
+    const fd = new FormData();
+    fd.set("name", payload.name);
+    fd.set("phone", payload.phone);
+    if (payload.email) fd.set("email", payload.email);
+    fd.set("subject", `IT Event নিবন্ধন: ${payload.eventTitle}`);
+    fd.set(
+      "message",
+      `পাস কোড: ${payload.ticketCode}\nতারিখ: ${payload.eventDate} (${payload.timeSchedule})\nভেন্যু: ${payload.venue}`
+    );
+    fd.set("source", "/it-park/events");
+    await submitContactForm(fd);
+
+    setSubmitting(false);
     setTicketPass(payload);
     setRegisterEvent(null);
     setName("");
     setPhone("");
     setEmail("");
-    toast.success("ইভেন্ট রেজিস্ট্রেশন সফল হয়েছে! আপনার ডিজিটাল টিকিট সংরক্ষিত হয়েছে।");
+    toast.success("ইভেন্ট রেজিস্ট্রেশন সম্পন্ন হয়েছে! আপনার ডিজিটাল পাস তৈরি হয়েছে।");
   };
 
   return (
     <div className="space-y-8">
       {/* Header */}
       <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-2xl p-6 shadow-sm space-y-2">
-        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <Calendar className="w-6 h-6 text-[#1677ff]" />
-          সেমিনার, হ্যাকাথন ও টেক ইভেন্টসমূহ
-        </h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <Calendar className="w-6 h-6 text-[#1677ff]" />
+            সেমিনার, হ্যাকাথন ও টেক ইভেন্টসমূহ
+          </h2>
+          {isPreview && (
+            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50">
+              নমুনা ইভেন্ট সূচি
+            </span>
+          )}
+        </div>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           প্রযুক্তি বিশেষজ্ঞদের সাথে সরাসরি নেটওয়ার্কিং, দক্ষতা বৃদ্ধি ও প্রতিযোগিতায় অংশগ্রহণের সুযোগ
         </p>
@@ -149,7 +174,7 @@ export default function EventsClient({ initialEvents }: { initialEvents?: EventD
                     {e.eventType}
                   </span>
                   <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400">
-                    আসন বাকি: {seatRemaining} টি
+                    আসন বাকি: {Math.max(0, seatRemaining).toLocaleString("bn-BD")} টি
                   </span>
                 </div>
 
@@ -181,7 +206,7 @@ export default function EventsClient({ initialEvents }: { initialEvents?: EventD
                 <div>
                   <span className="text-[11px] text-slate-400 block">রেজিস্ট্রেশন ফি</span>
                   <span className="text-base font-black text-emerald-600 dark:text-emerald-400">
-                    {e.ticketPrice === 0 ? "সম্পূর্ণ ফ্রি" : `৳ ${e.ticketPrice.toLocaleString()}`}
+                    {e.ticketPrice === 0 ? "সম্পূর্ণ ফ্রি" : `৳ ${e.ticketPrice.toLocaleString("bn-BD")}`}
                   </span>
                 </div>
 
@@ -189,7 +214,7 @@ export default function EventsClient({ initialEvents }: { initialEvents?: EventD
                   onClick={() => setRegisterEvent(e)}
                   className="px-5 py-2 bg-[#1677ff] hover:bg-[#4096ff] text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
                 >
-                  <Ticket className="w-3.5 h-3.5" /> ফ্রি টিকিট সংগ্রহ
+                  <Ticket className="w-3.5 h-3.5" /> {e.ticketPrice === 0 ? "ফ্রি টিকিট সংগ্রহ" : "আসন বুকিং করুন"}
                 </button>
               </div>
             </div>
@@ -267,9 +292,10 @@ export default function EventsClient({ initialEvents }: { initialEvents?: EventD
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-[#1677ff] hover:bg-[#4096ff] text-white shadow-sm"
+                disabled={submitting}
+                className="px-5 py-2 rounded-xl text-xs font-bold bg-[#1677ff] hover:bg-[#4096ff] disabled:opacity-60 text-white shadow-sm cursor-pointer"
               >
-                টিকিট কনফার্ম করুন
+                {submitting ? "জমা হচ্ছে..." : "টিকিট কনফার্ম করুন"}
               </button>
             </div>
           </form>
@@ -315,16 +341,29 @@ export default function EventsClient({ initialEvents }: { initialEvents?: EventD
               </div>
             </div>
 
-            <div className="flex items-center gap-2 pt-1">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
               <button
+                type="button"
                 onClick={() => window.print()}
-                className="flex-1 py-2.5 bg-[#1677ff] hover:bg-[#4096ff] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2"
+                className="w-full sm:flex-1 shrink-0 h-10 bg-[#1677ff] hover:bg-[#4096ff] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Printer className="w-4 h-4" /> পাস প্রিন্ট / PDF
               </button>
+              <a
+                href={`https://wa.me/8801742413416?text=${encodeURIComponent(
+                  `ইভেন্ট নিবন্ধন\nপাস কোড: ${ticketPass.ticketCode}\nনাম: ${ticketPass.name}\nফোন: ${ticketPass.phone}\nইভেন্ট: ${ticketPass.eventTitle}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:flex-1 shrink-0 h-10 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5"
+                style={{ backgroundColor: "#16a34a", color: "#ffffff" }}
+              >
+                WhatsApp-এ জানান
+              </a>
               <button
+                type="button"
                 onClick={() => setTicketPass(null)}
-                className="px-4 py-2.5 bg-slate-100 dark:bg-[#141414] text-slate-700 dark:text-slate-300 font-semibold text-xs rounded-xl"
+                className="w-full sm:w-auto shrink-0 h-10 px-4 bg-slate-100 dark:bg-[#141414] text-slate-700 dark:text-slate-300 font-semibold text-xs rounded-xl cursor-pointer"
               >
                 সম্পন্ন
               </button>

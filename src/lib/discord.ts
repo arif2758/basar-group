@@ -89,31 +89,71 @@ export async function sendDiscordContactMessage(data: {
   phone: string;
   subject: string;
   message: string;
-}) {
-  const webhookUrl = process.env.DISCORD_CONTACT_WEBHOOK;
-  if (!webhookUrl) return;
+  source?: string;
+}): Promise<boolean> {
+  const webhookUrl = process.env.DISCORD_CONTACT_WEBHOOK?.trim();
+  if (!webhookUrl) {
+    console.error("DISCORD_CONTACT_WEBHOOK is not configured");
+    return false;
+  }
 
   try {
+    const cleanPhone = data.phone.trim();
+    const fields: Array<{ name: string; value: string; inline: boolean }> = [
+      { name: "নাম", value: data.name.trim().slice(0, 256), inline: true },
+      { name: "মোবাইল / WhatsApp", value: cleanPhone.slice(0, 64), inline: true },
+      { name: "বিষয়", value: data.subject.trim().slice(0, 256), inline: true },
+    ];
+
+    if (data.email?.trim()) {
+      fields.push({
+        name: "ইমেইল",
+        value: data.email.trim().slice(0, 256),
+        inline: true,
+      });
+    }
+
+    if (data.source?.trim()) {
+      fields.push({
+        name: "মাধ্যম",
+        value: data.source.trim().slice(0, 128),
+        inline: true,
+      });
+    }
+
+    fields.push({
+      name: "বার্তা",
+      value: data.message.trim().slice(0, 1024),
+      inline: false,
+    });
+
     const embeds = [
       {
-        title: `📩 New Contact Message: ${data.subject}`,
-        color: 3447003,
-        fields: [
-          { name: "Name", value: data.name, inline: true },
-          { name: "Phone", value: data.phone, inline: true },
-          { name: "Email", value: data.email || "N/A", inline: true },
-          { name: "Message", value: data.message, inline: false },
-        ],
+        title: `📩 নতুন যোগাযোগ বার্তা — ${data.subject.trim().slice(0, 200)}`,
+        color: 0x10b981,
+        fields,
+        footer: { text: "BASAR Group Contact" },
         timestamp: new Date().toISOString(),
       },
     ];
 
-    await fetch(webhookUrl, {
+    const res = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ embeds }),
+      body: JSON.stringify({
+        content: `📬 **নতুন বার্তা এসেছে!**`,
+        embeds,
+      }),
     });
+
+    if (!res.ok) {
+      console.error("Discord Contact Webhook HTTP Error:", res.status, res.statusText);
+      return false;
+    }
+
+    return true;
   } catch (error) {
     console.error("Discord Contact Webhook Error:", error);
+    return false;
   }
 }

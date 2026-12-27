@@ -44,11 +44,15 @@ export function buildInvoiceText(
     `        শ্রীনগর, মুন্সীগঞ্জ, বাংলাদেশ\n` +
     `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`;
 
+  const deliverySlotLine = order.deliverySlot
+    ? `\nDelivery Slot : ${order.deliverySlot.date} | ${order.deliverySlot.label}`
+    : "";
+
   const orderInfo =
     `ORDER INFO\n` +
     `Order ID      : ${order.orderNumber}\n` +
     `Placed        : ${dateStr}\n` +
-    `Payment Method: ${paymentLabel}\n` +
+    `Payment Method: ${paymentLabel}${deliverySlotLine}\n` +
     `Total Products: ${order.items.length}\n` +
     `Total Items   : ${totalItems}`;
 
@@ -67,20 +71,46 @@ export function buildInvoiceText(
       `Address       : ${order.shipping.addressLine1}${order.shipping.addressLine2 ? ", " + order.shipping.addressLine2 : ""}\n` +
       `Area          : ${order.shipping.deliveryZone || order.shipping.city || ""}`;
 
+  const PREP_KEY_LABELS: Record<string, string> = {
+    cuttingSize: "Cutting",
+    headCut: "Head Cut",
+    cleaningStyle: "Cleaning",
+    vegCut: "Cut Style",
+    addon: "Add-on",
+  };
+
   const itemLines = order.items
     .map((item, index) => {
       const num = String(index + 1).padStart(2, " ");
-      const title = item.productTitle.slice(0, 26);
-      const variant = [item.color, item.size].filter(Boolean).join("/");
-      const qtyPrice = `${item.itemQuantity}x ৳${item.unitPrice} = ৳${item.itemQuantity * item.unitPrice}`;
+      const title = item.productTitle.slice(0, 40);
+      const detailRows: string[] = [];
 
-      return (
-        `${num}. ${title}\n` +
-        (variant ? `    Option: ${variant}\n` : "") +
-        `    ${qtyPrice}`
+      if (item.packLabel) {
+        detailRows.push(`   ${padR("Pack", 10)}: ${item.packLabel}`);
+      }
+      if (item.color) {
+        detailRows.push(`   ${padR("Color", 10)}: ${item.color}`);
+      }
+      if (item.size) {
+        detailRows.push(`   ${padR("Size", 10)}: ${item.size}`);
+      }
+      for (const prep of item.prepSelections || []) {
+        const label = PREP_KEY_LABELS[prep.groupKey] || prep.groupLabel;
+        const extra =
+          prep.extraPrice && prep.extraPrice > 0
+            ? ` (+৳${prep.extraPrice})`
+            : "";
+        detailRows.push(`   ${padR(label, 10)}: ${prep.value}${extra}`);
+      }
+
+      const lineTotal = item.itemQuantity * item.unitPrice;
+      detailRows.push(
+        `   ${padR("Price", 10)}: ${item.itemQuantity} × ৳${item.unitPrice} = ৳${lineTotal}`
       );
+
+      return `${num}. ${title}\n${detailRows.join("\n")}`;
     })
-    .join("\n");
+    .join("\n\n");
 
   const itemsBlock =
     `ITEMS\n` +

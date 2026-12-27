@@ -4,7 +4,7 @@ import { dbConnect } from "@/lib/db";
 import { ITJob } from "@/models/ITJob";
 
 export const metadata = {
-  title: "আইটি জব বোর্ড ও ক্যারিয়ার | বাছার আইটি পার্ক",
+  title: "আইটি জব বোর্ড ও ক্যারিয়ার",
   description: "সফটওয়্যার ডেভেলপার, ডিজাইনার, এসইও ও প্রযুক্তি চাকরির সার্কুলার এবং সরাসরি সিভি সাবমিশন।",
 };
 

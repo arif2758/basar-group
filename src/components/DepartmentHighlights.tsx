@@ -189,10 +189,10 @@ const DepartmentHighlights: React.FC = () => {
         {/* Section Header */}
         <div className="highlights-header text-center mb-16">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-poppins font-bold text-slate-900 dark:text-white mb-4 tracking-tight">
-            বিভাগ বিস্তারিত
+            ডিপার্টমেন্ট বিস্তারিত
           </h2>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-            প্রতিটি বিভাগের অনন্য সেবা ও দীর্ঘমেয়াদী প্রভাব সম্পর্কে আরও জানুন।
+            প্রতিটি ডিপার্টমেন্টের অনন্য সেবা ও দীর্ঘমেয়াদী প্রভাব সম্পর্কে আরও জানুন।
           </p>
         </div>
 
@@ -218,8 +218,15 @@ const DepartmentHighlights: React.FC = () => {
                     {dept.name["bn"]}
                   </h3>
                   <p
-                    className={`dept-tagline dept-tagline-${index} text-sm sm:text-base font-semibold mb-3`}
-                    style={{ color: dept.color }}
+                    className={`dept-tagline dept-tagline-${index} text-sm sm:text-base font-semibold mb-3 ${
+                      dept.id === "library"
+                        ? "text-[#0B6E4F] dark:text-emerald-400"
+                        : dept.id === "foundation"
+                          ? "text-[#2B6CB0] dark:text-sky-400"
+                          : dept.id === "super-shop"
+                            ? "text-amber-600 dark:text-amber-400"
+                            : "text-purple-600 dark:text-purple-400"
+                    }`}
                   >
                     {dept.tagline["bn"]}
                   </p>
@@ -284,8 +291,8 @@ const DepartmentHighlights: React.FC = () => {
                   >
                     <Link
                       href={`/${dept.slug}`}
-                      className="inline-flex items-center space-x-2 justify-center px-5 py-2.5 rounded-lg text-sm font-medium text-white shadow-sm transition-opacity hover:opacity-90"
-                      style={{ backgroundColor: dept.color }}
+                      className="inline-flex items-center space-x-2 justify-center px-5 py-2.5 rounded-lg text-sm font-semibold shadow-sm transition-opacity hover:opacity-90"
+                      style={{ backgroundColor: dept.color, color: "#ffffff" }}
                     >
                       <span>{dept.name["bn"]} দেখুন</span>
                       <FiArrowRight className="w-4 h-4" />
@@ -326,12 +333,21 @@ const DepartmentHighlights: React.FC = () => {
                   >
                     <div className="text-center">
                       <div
-                        className="text-xl sm:text-2xl font-bold font-poppins"
-                        style={{ color: dept.color }}
+                        className={`text-xl sm:text-2xl font-bold font-poppins ${
+                          dept.id === "library"
+                            ? "text-[#0B6E4F] dark:text-emerald-400"
+                            : dept.id === "foundation"
+                              ? "text-[#2B6CB0] dark:text-sky-400"
+                              : dept.id === "super-shop"
+                                ? "text-amber-600 dark:text-amber-400"
+                                : "text-purple-600 dark:text-purple-400"
+                        }`}
                       >
-                        95%
+                        {dept.impact["bn"].split(" ")[0]}
                       </div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">সাফল্যের হার</div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">
+                        {dept.id === "super-shop" ? "কর্মসংস্থান" : "প্রভাব হার"}
+                      </div>
                     </div>
                   </div>
                 </div>

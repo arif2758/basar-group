@@ -18,17 +18,18 @@ import {
   Activity,
   CheckCircle2,
 } from "lucide-react";
-import mongoose from "mongoose";
+import { dbConnect } from "@/lib/db";
 import { User as UserModel } from "@/models/User";
 import { FamilyRequestModel } from "@/models/FamilyRequest";
 import { FamilyMemberModel } from "@/models/FamilyMember";
+import { BookBorrow } from "@/models/BookBorrow";
+import { FoundationDonation } from "@/models/FoundationDonation";
+import { FoundationAidRequest } from "@/models/FoundationAidRequest";
+import Order from "@/models/Order";
+import { ITCourseEnrollment } from "@/models/ITCourseEnrollment";
+import { ITJobApplication } from "@/models/ITJobApplication";
 
-// Ensure Mongoose is connected
-async function connectToDB() {
-  if (mongoose.connection.readyState >= 1) return;
-  if (!process.env.MONGODB_URI) throw new Error("Missing MONGODB_URI");
-  return mongoose.connect(process.env.MONGODB_URI);
-}
+export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
   const session = await auth();
@@ -37,30 +38,132 @@ export default async function DashboardPage() {
     redirect("/login?callbackUrl=/dashboard");
   }
 
-  await connectToDB();
+  await dbConnect();
 
-  // Fetch full user data to check genId and other stats
-  const dbUser = await UserModel.findOne({ email: session.user.email }).lean();
+  const userId = session.user.id;
+  const userEmail = session.user.email?.trim() || "";
   const isAdmin = session.user.role === "ADMIN" || session.user.role === "admin";
+
+  const dbUser = userEmail
+    ? await UserModel.findOne({ email: userEmail })
+        .select("genId accountType mobile wishlist")
+        .lean<{
+          genId?: string;
+          accountType?: string;
+          mobile?: string;
+          wishlist?: string[];
+        }>()
+    : null;
+
+  const userPhone = dbUser?.mobile?.trim() || "";
   const isLinked = !!dbUser?.genId;
 
-  // Admin stats if admin
+  // Build safe exact-match filters for the current user
+  const borrowOr: Record<string, string>[] = [];
+  if (userId) borrowOr.push({ "user.userId": userId });
+  if (userEmail) borrowOr.push({ "user.email": userEmail });
+
+  const donationOr: Record<string, string>[] = [];
+  if (userEmail) donationOr.push({ donorEmail: userEmail });
+  if (userPhone) donationOr.push({ donorPhone: userPhone });
+
+  const itOr: Record<string, string>[] = [];
+  if (userEmail) itOr.push({ email: userEmail });
+  if (userPhone) itOr.push({ phone: userPhone });
+
+  let activeBorrows = 0;
+  let returnedBorrows = 0;
+  let pendingBorrows = 0;
+  let totalDonated = 0;
+  let aidCount = 0;
+  let activeOrders = 0;
+  const wishlistCount = dbUser?.wishlist?.length || 0;
+  let enrolledCourses = 0;
+  let jobApps = 0;
+  let confirmedCourses = 0;
   let pendingRequests = 0;
   let totalMembers = 0;
-  if (isAdmin) {
-    pendingRequests = await FamilyRequestModel.countDocuments({ status: "pending" });
-    totalMembers = await FamilyMemberModel.countDocuments({});
+
+  try {
+    const activeStatuses = [
+      "approved",
+      "accepted",
+      "dispatched",
+      "in_transit",
+      "delivered",
+      "in_return",
+      "overdue",
+    ];
+
+    const [
+      aBorrows,
+      rBorrows,
+      pBorrows,
+      donations,
+      aCount,
+      ordCount,
+      courses,
+      jApps,
+      admPending,
+      admTotal,
+    ] = await Promise.all([
+      borrowOr.length
+        ? BookBorrow.countDocuments({ $or: borrowOr, status: { $in: activeStatuses } })
+        : 0,
+      borrowOr.length
+        ? BookBorrow.countDocuments({ $or: borrowOr, status: "returned" })
+        : 0,
+      borrowOr.length
+        ? BookBorrow.countDocuments({ $or: borrowOr, status: "pending" })
+        : 0,
+      donationOr.length
+        ? FoundationDonation.find({ $or: donationOr, status: { $ne: "rejected" } })
+            .select("amount status")
+            .lean<{ amount: number; status: string }[]>()
+        : [],
+      userPhone ? FoundationAidRequest.countDocuments({ phone: userPhone }) : 0,
+      userId
+        ? Order.countDocuments({
+            user: userId,
+            orderStatus: { $in: ["pending", "confirmed", "processing", "shipped"] },
+          })
+        : 0,
+      itOr.length
+        ? ITCourseEnrollment.find({ $or: itOr, status: { $ne: "cancelled" } })
+            .select("status")
+            .lean<{ status: string }[]>()
+        : [],
+      itOr.length ? ITJobApplication.countDocuments({ $or: itOr }) : 0,
+      isAdmin ? FamilyRequestModel.countDocuments({ status: "pending" }) : 0,
+      isAdmin ? FamilyMemberModel.countDocuments({}) : 0,
+    ]);
+
+    activeBorrows = aBorrows;
+    returnedBorrows = rBorrows;
+    pendingBorrows = pBorrows;
+    totalDonated = donations.reduce((sum, d) => sum + (d.amount || 0), 0);
+    aidCount = aCount;
+    activeOrders = ordCount;
+    enrolledCourses = courses.length;
+    confirmedCourses = courses.filter((c) => c.status === "confirmed").length;
+    jobApps = jApps;
+    pendingRequests = admPending;
+    totalMembers = admTotal;
+  } catch (err) {
+    console.error("Dashboard overview aggregation error:", err);
   }
 
   // Account tier styling (Ant Design style)
   let TierIcon = Crown;
   let tierLabel = "রয়েল মেম্বার";
-  let tierBadge = "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40";
+  let tierBadge =
+    "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40";
 
   if (dbUser?.accountType === "PREMIUM") {
     TierIcon = Star;
     tierLabel = "প্রিমিয়াম মেম্বার";
-    tierBadge = "bg-blue-50 text-[#1677ff] dark:bg-blue-950/40 dark:text-blue-400 border border-blue-200 dark:border-blue-900/40";
+    tierBadge =
+      "bg-blue-50 text-[#1677ff] dark:bg-blue-950/40 dark:text-blue-400 border border-blue-200 dark:border-blue-900/40";
   }
 
   const displayName = session.user.name || session.user.fullname || "ইউজার";
@@ -78,9 +181,9 @@ export default async function DashboardPage() {
       iconColor: "text-blue-600 dark:text-blue-400",
       iconBg: "bg-blue-50 dark:bg-[#262626] border border-blue-100 dark:border-[#303030]",
       metrics: [
-        { label: "ধার নেওয়া বই", value: "০ টি" },
-        { label: "পড়া শেষ", value: "০ টি" },
-        { label: "বুক রিকোয়েস্ট", value: "০ টি" },
+        { label: "ধার নেওয়া বই", value: `${activeBorrows.toLocaleString("bn-BD")} টি` },
+        { label: "পড়া শেষ", value: `${returnedBorrows.toLocaleString("bn-BD")} টি` },
+        { label: "বুক রিকোয়েস্ট", value: `${pendingBorrows.toLocaleString("bn-BD")} টি` },
       ],
       quickActions: [
         { label: "বই তালিকা ও ট্র্যাকার", href: "/dashboard/library" },
@@ -99,33 +202,33 @@ export default async function DashboardPage() {
       iconColor: "text-rose-600 dark:text-rose-400",
       iconBg: "bg-rose-50 dark:bg-[#262626] border border-rose-100 dark:border-[#303030]",
       metrics: [
-        { label: "মোট অনুদান", value: "৳ ০" },
-        { label: "আবেদনের স্ট্যাটাস", value: "০ টি" },
+        { label: "মোট অনুদান", value: `৳ ${totalDonated.toLocaleString("bn-BD")}` },
+        { label: "সহায়তার আবেদন", value: `${aidCount.toLocaleString("bn-BD")} টি` },
         { label: "ভলান্টিয়ারিং", value: "সক্রিয়" },
       ],
       quickActions: [
         { label: "ডোনেশন হিস্ট্রি", href: "/dashboard/foundation" },
-        { label: "অনুদান প্রদান", href: "/foundation" },
-        { label: "সাহায্যের আবেদন", href: "/foundation" },
+        { label: "অনুদান প্রদান", href: "/foundation/donate" },
+        { label: "সাহায্যের আবেদন", href: "/foundation/request-aid" },
       ],
     },
     {
       id: "shop",
       serial: 3,
       title: "সুপার শপ ড্যাশবোর্ড",
-      tagline: "অর্ডার ট্র্যাকিং, ডেলিভারি ও পছন্দের পণ্য",
+      tagline: "রেডি-টু-কুক অর্ডার ট্র্যাকিং ও পছন্দের পণ্য",
       icon: ShoppingBag,
       dashboardHref: "/dashboard/shop",
       publicHref: "/super-shop",
       iconColor: "text-amber-600 dark:text-amber-400",
       iconBg: "bg-amber-50 dark:bg-[#262626] border border-amber-100 dark:border-[#303030]",
       metrics: [
-        { label: "চলমান অর্ডার", value: "০ টি" },
-        { label: "পছন্দের তালিকা", value: "০ টি" },
-        { label: "রিওয়ার্ড পয়েন্ট", value: "০" },
+        { label: "চলমান অর্ডার", value: `${activeOrders.toLocaleString("bn-BD")} টি` },
+        { label: "পছন্দের তালিকা", value: `${wishlistCount.toLocaleString("bn-BD")} টি` },
+        { label: "ট্র্যাকিং", value: "সক্রিয়" },
       ],
       quickActions: [
-        { label: "অর্ডার ট্র্যাকিং", href: "/dashboard/shop" },
+        { label: "অর্ডার ট্র্যাকিং", href: "/dashboard/shop/orders" },
         { label: "উইশলিস্ট", href: "/super-shop/wishlist" },
         { label: "শপ হোমপেজ", href: "/super-shop" },
       ],
@@ -141,14 +244,14 @@ export default async function DashboardPage() {
       iconColor: "text-purple-600 dark:text-purple-400",
       iconBg: "bg-purple-50 dark:bg-[#262626] border border-purple-100 dark:border-[#303030]",
       metrics: [
-        { label: "এনরোল করা কোর্স", value: "০ টি" },
-        { label: "চাকরির আবেদন", value: "০ টি" },
-        { label: "সার্টিফিকেট", value: "০ টি" },
+        { label: "আবেদনকৃত কোর্স", value: `${enrolledCourses.toLocaleString("bn-BD")} টি` },
+        { label: "চাকরির আবেদন", value: `${jobApps.toLocaleString("bn-BD")} টি` },
+        { label: "নিশ্চিত ব্যাচ", value: `${confirmedCourses.toLocaleString("bn-BD")} টি` },
       ],
       quickActions: [
         { label: "আমার কোর্সসমূহ", href: "/dashboard/it-park" },
-        { label: "ক্যারিয়ার ও চাকরি", href: "/it-park#jobs" },
-        { label: "দক্ষতা উন্নয়ন", href: "/it-park#skills" },
+        { label: "ক্যারিয়ার ও চাকরি", href: "/it-park/jobs" },
+        { label: "দক্ষতা উন্নয়ন", href: "/it-park/courses" },
       ],
     },
   ];
@@ -164,24 +267,31 @@ export default async function DashboardPage() {
               <span>BASAR Group ইন্টিগ্রেটেড ড্যাশবোর্ড</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-              স্বাগতম, {displayName}! 👋
+              স্বাগতম, {displayName}!
             </h1>
             <p className="text-sm text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed mx-auto">
               আপনার কেন্দ্রীয় ড্যাশবোর্ড থেকে বাছার গ্রুপের ৪টি ডিপার্টমেন্টের সার্ভিস, ট্র্যাকিং ও প্রোফাইল পরিচালনা করুন।
             </p>
           </div>
 
-          <div className="flex items-center justify-between w-full gap-3 pt-1">
-            <div className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold ${tierBadge}`}>
+          <div className="flex flex-wrap items-center justify-center sm:justify-between w-full gap-3 pt-1">
+            <div
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold ${tierBadge}`}
+            >
               <TierIcon className="size-3.5" />
               <span>{tierLabel}</span>
             </div>
             {isAdmin && (
               <Link
                 href="/admin"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-400 border border-rose-200 dark:border-rose-900/40 hover:bg-rose-100 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-opacity hover:opacity-90"
+                style={{
+                  backgroundColor: "#fff1f2",
+                  color: "#be123c",
+                  border: "1px solid #fecdd3",
+                }}
               >
-                <ShieldCheck className="size-3.5 text-rose-600" />
+                <ShieldCheck className="size-3.5" />
                 <span>সুপার অ্যাডমিন</span>
               </Link>
             )}
@@ -209,7 +319,7 @@ export default async function DashboardPage() {
         </div>
       </div>
 
-      {/* ── ৪টি ডিপার্টমেন্ট কার্ড (ক্রম অনুযায়ী, ফুল-উইথ, নো রাইট সাইডবার) ── */}
+      {/* ── ৪টি ডিপার্টমেন্ট কার্ড (ক্রম অনুযায়ী, ফুল-উইথ) ── */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
@@ -235,13 +345,15 @@ export default async function DashboardPage() {
                   {/* Card Header */}
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className={`size-11 rounded-xl flex items-center justify-center shrink-0 ${dept.iconBg}`}>
+                      <div
+                        className={`size-11 rounded-xl flex items-center justify-center shrink-0 ${dept.iconBg}`}
+                      >
                         <Icon className={`size-5 ${dept.iconColor}`} />
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
                           <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#262626] text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-[#333]">
-                            #{dept.serial}
+                            #{dept.serial.toLocaleString("bn-BD")}
                           </span>
                           <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-[#1677ff] transition-colors">
                             {dept.title}
@@ -303,7 +415,8 @@ export default async function DashboardPage() {
                 <div className="mt-6 pt-4 border-t border-slate-100 dark:border-[#2a2a2a]">
                   <Link
                     href={dept.dashboardHref}
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs sm:text-[13px] font-semibold bg-[#1677ff] hover:bg-[#4096ff] text-white shadow-xs transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 h-10 rounded-xl text-xs sm:text-[13px] font-semibold transition-opacity hover:opacity-90 shadow-xs"
+                    style={{ backgroundColor: "#1677ff", color: "#ffffff" }}
                   >
                     <span>{dept.title} খুলুন</span>
                     <ArrowRight className="size-3.5" />
@@ -315,10 +428,16 @@ export default async function DashboardPage() {
         </div>
       </div>
 
-      {/* ── Family Tree & Account Status Card (Full Width, AntD Theme) ── */}
+      {/* ── Family Tree & Account Status Card ── */}
       <div className="rounded-2xl p-6 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] shadow-[0_1px_2px_0_rgba(0,0,0,0.03)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 transition-colors">
         <div className="flex items-start gap-4">
-          <div className={`size-11 rounded-xl flex items-center justify-center shrink-0 ${isLinked ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/40" : "bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40"}`}>
+          <div
+            className={`size-11 rounded-xl flex items-center justify-center shrink-0 ${
+              isLinked
+                ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/40"
+                : "bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40"
+            }`}
+          >
             <TreePine className="size-5" />
           </div>
           <div className="space-y-1">
@@ -326,29 +445,37 @@ export default async function DashboardPage() {
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 ফ্যামিলি ট্রি সংযোগ স্ট্যাটাস
               </h3>
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${isLinked ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300" : "bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300"}`}>
+              <span
+                className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                  isLinked
+                    ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"
+                    : "bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300"
+                }`}
+              >
                 {isLinked ? "সংযুক্ত" : "অসম্পূর্ণ"}
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
               {isLinked
-                ? `আপনার প্রোফাইলটি বাছার পরিবারের বংশলতিকায় সংযুক্ত রয়েছে (জেনারেশন আইডি: ${dbUser.genId})।`
+                ? `আপনার প্রোফাইলটি বাছার পরিবারের বংশলতিকায় সংযুক্ত রয়েছে (জেনারেশন আইডি: ${dbUser?.genId})।`
                 : "আপনার অ্যাকাউন্টটি এখনো ফ্যামিলি ট্রিতে যুক্ত করা হয়নি। ট্রিতে যুক্ত হতে একটি রিকোয়েস্ট পাঠান।"}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0 w-full md:w-auto">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0 w-full md:w-auto">
           <Link
             href="/dashboard/profile"
-            className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-[13px] font-semibold bg-slate-100 dark:bg-[#262626] hover:bg-slate-200 dark:hover:bg-[#303030] text-slate-800 dark:text-slate-200 transition-colors"
+            className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-4 h-10 rounded-xl text-xs sm:text-[13px] font-semibold transition-colors"
+            style={{ backgroundColor: "#f1f5f9", color: "#0f172a", border: "1px solid #cbd5e1" }}
           >
             <User className="size-3.5" />
             <span>প্রোফাইল সেটিংস</span>
           </Link>
           <Link
             href={isLinked ? "/family-tree" : "/dashboard/requests"}
-            className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-[13px] font-semibold bg-[#1677ff] hover:bg-[#4096ff] text-white shadow-xs transition-colors"
+            className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-4 h-10 rounded-xl text-xs sm:text-[13px] font-semibold transition-opacity hover:opacity-90 shadow-xs"
+            style={{ backgroundColor: "#1677ff", color: "#ffffff" }}
           >
             <span>{isLinked ? "ট্রি দেখুন" : "রিকোয়েস্ট পাঠান"}</span>
             <ArrowRight className="size-3.5" />
@@ -368,15 +495,16 @@ export default async function DashboardPage() {
                 সুপার অ্যাডমিন সামারি
               </h3>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                পেন্ডিং রিকোয়েস্ট: {pendingRequests} টি | মোট নিবন্ধিত সদস্য: {totalMembers} জন
+                পেন্ডিং রিকোয়েস্ট: {pendingRequests.toLocaleString("bn-BD")} টি | মোট নিবন্ধিত সদস্য: {totalMembers.toLocaleString("bn-BD")} জন
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-3 shrink-0 w-full md:w-auto">
             <Link
               href="/admin/family-tree"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-[13px] font-semibold bg-[#1677ff] hover:bg-[#4096ff] text-white shadow-xs transition-colors"
+              className="w-full md:w-auto inline-flex items-center justify-center gap-1.5 px-4 h-10 rounded-xl text-xs sm:text-[13px] font-semibold transition-opacity hover:opacity-90 shadow-xs"
+              style={{ backgroundColor: "#1677ff", color: "#ffffff" }}
             >
               <ShieldCheck className="size-3.5" />
               <span>ফ্যামিলি ট্রি ম্যানেজমেন্ট</span>

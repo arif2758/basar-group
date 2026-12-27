@@ -1,12 +1,25 @@
 import mongoose, { Schema, Model } from "mongoose";
 import type { IOrder } from "@/types/order";
 
+const PrepSelectionSchema = new Schema(
+  {
+    groupKey: { type: String, required: true, trim: true },
+    groupLabel: { type: String, required: true, trim: true },
+    value: { type: String, required: true, trim: true },
+    extraPrice: { type: Number, default: 0, min: 0 },
+  },
+  { _id: false }
+);
+
 const OrderItemSchema = new Schema(
   {
     product: { type: Schema.Types.ObjectId, ref: "Product", required: true },
     variant: { type: Schema.Types.ObjectId },
     color: { type: String, trim: true },
     size: { type: String, trim: true },
+    packLabel: { type: String, trim: true },
+    packWeightGrams: { type: Number, min: 0 },
+    prepSelections: { type: [PrepSelectionSchema], default: [] },
     productTitle: { type: String, required: true },
     productSlug: { type: String, required: true },
     productImage: { type: String, required: true },
@@ -15,6 +28,19 @@ const OrderItemSchema = new Schema(
     productSku: { type: String, required: true },
   },
   { _id: true }
+);
+
+const DeliverySlotSchema = new Schema(
+  {
+    date: { type: String, required: true, trim: true },
+    slotId: {
+      type: String,
+      enum: ["morning", "afternoon", "evening"],
+      required: true,
+    },
+    label: { type: String, required: true, trim: true },
+  },
+  { _id: false }
 );
 
 const OrderShippingSchema = new Schema(
@@ -41,6 +67,8 @@ const OrderSchema = new Schema<IOrder>(
     customerPhone: { type: String, required: true, trim: true },
     items: { type: [OrderItemSchema], required: true },
     shipping: { type: OrderShippingSchema, required: true },
+    isPerishableOrder: { type: Boolean, default: false },
+    deliverySlot: { type: DeliverySlotSchema },
     subtotal: { type: Number, required: true, min: 0 },
     shippingCost: { type: Number, required: true, min: 0, default: 0 },
     totalWeightGrams: { type: Number, default: 500 },

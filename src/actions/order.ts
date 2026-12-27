@@ -1,4 +1,3 @@
-
 "use server";
 import { z } from "zod";
 
@@ -22,7 +21,13 @@ import {
 import { buildInvoiceText } from "@/lib/invoice-formatter";
 
 import { generateInvoiceNumber } from "@/lib/invoice-number";
-import { ChannelSource, CHANNEL_LABELS } from "@/types/order";
+import { ChannelSource, CHANNEL_LABELS, DeliverySlotId } from "@/types/order";
+import {
+  DELIVERY_TIME_SLOTS,
+  FREE_DELIVERY_THRESHOLD,
+  isPerishableType,
+  resolveItemPricing,
+} from "@/lib/readyToCookUtils";
 
 const CreateOrderSchema = z
   .object({
@@ -37,13 +42,15 @@ const CreateOrderSchema = z
     district: z.string().optional(),
     postalCode: z.string().optional(),
     deliveryArea: z.enum(["dhaka", "suburbs", "outside"]),
+    deliverySlotDate: z.string().optional(),
+    deliverySlotId: z.enum(["morning", "afternoon", "evening"]).optional(),
     paymentMethod: z.enum(["cod", "mobile"]),
     paymentProvider: z.enum(["bkash", "nagad", "rocket"]).optional(),
     senderNumber: z.string().optional(),
     transactionId: z.string().optional(),
     customerNotes: z.string().optional(),
   })
-  .refine( 
+  .refine(
     (data) => {
       if (data.paymentMethod === "mobile") {
         return (
@@ -57,8 +64,6 @@ const CreateOrderSchema = z
       path: ["transactionId"],
     },
   );
-
-
 
 export async function createOrder(formData: FormData) {
   const session = await auth();
@@ -76,6 +81,9 @@ export async function createOrder(formData: FormData) {
     district: (formData.get("district") as string) || undefined,
     postalCode: formData.get("postalCode") || undefined,
     deliveryArea: formData.get("deliveryArea"),
+    deliverySlotDate: (formData.get("deliverySlotDate") as string) || undefined,
+    deliverySlotId:
+      (formData.get("deliverySlotId") as DeliverySlotId) || undefined,
     paymentMethod: formData.get("paymentMethod"),
     paymentProvider: formData.get("paymentProvider") || undefined,
     senderNumber: formData.get("senderNumber") || undefined,
@@ -84,13 +92,20 @@ export async function createOrder(formData: FormData) {
   });
 
   if (!validated.success) {
-    console.error("Order Validation Error:", validated.error.flatten().fieldErrors);
+    console.error(
+      "Order Validation Error:",
+      validated.error.flatten().fieldErrors,
+    );
     return { error: "দয়া করে ফর্মের সব তথ্য সঠিকভাবে পূরণ করুন।" };
   }
 
   const data = validated.data;
 
-  const userId = session?.user?.id;
+  const rawUserId = session?.user?.id;
+  const userId =
+    rawUserId && rawUserId !== "0" && /^[a-f\d]{24}$/i.test(rawUserId)
+      ? rawUserId
+      : undefined;
   const cookieStore = await cookies();
   const guestSessionId = cookieStore.get("cart_session_id")?.value;
 
@@ -106,6 +121,7 @@ export async function createOrder(formData: FormData) {
   const orderItems = [];
 
   let totalWeightGrams = 0;
+  let isPerishableOrder = false;
   for (const item of cart.items) {
     const product = item.product as IProduct & Document;
     if (!product || product.status !== "published") {
@@ -116,43 +132,68 @@ export async function createOrder(formData: FormData) {
       };
     }
 
-    if (product.stockQuantity < item.itemQuantity) {
+    const pricing = resolveItemPricing(
+      product,
+      item.packLabel,
+      item.prepSelections,
+    );
+
+    if (pricing.stockQuantity < item.itemQuantity) {
       return {
         error: {
-          cart: [
-            `${product.title} স্টকে মাত্র ${product.stockQuantity}টি আছে`,
-          ],
+          cart: [`${product.title} স্টকে মাত্র ${pricing.stockQuantity}টি আছে`],
         },
       };
     }
 
-    const unitPrice = product.salePrice || product.regularPrice;
-    subtotal += unitPrice * item.itemQuantity;
-    totalWeightGrams += (product.weight || 500) * item.itemQuantity;
+    if (isPerishableType(product.productType)) {
+      isPerishableOrder = true;
+    }
+
+    subtotal += pricing.unitPrice * item.itemQuantity;
+    totalWeightGrams += pricing.weightGrams * item.itemQuantity;
 
     orderItems.push({
       product: product._id,
       variant: item.variant,
       color: item.color,
       size: item.size,
+      packLabel: item.packLabel || pricing.pack?.label,
+      packWeightGrams: item.packWeightGrams || pricing.weightGrams,
+      prepSelections: pricing.validatedPrepSelections,
       productTitle: product.title,
       productSlug: product.slug,
       productImage: product.thumbnail,
-      unitPrice,
+      unitPrice: pricing.unitPrice,
       itemQuantity: item.itemQuantity,
       productSku: product.sku,
     });
   }
 
-  const shippingCost = calculateShippingCost(
+  const rawShippingCost = calculateShippingCost(
     data.deliveryArea as DeliveryZone,
     totalWeightGrams,
   );
+  const shippingCost =
+    subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : rawShippingCost;
   const total = subtotal + shippingCost;
 
+  const matchedSlot = data.deliverySlotId
+    ? DELIVERY_TIME_SLOTS.find((s) => s.id === data.deliverySlotId)
+    : undefined;
+  const deliverySlot =
+    data.deliverySlotDate && matchedSlot
+      ? {
+          date: data.deliverySlotDate,
+          slotId: matchedSlot.id,
+          label: matchedSlot.label,
+        }
+      : undefined;
+
   // Channel source & brand code
-  const channelSource = (formData.get("channelSource") as ChannelSource) || "web";
-  const brandCode = (formData.get("brandCode") as string) || "GH";
+  const channelSource =
+    (formData.get("channelSource") as ChannelSource) || "web";
+  const brandCode = (formData.get("brandCode") as string) || "BG";
 
   const orderNumber = await generateInvoiceNumber(channelSource, brandCode);
 
@@ -160,7 +201,9 @@ export async function createOrder(formData: FormData) {
     data.isGift && data.receiverName ? data.receiverName : data.name;
   const shippingPhone =
     data.isGift && data.receiverPhone ? data.receiverPhone : data.phone;
-  const deliveryZone = DELIVERY_ZONES[data.deliveryArea as DeliveryZone]?.badgeLabel || "ISD (Inside Dhaka)";
+  const deliveryZone =
+    DELIVERY_ZONES[data.deliveryArea as DeliveryZone]?.badgeLabel ||
+    "ISD (Inside Dhaka)";
 
   const order = await Order.create({
     orderNumber,
@@ -180,6 +223,8 @@ export async function createOrder(formData: FormData) {
       deliveryZone,
       deliveryArea: data.deliveryArea,
     },
+    isPerishableOrder,
+    deliverySlot,
     subtotal,
     shippingCost,
     totalWeightGrams,
@@ -199,17 +244,14 @@ export async function createOrder(formData: FormData) {
     // Discord — invoice format ভেতরে handle হচ্ছে
     await sendDiscordOrder(order, data.name);
 
-  const invoiceText = buildInvoiceText(order, { customerName: data.name });
-  const telegramMsg =
-    `🛍️ *নতুন অর্ডার এসেছে!*\n` +
-    "```\n" +
-    invoiceText +
-    "\n```";
+    const invoiceText = buildInvoiceText(order, { customerName: data.name });
+    const telegramMsg =
+      `🛍️ *নতুন অর্ডার এসেছে!*\n` + "```\n" + invoiceText + "\n```";
 
-  await sendTelegramMessage(telegramMsg);
-} catch (err) {
-  console.error("Failed to send order notifications:", err);
-}
+    await sendTelegramMessage(telegramMsg);
+  } catch (err) {
+    console.error("Failed to send order notifications:", err);
+  }
 
   // Stock decrement
   for (const item of cart.items) {
@@ -337,10 +379,14 @@ export async function createAdminManualOrder(data: AdminManualOrderInput) {
       return { error: "প্রোডাক্ট পাওয়া যায়নি" };
     }
 
-    const unitPrice = item.unitPrice !== undefined && item.unitPrice >= 0
-      ? item.unitPrice
-      : (product.salePrice || product.regularPrice);
-    const title = item.productTitle && item.productTitle.trim() ? item.productTitle.trim() : product.title;
+    const unitPrice =
+      item.unitPrice !== undefined && item.unitPrice >= 0
+        ? item.unitPrice
+        : product.salePrice || product.regularPrice;
+    const title =
+      item.productTitle && item.productTitle.trim()
+        ? item.productTitle.trim()
+        : product.title;
 
     subtotal += unitPrice * item.quantity;
     totalWeightGrams += (product.weight || 500) * item.quantity;
@@ -361,7 +407,10 @@ export async function createAdminManualOrder(data: AdminManualOrderInput) {
   const shippingCost =
     data.deliveryArea === "custom"
       ? Math.max(0, data.customShippingCost || 0)
-      : calculateShippingCost(data.deliveryArea as DeliveryZone, totalWeightGrams);
+      : calculateShippingCost(
+          data.deliveryArea as DeliveryZone,
+          totalWeightGrams,
+        );
   const discount = Math.max(0, data.discount || 0);
   const vipPrivilege = Math.max(0, data.vipPrivilege || 0);
   const advancePaid = Math.max(0, data.advancePaid || 0);
@@ -369,11 +418,13 @@ export async function createAdminManualOrder(data: AdminManualOrderInput) {
   const total = Math.max(0, subtotal + shippingCost - discount - vipPrivilege);
   // COD fee: courier charges ~1% of COD collection amount for cash-on-delivery
   const codCollectionAmount = Math.max(0, total - advancePaid);
-  const courierCodFee = data.paymentMethod === "cod" ? Math.round(codCollectionAmount * 0.01) : 0;
+  const courierCodFee =
+    data.paymentMethod === "cod" ? Math.round(codCollectionAmount * 0.01) : 0;
   const deliveryZone =
     data.deliveryArea === "custom"
       ? `Custom Charge (৳${shippingCost})`
-      : DELIVERY_ZONES[data.deliveryArea as DeliveryZone]?.badgeLabel || "ISD (Inside Dhaka)";
+      : DELIVERY_ZONES[data.deliveryArea as DeliveryZone]?.badgeLabel ||
+        "ISD (Inside Dhaka)";
 
   const channelSource = data.channelSource || "web";
   const brandCode = "GH";
@@ -484,11 +535,17 @@ export async function updateAdminOrder(data: UpdateAdminOrderInput) {
 
     for (const item of data.items) {
       const product = await Product.findById(item.productId);
-      const price = item.unitPrice !== undefined && item.unitPrice >= 0
-        ? item.unitPrice
-        : (product ? (product.salePrice || product.regularPrice) : 0);
+      const price =
+        item.unitPrice !== undefined && item.unitPrice >= 0
+          ? item.unitPrice
+          : product
+            ? product.salePrice || product.regularPrice
+            : 0;
 
-      const title = item.productTitle && item.productTitle.trim() ? item.productTitle.trim() : (product?.title || "Custom Product");
+      const title =
+        item.productTitle && item.productTitle.trim()
+          ? item.productTitle.trim()
+          : product?.title || "Custom Product";
       const weight = product?.weight || 500;
       subtotal += price * item.quantity;
       totalWeightGrams += weight * item.quantity;
@@ -512,30 +569,51 @@ export async function updateAdminOrder(data: UpdateAdminOrderInput) {
   }
 
   // 2. Update Shipping & Customer Info
-  const deliveryArea = data.deliveryArea || order.shipping.deliveryArea || "dhaka";
-  const shippingName = data.isGift && data.receiverName ? data.receiverName : (data.name || order.shipping.name);
-  const shippingPhone = data.isGift && data.receiverPhone ? data.receiverPhone : (data.phone || order.shipping.phone);
+  const deliveryArea =
+    data.deliveryArea || order.shipping.deliveryArea || "dhaka";
+  const shippingName =
+    data.isGift && data.receiverName
+      ? data.receiverName
+      : data.name || order.shipping.name;
+  const shippingPhone =
+    data.isGift && data.receiverPhone
+      ? data.receiverPhone
+      : data.phone || order.shipping.phone;
 
   if (data.phone) order.customerPhone = data.phone;
   if (data.channelSource) order.channelSource = data.channelSource;
-  if (data.customerNotes !== undefined) order.customerNotes = data.customerNotes;
+  if (data.customerNotes !== undefined)
+    order.customerNotes = data.customerNotes;
 
   order.shipping = {
     ...order.shipping,
     name: shippingName,
     phone: shippingPhone,
-    addressLine1: data.addressLine1 !== undefined ? data.addressLine1 : order.shipping.addressLine1,
-    addressLine2: data.addressLine2 !== undefined ? data.addressLine2 : order.shipping.addressLine2,
+    addressLine1:
+      data.addressLine1 !== undefined
+        ? data.addressLine1
+        : order.shipping.addressLine1,
+    addressLine2:
+      data.addressLine2 !== undefined
+        ? data.addressLine2
+        : order.shipping.addressLine2,
     city: data.city !== undefined ? data.city : order.shipping.city,
-    district: data.district !== undefined ? data.district : order.shipping.district,
+    district:
+      data.district !== undefined ? data.district : order.shipping.district,
     deliveryArea,
-    deliveryZone: DELIVERY_ZONES[deliveryArea as DeliveryZone]?.badgeLabel || order.shipping.deliveryZone,
+    deliveryZone:
+      DELIVERY_ZONES[deliveryArea as DeliveryZone]?.badgeLabel ||
+      order.shipping.deliveryZone,
   };
 
   // 3. Recalculate Shipping Cost & Total
-  const shippingCost = data.shippingCostOverride !== undefined && data.shippingCostOverride >= 0
-    ? data.shippingCostOverride
-    : calculateShippingCost(deliveryArea as DeliveryZone, order.totalWeightGrams || 500);
+  const shippingCost =
+    data.shippingCostOverride !== undefined && data.shippingCostOverride >= 0
+      ? data.shippingCostOverride
+      : calculateShippingCost(
+          deliveryArea as DeliveryZone,
+          order.totalWeightGrams || 500,
+        );
 
   order.shippingCost = shippingCost;
 
@@ -549,11 +627,18 @@ export async function updateAdminOrder(data: UpdateAdminOrderInput) {
     order.advancePaid = data.advancePaid;
   }
 
-  order.total = Math.max(0, order.subtotal + shippingCost - (order.discount || 0) - (order.vipPrivilege || 0));
+  order.total = Math.max(
+    0,
+    order.subtotal +
+      shippingCost -
+      (order.discount || 0) -
+      (order.vipPrivilege || 0),
+  );
 
   // Recalculate courier COD fee based on updated total
   const updatedCodAmount = Math.max(0, order.total - (order.advancePaid || 0));
-  order.courierCodFee = order.paymentMethod === "cod" ? Math.round(updatedCodAmount * 0.01) : 0;
+  order.courierCodFee =
+    order.paymentMethod === "cod" ? Math.round(updatedCodAmount * 0.01) : 0;
 
   await order.save();
 
@@ -584,7 +669,9 @@ export async function lookupCustomerHistory(phone: string) {
       { "shipping.phone": { $regex: cleanPhone + "$" } },
     ],
   })
-    .select("orderNumber orderStatus shipping subtotal shippingCost total createdAt")
+    .select(
+      "orderNumber orderStatus shipping subtotal shippingCost total createdAt",
+    )
     .sort({ createdAt: -1 })
     .lean();
 
@@ -593,8 +680,12 @@ export async function lookupCustomerHistory(phone: string) {
   }
 
   const totalOrders = pastOrders.length;
-  const deliveredCount = pastOrders.filter((o) => o.orderStatus === "delivered").length;
-  const returnedCount = pastOrders.filter((o) => o.orderStatus === "returned").length;
+  const deliveredCount = pastOrders.filter(
+    (o) => o.orderStatus === "delivered",
+  ).length;
+  const returnedCount = pastOrders.filter(
+    (o) => o.orderStatus === "returned",
+  ).length;
   const totalSpent = pastOrders.reduce((sum, o) => sum + (o.total || 0), 0);
 
   const lastOrder = pastOrders[0];
@@ -617,4 +708,4 @@ export async function lookupCustomerHistory(phone: string) {
       },
     },
   };
-}
+}

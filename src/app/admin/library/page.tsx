@@ -7,7 +7,7 @@ import { BookBorrow } from "@/models/BookBorrow";
 import LibraryAdminClient from "./LibraryAdminClient";
 
 export const metadata = {
-  title: "গ্রন্থাগার অ্যাডমিন কন্ট্রোল | BASAR Group",
+  title: "গ্রন্থাগার অ্যাডমিন কন্ট্রোল",
   description: "বই ধার ব্যবস্থাপনা, স্ট্যাটাস আপডেট ও পাঠক রেকর্ড",
 };
 

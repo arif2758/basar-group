@@ -25,6 +25,7 @@ import {
   Laptop
 } from "lucide-react";
 import { toast } from "sonner";
+import { submitContactForm } from "@/actions/contact";
 
 export interface CourseData {
   _id: string;
@@ -67,7 +68,7 @@ const DEFAULT_COURSES: CourseData[] = [
     startDate: "২০২৬-১০-১৫",
     classSchedule: "শনি ও সোম, রাত ৮:০০ - ১০:০০",
     description: "আধুনিক ওয়েব অ্যাপ তৈরি, API ডিজাইন, ক্লাউড ডিপ্লয়মেন্ট ও ফ্রিল্যান্সিং মার্কেটপ্লেসে কাজ পাওয়ার পূর্ণাঙ্গ বুটক্যাম্প।",
-    topics: ["HTML5 & Tailwind CSS", "JavaScript ES6+ & TypeScript", "React.js & Next.js 15 App Router", "Node.js & MongoDB Database", "REST API & Authentication", "Marketplace & Client Project Handling"],
+    topics: ["HTML5 & Tailwind CSS", "JavaScript ES6+ & TypeScript", "React.js & Next.js App Router", "Node.js & MongoDB Database", "REST API & Authentication", "Marketplace & Client Project Handling"],
     isFeatured: true,
   },
   {
@@ -136,8 +137,9 @@ const DEFAULT_COURSES: CourseData[] = [
 ];
 
 export default function CoursesClient({ initialCourses }: { initialCourses?: CourseData[] }) {
-  const [courses, setCourses] = useState<CourseData[]>(
-    initialCourses && initialCourses.length > 0 ? initialCourses : DEFAULT_COURSES
+  const isPreview = !initialCourses || initialCourses.length === 0;
+  const [courses] = useState<CourseData[]>(
+    isPreview ? DEFAULT_COURSES : initialCourses
   );
 
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -150,7 +152,8 @@ export default function CoursesClient({ initialCourses }: { initialCourses?: Cou
   const [studentEmail, setStudentEmail] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<"bkash" | "nagad" | "rocket" | "bank">("bkash");
   const [transactionId, setTransactionId] = useState("");
-  const [district, setDistrict] = useState("ফরিদপুর");
+  const [district, setDistrict] = useState("মুন্সীগঞ্জ");
+  const [submitting, setSubmitting] = useState(false);
 
   // Success Admission Card Modal
   const [admissionSlip, setAdmissionSlip] = useState<any | null>(null);
@@ -173,39 +176,59 @@ export default function CoursesClient({ initialCourses }: { initialCourses?: Cou
       return;
     }
 
+    if (submitting) return;
+    setSubmitting(true);
+
     const payload = {
-      studentName,
-      phone: studentPhone,
-      email: studentEmail,
+      studentName: studentName.trim(),
+      phone: studentPhone.trim(),
+      email: studentEmail.trim(),
       courseId: enrollCourse._id,
       courseTitle: enrollCourse.title,
       batchNumber: enrollCourse.batchNumber,
       paidAmount: enrollCourse.discountFee || enrollCourse.courseFee,
       paymentMethod,
-      transactionId,
-      district,
+      transactionId: transactionId.trim(),
+      district: district.trim(),
       admissionRoll: `ITP-2026-${Math.floor(1000 + Math.random() * 9000)}`,
-      status: "confirmed",
+      status: "pending",
       createdAt: new Date().toISOString(),
     };
 
+    let saved = false;
     try {
-      await fetch("/api/admin/it-park/enrollments", {
+      const res = await fetch("/api/admin/it-park/enrollments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      saved = res.ok;
     } catch {
-      // optimistic
+      saved = false;
     }
 
+    if (!saved) {
+      const fd = new FormData();
+      fd.set("name", payload.studentName);
+      fd.set("phone", payload.phone);
+      if (payload.email) fd.set("email", payload.email);
+      fd.set("subject", `IT Park কোর্স ভর্তি: ${payload.courseTitle}`);
+      fd.set(
+        "message",
+        `ব্যাচ: ${payload.batchNumber}\nজেলা: ${payload.district}\nপেমেন্ট মাধ্যম: ${payload.paymentMethod}\nTrxID: ${payload.transactionId || "দেওয়া হয়নি"}\nফি: ৳ ${payload.paidAmount}`
+      );
+      fd.set("source", "/it-park/courses");
+      await submitContactForm(fd);
+    }
+
+    setSubmitting(false);
     setAdmissionSlip(payload);
     setEnrollCourse(null);
     setStudentName("");
     setStudentPhone("");
     setStudentEmail("");
     setTransactionId("");
-    toast.success("অভিনন্দন! আপনার কোর্সে ভর্তি সফল হয়েছে।");
+    toast.success("আপনার ভর্তির আবেদন গ্রহণ করা হয়েছে!");
   };
 
   return (
@@ -214,12 +237,19 @@ export default function CoursesClient({ initialCourses }: { initialCourses?: Cou
       <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] rounded-2xl p-6 shadow-sm space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <GraduationCap className="w-6 h-6 text-[#1677ff]" />
-              প্রযুক্তি দক্ষতা কোর্স ও বুটক্যাম্প
-            </h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <GraduationCap className="w-6 h-6 text-[#1677ff]" />
+                প্রযুক্তি দক্ষতা কোর্স ও বুটক্যাম্প
+              </h2>
+              {isPreview && (
+                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50">
+                  নমুনা কোর্স সূচি
+                </span>
+              )}
+            </div>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              অভিজ্ঞ মেন্টরদের তত্ত্বাবধানে লাইভ প্রজেক্ট বেসড ক্লাস ও ১০০% ক্যারিয়ার গাইডেন্স
+              অভিজ্ঞ মেন্টরদের তত্ত্বাবধানে লাইভ প্রজেক্ট বেসড ক্লাস ও ক্যারিয়ার গাইডেন্স
             </p>
           </div>
 
@@ -281,7 +311,7 @@ export default function CoursesClient({ initialCourses }: { initialCourses?: Cou
                   </div>
 
                   <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1">
-                    <Users className="w-3.5 h-3.5" /> আসন বাকি: {seatRemaining} টি
+                    <Users className="w-3.5 h-3.5" /> আসন বাকি: {Math.max(0, seatRemaining).toLocaleString("bn-BD")} টি
                   </span>
                 </div>
 
@@ -314,7 +344,7 @@ export default function CoursesClient({ initialCourses }: { initialCourses?: Cou
                 <div className="grid grid-cols-2 gap-3 p-3 bg-slate-50 dark:bg-[#141414] rounded-xl border border-slate-100 dark:border-[#262626] text-xs text-slate-600 dark:text-slate-400">
                   <div className="flex items-center gap-2">
                     <Clock className="w-4 h-4 text-[#1677ff] shrink-0" />
-                    <span>{c.durationWeeks} সপ্তাহ ({c.totalClasses} টি ক্লাস)</span>
+                    <span>{c.durationWeeks.toLocaleString("bn-BD")} সপ্তাহ ({c.totalClasses.toLocaleString("bn-BD")} টি ক্লাস)</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-emerald-500 shrink-0" />
@@ -332,11 +362,11 @@ export default function CoursesClient({ initialCourses }: { initialCourses?: Cou
                 <div>
                   <div className="flex items-baseline gap-2">
                     <span className="text-xl font-black text-slate-900 dark:text-white">
-                      ৳ {(c.discountFee || c.courseFee).toLocaleString()}
+                      ৳ {(c.discountFee || c.courseFee).toLocaleString("bn-BD")}
                     </span>
                     {c.discountFee && (
                       <span className="text-xs text-slate-400 line-through">
-                        ৳ {c.courseFee.toLocaleString()}
+                        ৳ {c.courseFee.toLocaleString("bn-BD")}
                       </span>
                     )}
                   </div>
@@ -385,7 +415,7 @@ export default function CoursesClient({ initialCourses }: { initialCourses?: Cou
                 <div>
                   <span className="text-slate-600 dark:text-slate-400 block text-[11px]">কোর্স ফি (ডিসকাউন্ট সহ)</span>
                   <span className="font-black text-base text-[#1677ff]">
-                    ৳ {(enrollCourse.discountFee || enrollCourse.courseFee).toLocaleString()}
+                    ৳ {(enrollCourse.discountFee || enrollCourse.courseFee).toLocaleString("bn-BD")}
                   </span>
                 </div>
                 <div className="text-right text-[11px] text-slate-500">
@@ -433,7 +463,7 @@ export default function CoursesClient({ initialCourses }: { initialCourses?: Cou
                   <label className="font-semibold text-slate-700 dark:text-slate-300">জেলা</label>
                   <input
                     type="text"
-                    placeholder="যেমন: ফরিদপুর"
+                    placeholder="যেমন: মুন্সীগঞ্জ"
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
                     className="w-full p-2.5 bg-slate-50 dark:bg-[#141414] border border-slate-200 dark:border-[#303030] rounded-xl text-slate-900 dark:text-white focus:outline-none"
@@ -449,23 +479,27 @@ export default function CoursesClient({ initialCourses }: { initialCourses?: Cou
                     onChange={(e) => setPaymentMethod(e.target.value as any)}
                     className="w-full p-2.5 bg-slate-50 dark:bg-[#141414] border border-slate-200 dark:border-[#303030] rounded-xl text-slate-900 dark:text-white focus:outline-none"
                   >
-                    <option value="bkash">bKash (01712-345678)</option>
-                    <option value="nagad">Nagad (01812-345678)</option>
-                    <option value="rocket">Rocket (01912-345678)</option>
-                    <option value="bank">Bank Transfer</option>
+                    <option value="bkash">bKash — 01742-413416 (কল করে নিশ্চিত করুন)</option>
+                    <option value="nagad">Nagad — 01742-413416 (কল করে নিশ্চিত করুন)</option>
+                    <option value="rocket">Rocket — 01742-413416 (কল করে নিশ্চিত করুন)</option>
+                    <option value="bank">ব্যাংক ট্রান্সফার / সরাসরি অফিসে</option>
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="font-semibold text-slate-700 dark:text-slate-300">Transaction ID (TrxID)</label>
+                  <label className="font-semibold text-slate-700 dark:text-slate-300">Transaction ID (ঐচ্ছিক)</label>
                   <input
                     type="text"
-                    placeholder="যেমন: 9K87LM01PX"
+                    placeholder="পেমেন্ট হলে TrxID দিন"
                     value={transactionId}
                     onChange={(e) => setTransactionId(e.target.value)}
                     className="w-full p-2.5 bg-slate-50 dark:bg-[#141414] border border-slate-200 dark:border-[#303030] rounded-xl text-slate-900 dark:text-white focus:outline-none"
                   />
                 </div>
               </div>
+
+              <p className="text-[11px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 rounded-lg px-3 py-2">
+                টাকা পাঠানোর আগে অবশ্যই <strong>01742-413416</strong> নম্বরে কল বা WhatsApp-এ নিশ্চিত করুন। এখন শুধু আবেদন পাঠিয়েও আসন সংরক্ষণ করতে পারবেন।
+              </p>
             </div>
 
             <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-[#262626]">
@@ -478,9 +512,10 @@ export default function CoursesClient({ initialCourses }: { initialCourses?: Cou
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-[#1677ff] hover:bg-[#4096ff] text-white shadow-sm"
+                disabled={submitting}
+                className="px-5 py-2 rounded-xl text-xs font-bold bg-[#1677ff] hover:bg-[#4096ff] disabled:opacity-60 text-white shadow-sm cursor-pointer"
               >
-                ভর্তি নিশ্চিত করুন
+                {submitting ? "জমা হচ্ছে..." : "আবেদন জমা দিন"}
               </button>
             </div>
           </form>
@@ -499,7 +534,7 @@ export default function CoursesClient({ initialCourses }: { initialCourses?: Cou
                 বাছার আইটি পার্ক • ডিজিটাল ভর্তি স্লিপ
               </h3>
               <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold flex items-center justify-center gap-1">
-                <CheckCircle2 className="w-4 h-4" /> ভর্তি সফলভাবে নিশ্চিত হয়েছে!
+                <CheckCircle2 className="w-4 h-4" /> ভর্তির আবেদন গৃহীত হয়েছে!
               </p>
             </div>
 
@@ -525,27 +560,40 @@ export default function CoursesClient({ initialCourses }: { initialCourses?: Cou
                 <span className="font-bold text-slate-800 dark:text-slate-200">{admissionSlip.batchNumber}</span>
               </div>
               <div className="flex justify-between pt-2 border-t border-slate-200 dark:border-[#262626]">
-                <span className="font-bold text-slate-700 dark:text-slate-300">পরিশোধিত ফি:</span>
+                <span className="font-bold text-slate-700 dark:text-slate-300">কোর্স ফি:</span>
                 <span className="font-black text-emerald-600 dark:text-emerald-400 text-sm">
-                  ৳ {admissionSlip.paidAmount?.toLocaleString()}
+                  ৳ {admissionSlip.paidAmount?.toLocaleString("bn-BD")}
                 </span>
               </div>
             </div>
 
             <p className="text-[11px] text-slate-500 text-center leading-relaxed">
-              ক্লাসের লিংক ও গ্রুপে যুক্ত হওয়ার বিস্তারিত তথ্য আপনার মোবাইল নম্বরে এসএমএস ও ইমেইলে পাঠানো হবে।
+              আমাদের টিম দ্রুত <strong>01742-413416</strong> নম্বর থেকে যোগাযোগ করে ভর্তি ও ক্লাসের সময় নিশ্চিত করবে।
             </p>
 
-            <div className="flex items-center gap-2 pt-1">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
               <button
+                type="button"
                 onClick={() => window.print()}
-                className="flex-1 py-2.5 bg-[#1677ff] hover:bg-[#4096ff] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2"
+                className="w-full sm:flex-1 shrink-0 h-10 bg-[#1677ff] hover:bg-[#4096ff] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Printer className="w-4 h-4" /> স্লিপ প্রিন্ট / PDF
               </button>
+              <a
+                href={`https://wa.me/8801742413416?text=${encodeURIComponent(
+                  `কোর্স ভর্তি আবেদন\nরোল: ${admissionSlip.admissionRoll}\nনাম: ${admissionSlip.studentName}\nফোন: ${admissionSlip.phone}\nকোর্স: ${admissionSlip.courseTitle}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:flex-1 shrink-0 h-10 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5"
+                style={{ backgroundColor: "#16a34a", color: "#ffffff" }}
+              >
+                WhatsApp-এ জানান
+              </a>
               <button
+                type="button"
                 onClick={() => setAdmissionSlip(null)}
-                className="px-4 py-2.5 bg-slate-100 dark:bg-[#141414] text-slate-700 dark:text-slate-300 font-semibold text-xs rounded-xl"
+                className="w-full sm:w-auto shrink-0 h-10 px-4 bg-slate-100 dark:bg-[#141414] text-slate-700 dark:text-slate-300 font-semibold text-xs rounded-xl cursor-pointer"
               >
                 সম্পন্ন
               </button>

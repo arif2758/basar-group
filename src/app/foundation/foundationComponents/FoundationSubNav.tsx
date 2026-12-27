@@ -9,7 +9,6 @@ import {
   Sparkles,
   Users,
   Award,
-  Phone,
   LayoutDashboard,
   ChevronLeft,
   ChevronRight,
@@ -24,7 +23,6 @@ const NAV_ITEMS = [
   { name: "ক্যাম্পেইনসমূহ", href: "/foundation/campaigns", icon: Sparkles, color: "text-amber-500" },
   { name: "স্বেচ্ছাসেবক ও রক্তদান", href: "/foundation/volunteer", icon: Users, color: "text-purple-500" },
   { name: "ডোনর ওয়াল", href: "/foundation/donors", icon: Award, color: "text-amber-500" },
-  { name: "যোগাযোগ ও হটলাইন", href: "/foundation/contact", icon: Phone, color: "text-cyan-500" },
 ];
 
 export default function FoundationSubNav() {

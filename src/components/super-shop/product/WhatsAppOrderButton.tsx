@@ -31,7 +31,7 @@ export function WhatsAppOrderButton({
   color,
   size,
 }: WhatsAppOrderButtonProps) {
-  const phoneNumber = "8801568390014";
+  const phoneNumber = "8801742413416";
   const price = product.salePrice || product.regularPrice;
   const total = price * quantity;
 

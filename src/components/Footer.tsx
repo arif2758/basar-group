@@ -2,14 +2,11 @@
 
 import Link from "next/link";
 import {
-  FiFacebook,
-  FiTwitter,
-  FiInstagram,
-  FiYoutube,
   FiMail,
   FiPhone,
   FiMapPin,
 } from "react-icons/fi";
+import SocialLinks from "@/components/common/SocialLinks";
 import { useState, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
 
@@ -30,24 +27,26 @@ export default function Footer() {
     { href: "/foundation", label: "Foundation" },
     { href: "/super-shop", label: "Super Shop" },
     { href: "/it-park", label: "IT Park" },
-    { href: "/blood-donation", label: "রক্তদান নেটওয়ার্ক" },
+    // আপাতত বন্ধ (ব্যাকএন্ড ও আসল ডোনার ডেটা যোগ হলে চালু করা হবে)
+    // { href: "/blood-donation", label: "রক্তদান নেটওয়ার্ক" },
     { href: "/foundation", label: "দান করুন" },
     { href: "/contact", label: "যোগাযোগ" },
   ];
 
   const services = [
-    { href: "/blood-donation/find-donor", label: "জরুরি রক্তদাতা সন্ধান" },
-    { href: "/blood-donation/emergency", label: "জরুরি রক্তের অনুরোধ (SOS)" },
+    // আপাতত বন্ধ (ব্যাকএন্ড ও আসল ডোনার ডেটা যোগ হলে চালু করা হবে)
+    // { href: "/blood-donation/find-donor", label: "জরুরি রক্তদাতা সন্ধান" },
+    // { href: "/blood-donation/emergency", label: "জরুরি রক্তের অনুরোধ (SOS)" },
     { href: "/granthagar", label: "বই ডেলিভারি" },
     { href: "/it-park/courses", label: "IT প্রশিক্ষণ ও কোর্স" },
     { href: "/foundation", label: "কমিউনিটি সহায়তা" },
-    { href: "/foundation#programs", label: "Scholarship" },
+    { href: "/foundation/campaigns", label: "Scholarship" },
     { href: "/it-park/jobs", label: "চাকরির সুযোগ" },
   ];
 
   const contact = {
-    address: "বাছার বাড়ি, গ্রাম: নাগেরকান্দা, জেলা: ফরিদপুর, বাংলাদেশ",
-    phone: "+880 1XX XXX XXXX",
+    address: "উত্তর বালাশুর, শ্রীনগর, মুন্সীগঞ্জ, বাংলাদেশ",
+    phone: "+880 1742-413416",
     email: "info@basargroup.org",
   };
 
@@ -72,29 +71,11 @@ export default function Footer() {
               </div>
 
               <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed max-w-sm lg:max-w-none">
-                বাছার পরিবার ও কমিউনিটির উন্নয়নে প্রতিশ্রুতিবদ্ধ। শিক্ষা, দক্ষতা ও পারস্পরিক সহায়তার মাধ্যমে একটি উন্নত ভবিষ্যৎ গড়ছি।
+                সমাজ ও কমিউনিটির উন্নয়নে প্রতিশ্রুতিবদ্ধ। শিক্ষা, দক্ষতা ও পারস্পরিক সহায়তার মাধ্যমে একটি উন্নত ভবিষ্যৎ গড়ছি।
               </p>
 
               {/* Social Links */}
-              <div className="flex items-center justify-center lg:justify-start gap-2.5 pt-1">
-                {[
-                  { icon: FiFacebook, href: "https://facebook.com", label: "Facebook" },
-                  { icon: FiTwitter, href: "https://twitter.com", label: "Twitter" },
-                  { icon: FiInstagram, href: "https://instagram.com", label: "Instagram" },
-                  { icon: FiYoutube, href: "https://youtube.com", label: "YouTube" },
-                ].map(({ icon: Icon, href, label }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    aria-label={label}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#303030] text-slate-600 dark:text-slate-400 hover:bg-[#1677ff] hover:text-white dark:hover:bg-[#1677ff] dark:hover:text-white dark:hover:border-[#1677ff] flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-xs cursor-pointer"
-                  >
-                    <Icon className="w-4 h-4" />
-                  </a>
-                ))}
-              </div>
+              <SocialLinks className="justify-center lg:justify-start pt-1" />
             </div>
 
             {/* Row 2 on mobile: 2 Columns for Quick Links & Services!
@@ -178,7 +159,10 @@ export default function Footer() {
                 </p>
                 <div className="flex">
                   <input
+                    id="footer-newsletter-email"
+                    name="email"
                     type="email"
+                    autoComplete="email"
                     placeholder="আপনার Email লিখুন"
                     className="flex-1 min-w-0 px-3 py-1.5 bg-white dark:bg-[#141414] border border-slate-200 dark:border-[#303030] text-slate-800 dark:text-slate-200 placeholder:text-slate-400 rounded-l-lg text-xs focus:outline-none focus:border-[#1677ff] transition-colors"
                   />
@@ -218,7 +202,14 @@ export default function Footer() {
                   শর্তাবলী
                 </Link>
                 <span>•</span>
-                <span className="text-slate-400 dark:text-slate-500">
+                <Link
+                  href="/refund-policy"
+                  className="hover:text-[#1677ff] dark:hover:text-[#1677ff] transition-colors"
+                >
+                  রিফান্ড পলিসি
+                </Link>
+                <span>•</span>
+                <span className="text-slate-500 dark:text-slate-400">
                   ভালোবাসার সাথে তৈরি ❤️
                 </span>
               </div>
