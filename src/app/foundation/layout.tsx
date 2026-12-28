@@ -1,6 +1,22 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import FoundationSubNav from "./foundationComponents/FoundationSubNav";
 import Footer from "@/components/Footer";
+import { buildDepartmentMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildDepartmentMetadata({
+  title: "বাছার ফাউন্ডেশন — শিক্ষা, চিকিৎসা ও মানবিক সহায়তা",
+  path: "/foundation",
+  keywords: [
+    "বাছার ফাউন্ডেশন",
+    "BASAR Foundation",
+    "উত্তর বালাশুর",
+    "শ্রীনগর",
+    "মুন্সীগঞ্জ",
+    "মানবসেবা",
+    "অনুদান",
+  ],
+});
 
 function FoundationLayout({
   children,

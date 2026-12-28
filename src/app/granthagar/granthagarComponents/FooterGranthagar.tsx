@@ -120,7 +120,7 @@ const FooterGranthagar: React.FC = () => {
                 <BookOpen className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-white">BASAR লাইব্রেরি</h3>
+                <h3 className="text-xl font-bold text-white">BASAR গ্রন্থাগার</h3>
                 <p className="text-xs text-emerald-400 font-medium">Community Library</p>
               </div>
             </div>
@@ -160,7 +160,7 @@ const FooterGranthagar: React.FC = () => {
             <ul className="space-y-2.5">
               {[
                 { name: 'বই কালেকশন ব্রাউজ করুন', href: '/granthagar/books-catalog' },
-                { name: 'লাইব্রেরিতে যুক্ত হোন', href: '/granthagar/membership' }, 
+                { name: 'গ্রন্থাগারে যুক্ত হোন', href: '/granthagar/membership' }, 
                 { name: 'বই দান করুন', href: '/granthagar/donors' },
                 { name: 'রিডিং ট্র্যাকার', href: '/granthagar/reading-tracker' },
                 { name: 'ইভেন্টসমূহ', href: '/granthagar/events' }
@@ -224,7 +224,7 @@ const FooterGranthagar: React.FC = () => {
         <div className="footer-bottom border-t border-slate-800 dark:border-[#303030] mt-12 pt-6">
           <div className="flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 dark:text-slate-400">
             <p className="text-center md:text-left">
-              &copy; {new Date().getFullYear()} BASAR লাইব্রেরি। সর্বস্বত্ব সংরক্ষিত।
+              &copy; {new Date().getFullYear()} BASAR গ্রন্থাগার। সর্বস্বত্ব সংরক্ষিত।
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-3 md:mt-0">
               <Link href="/" style={{ color: "#94a3b8" }} className="hover:text-emerald-400 transition-colors">মূল সাইট</Link>

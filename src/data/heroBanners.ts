@@ -218,14 +218,14 @@ export const GRANTHAGAR_HERO_SLIDES: HeroSlide[] = [
     image:
       "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop",
     alt: "বাছার কমিউনিটি গ্রন্থাগার",
-    badge: "BASAR কমিউনিটি লাইব্রেরি",
+    badge: "BASAR কমিউনিটি গ্রন্থাগার",
     badgeIcon: "BookOpen",
     titlePrefix: "প্রতিটি বইয়ের পাতায়",
     titleHighlight: "উদ্বুদ্ধ হোক আপনার চিন্তা",
     subtitle:
       "পাঠ্যবইয়ের বাইরে অনন্ত জ্ঞানের সন্ধান পেতে আমাদের কমিউনিটি গ্রন্থাগারে যুক্ত হোন—ঘরে বসেই বই নিন।",
     primaryCta: {
-      label: "লাইব্রেরিতে যুক্ত হোন",
+      label: "গ্রন্থাগারে যুক্ত হোন",
       href: "/granthagar/membership",
       icon: "Users",
     },

@@ -341,7 +341,7 @@ const Membership: React.FC = () => {
             বই পড়ার রোমাঞ্চকর যাত্রা শুরু করতে প্রস্তুত?
           </h2>
           <p className="text-slate-300 dark:text-slate-400 mb-8 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-            আমাদের কমিউনিটি লাইব্রেরির মাধ্যমে জ্ঞান ও দক্ষতায় এগিয়ে চলা শত শত শিক্ষার্থী ও পাঠকের সাথে আজই যুক্ত হোন।
+            আমাদের কমিউনিটি গ্রন্থাগারের মাধ্যমে জ্ঞান ও দক্ষতায় এগিয়ে চলা শত শত শিক্ষার্থী ও পাঠকের সাথে আজই যুক্ত হোন।
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a

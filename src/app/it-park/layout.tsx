@@ -1,7 +1,23 @@
+import type { Metadata } from "next";
 import React from "react";
 import Navbar from "@/components/Navbar";
 import ITSubNav from "./ITcomponents/ITSubNav";
 import Footer from "@/components/Footer";
+import { buildDepartmentMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildDepartmentMetadata({
+  title: "বাছার আইটি পার্ক — প্রযুক্তি শিক্ষা, কোর্স ও ক্যারিয়ার",
+  path: "/it-park",
+  keywords: [
+    "বাছার আইটি পার্ক",
+    "BASAR IT Park",
+    "উত্তর বালাশুর",
+    "শ্রীনগর",
+    "মুন্সীগঞ্জ",
+    "ফ্রিল্যান্সিং",
+    "আইটি কোর্স",
+  ],
+});
 
 export default function ITParkLayout({
   children,

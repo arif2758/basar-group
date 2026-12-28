@@ -97,13 +97,13 @@ export default function AdminOverviewClient({
 
   const bn = (n: number) => n.toLocaleString("bn-BD");
 
-  // ৪টি ডিপার্টমেন্ট + ফ্যামিলি ট্রি (ক্রম: ১. লাইব্রেরি, ২. ফাউন্ডেশন, ৩. সুপার শপ, ৪. আইটি পার্ক, ৫. ফ্যামিলি ট্রি)
+  // ৪টি ডিপার্টমেন্ট + ফ্যামিলি ট্রি (ক্রম: ১. গ্রন্থাগার, ২. ফাউন্ডেশন, ৩. সুপার শপ, ৪. আইটি পার্ক, ৫. ফ্যামিলি ট্রি)
   const modules = [
     {
       id: "library",
       serial: 1,
       kind: "ডিপার্টমেন্ট",
-      title: "লাইব্রেরি (গ্রন্থাগার)",
+      title: "গ্রন্থাগার",
       tagline: "ডিজিটাল ক্যাটালগ, বই ধার ও পাঠক ট্র্যাকিং",
       icon: BookOpen,
       adminHref: "/admin/library",

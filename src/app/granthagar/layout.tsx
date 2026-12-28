@@ -1,7 +1,22 @@
 // src/app/granthagar/layout.tsx
+import type { Metadata } from "next";
 import GranthagarHeader from "@/components/granthagar/layout/GranthagarHeader";
 import FooterGranthagar from "./granthagarComponents/FooterGranthagar";
 import { BookCartProvider } from "@/context/BookCartContext";
+import { buildDepartmentMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildDepartmentMetadata({
+  title: "বাছার গ্রন্থাগার — সবার জন্য উন্মুক্ত বই ও পাঠাগার",
+  path: "/granthagar",
+  keywords: [
+    "বাছার গ্রন্থাগার",
+    "BASAR Granthagar",
+    "উত্তর বালাশুর",
+    "শ্রীনগর",
+    "মুন্সীগঞ্জ",
+    "কমিউনিটি গ্রন্থাগার",
+  ],
+});
 function GranthagarLayout({
   children,
 }: Readonly<{

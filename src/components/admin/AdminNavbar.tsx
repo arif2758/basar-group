@@ -28,10 +28,10 @@ export default function AdminNavbar() {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
   // Admin Navigation Items:
-  // 1. লাইব্রেরি, 2. ফাউন্ডেশন, 3. সুপার শপ, 4. আইটি পার্ক, 5. ফ্যামিলি ট্রি, 6. ইউজারস
+  // 1. গ্রন্থাগার, 2. ফাউন্ডেশন, 3. সুপার শপ, 4. আইটি পার্ক, 5. ফ্যামিলি ট্রি, 6. ইউজারস
   const adminNavItems = [
     {
-      name: "লাইব্রেরি",
+      name: "গ্রন্থাগার",
       href: "/admin/library",
       icon: BookOpen,
       active: pathname.startsWith("/admin/library"),

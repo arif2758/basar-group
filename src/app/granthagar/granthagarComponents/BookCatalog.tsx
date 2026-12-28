@@ -66,7 +66,7 @@ const BookCatalog: React.FC = () => {
         <div className="header-content mb-12 text-center">
           <div className="inline-flex items-center bg-white dark:bg-[#141414] text-emerald-600 dark:text-emerald-400 px-4 py-1.5 rounded-full text-xs font-semibold mb-5 border border-slate-200 dark:border-[#303030] shadow-sm">
             <BookOpen className="w-3.5 h-3.5 mr-1.5" />
-            ডিজিটাল লাইব্রেরি
+            ডিজিটাল গ্রন্থাগার
             <Sparkles className="w-3.5 h-3.5 ml-1.5" />
           </div>
           

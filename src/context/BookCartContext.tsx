@@ -103,7 +103,7 @@ export const BookCartProvider: React.FC<{ children: React.ReactNode }> = ({
   // Cart operations
   const addToCart = useCallback((book: IBook, quantity = 1) => {
     if (book.availableQuantity <= 0 || book.status === "borrowed") {
-      toast.error("বইটি বর্তমানে লাইব্রেরিতে উপলব্ধ নেই!");
+      toast.error("বইটি বর্তমানে গ্রন্থাগারে উপলব্ধ নেই!");
       return;
     }
 

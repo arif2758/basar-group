@@ -30,30 +30,33 @@ export const viewport: Viewport = {
 };
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_APP_URL || "https://basar-alpha.vercel.app";
+  process.env.NEXT_PUBLIC_APP_URL || "https://bachar.vercel.app";
+
+const siteTitle = "বাছার গ্রুপ — গ্রন্থাগার, ফাউন্ডেশন, সুপার শপ ও আইটি পার্ক";
+const siteDescription =
+  "উত্তর বালাশুর, শ্রীনগর, মুন্সীগঞ্জের সবার জন্য সমন্বিত প্ল্যাটফর্ম";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "BASAR Group | বাছার গ্রুপ - মানবসেবা ও সমাজকল্যাণ",
-    template: "%s | BASAR Group",
+    default: siteTitle,
+    template: "%s | বাছার গ্রুপ",
   },
-  description:
-    "বাছার গ্রুপ (BASAR Group) একটি অলাভজনক সামাজিক ও মানবিক সংস্থা। শিক্ষা সহায়তা, ডিজিটাল আইটি পার্ক, কমিউনিটি গ্রন্থাগার ও ত্রাণ কার্যক্রমে নিবেদিত।",
+  description: siteDescription,
   keywords: [
     "বাছার গ্রুপ",
     "BASAR Group",
     "বাছার ফাউন্ডেশন",
     "BASAR Foundation",
     "বাছার গ্রন্থাগার",
-    "BASAR Library",
+    "BASAR Granthagar",
     "বাছার আইটি পার্ক",
     "BASAR IT Park",
     "বাছার সুপার শপ",
     "BASAR Super Shop",
-    "বংশলতিকা",
-    "Family Tree Bangladesh",
-    "Social NGO Bangladesh",
+    "উত্তর বালাশুর",
+    "শ্রীনগর",
+    "মুন্সীগঞ্জ",
   ],
   icons: {
     icon: [
@@ -67,25 +70,23 @@ export const metadata: Metadata = {
     type: "website",
     locale: "bn_BD",
     url: siteUrl,
-    siteName: "BASAR Group",
-    title: "BASAR Group | বাছার গ্রুপ - মানবসেবা ও সমাজকল্যাণ",
-    description:
-      "শিক্ষা, মানবসেবা, প্রযুক্তি দক্ষতা ও রেডি-টু-কুক সেবার সমন্বয়ে উত্তর বালাশুর, শ্রীনগর, মুন্সীগঞ্জের সবার জন্য আধুনিক প্ল্যাটফর্ম।",
+    siteName: "বাছার গ্রুপ",
+    title: siteTitle,
+    description: siteDescription,
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 620,
-        alt: "BASAR Group — Learn. Earn. Empower.",
+        alt: "বাছার গ্রুপ — Learn. Earn. Empower.",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "BASAR Group | বাছার গ্রুপ - মানবসেবা ও সমাজকল্যাণ",
-    description:
-      "শিক্ষা, মানবসেবা, প্রযুক্তি দক্ষতা ও রেডি-টু-কুক সেবার সমন্বয়ে সবার জন্য আধুনিক প্ল্যাটফর্ম।",
+    title: siteTitle,
+    description: siteDescription,
     images: ["/og-image.png"],
   },
 };

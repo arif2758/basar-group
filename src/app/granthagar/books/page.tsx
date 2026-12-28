@@ -30,7 +30,7 @@ export default function BooksCatalogPage() {
               কোনো বই পাওয়া যায়নি
             </h3>
             <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-              শীঘ্রই লাইব্রেরিতে নতুন বই সংযোজন করা হবে।
+              শীঘ্রই গ্রন্থাগারে নতুন বই সংযোজন করা হবে।
             </p>
           </div>
         )}

@@ -132,7 +132,7 @@ export const initialBooks: IBook[] = [
     "donor": {
       "name": "আরিফ বাছার",
       "zone": "দক্ষিণ পাড়া",
-      "note": "লাইব্রেরির সমৃদ্ধির জন্য উপহার।",
+      "note": "গ্রন্থাগারের সমৃদ্ধির জন্য উপহার।",
       "donatedAt": "2025-11-01"
     },
     "currentBorrower": {

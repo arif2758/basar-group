@@ -312,7 +312,7 @@ export default function BookCartPage() {
 
             <p className="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-[#141414] border border-slate-200 dark:border-[#303030] p-3 rounded-xl flex items-center gap-2">
               <Truck className="size-4 text-[#1677ff] dark:text-[#3c89e8] shrink-0" />
-              লাইব্রেরি কাউন্টার থেকে সংগ্রহে কোনো চার্জ নেই
+              গ্রন্থাগার কাউন্টার থেকে সংগ্রহে কোনো চার্জ নেই
             </p>
 
             {/* Ant Design Primary Checkout Button */}
@@ -332,7 +332,7 @@ export default function BookCartPage() {
               </div>
               <div className="flex items-center gap-2">
                 <Headphones className="size-4 text-[#1677ff] shrink-0" />
-                <span>লাইব্রেরি সাপোর্ট</span>
+                <span>গ্রন্থাগার সাপোর্ট</span>
               </div>
             </div>
           </div>

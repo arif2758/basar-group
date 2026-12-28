@@ -35,7 +35,7 @@ interface Opportunity {
 const opportunities: Opportunity[] = [
   {
     id: "library",
-    title: "লাইব্রেরি সহকারী (Library Assistant)",
+    title: "গ্রন্থাগার সহকারী (Library Assistant)",
     icon: FiBook,
     description:
       "বই ব্যবস্থাপনা, পাঠকদের সহায়তা ও নিয়মিত পাঠচক্র পরিচালনায় সার্বিক সহায়তা করা।",

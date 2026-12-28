@@ -16,12 +16,6 @@ import ITParkDesignCarousel from "./ITcomponents/ITParkDesignCarousel";
 import { HeroBannerCarousel } from "@/components/common/HeroBannerCarousel";
 import { IT_PARK_HERO_SLIDES } from "@/data/heroBanners";
 
-export const metadata = {
-  title: "বাছার আইটি পার্ক",
-  description:
-    "উত্তর বালাশুর, শ্রীনগর, মুন্সীগঞ্জে প্রযুক্তি শিক্ষা, স্কিল বুটক্যাম্প, ফ্রিল্যান্সিং ক্যারিয়ার ও ডিজিটাল কর্মসংস্থান প্ল্যাটফর্ম।",
-};
-
 export const dynamic = "force-dynamic";
 
 const DEFAULT_PREVIEW_COURSES = [

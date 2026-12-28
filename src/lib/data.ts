@@ -68,7 +68,7 @@ export const testimonials = [
     id: 1,
     name: 'রহিমা খাতুন',
     role: 'Library সদস্য',
-    quote: 'BASAR লাইব্রেরির মাধ্যমে আমার ছেলে অনেক এগিয়ে গেছে। এখানকার পরিবেশ এবং সহায়তা অসাধারণ।',
+    quote: 'BASAR গ্রন্থাগারের মাধ্যমে আমার ছেলে অনেক এগিয়ে গেছে। এখানকার পরিবেশ এবং সহায়তা অসাধারণ।',
     avatar: 'https://images.pexels.com/photos/1181424/pexels-photo-1181424.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop'
   },
   {

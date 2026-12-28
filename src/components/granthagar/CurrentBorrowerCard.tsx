@@ -22,7 +22,7 @@ export default function CurrentBorrowerCard({
     toast.success(
       `"${bookTitle}" এর পরবর্তী পাঠক তালিকায় আপনার নাম যুক্ত করা হয়েছে!`,
       {
-        description: "বইটি লাইব্রেরিতে ফেরত আসামাত্র আপনাকে জানানো হবে।",
+        description: "বইটি গ্রন্থাগারে ফেরত আসামাত্র আপনাকে জানানো হবে।",
       }
     );
   };
@@ -36,7 +36,7 @@ export default function CurrentBorrowerCard({
           </div>
           <div>
             <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-              বইটি বর্তমানে লাইব্রেরির বাইরে আছে
+              বইটি বর্তমানে গ্রন্থাগারের বাইরে আছে
             </h4>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               গ্রন্থাগারের একজন পাঠক বর্তমানে বইটি পড়ছেন

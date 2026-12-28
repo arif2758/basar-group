@@ -284,7 +284,7 @@ export default function LibraryDashboardClient({
             গ্রন্থাগার ড্যাশবোর্ড
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
-            ধার নেওয়া বইয়ের লাইভ ট্র্যাকিং, জমা দেওয়ার শেষ তারিখ এবং লাইব্রেরি সার্ভিস পরিচালনা করুন।
+            ধার নেওয়া বইয়ের লাইভ ট্র্যাকিং, জমা দেওয়ার শেষ তারিখ এবং গ্রন্থাগার সার্ভিস পরিচালনা করুন।
           </p>
         </div>
 
@@ -444,7 +444,7 @@ export default function LibraryDashboardClient({
                   ? `"${searchQuery}" এর সাথে মিলে এমন কোনো বই বা ট্র্যাকিং কোড পাওয়া যায়নি।`
                   : activeTab === "active"
                   ? "বর্তমানে আপনার হাতে কোনো সক্রিয় ধার নেওয়া বই নেই।"
-                  : "আমাদের সমৃদ্ধ লাইব্রেরি ক্যাটালগ থেকে যেকোনো ইসলামিক, সাহিত্য বা শিক্ষামূলক বই অনলাইনে অর্ডার করে সংগ্রহ করতে পারেন।"}
+                  : "আমাদের সমৃদ্ধ গ্রন্থাগার ক্যাটালগ থেকে যেকোনো ইসলামিক, সাহিত্য বা শিক্ষামূলক বই অনলাইনে অর্ডার করে সংগ্রহ করতে পারেন।"}
               </p>
             </div>
             <Link
@@ -642,7 +642,7 @@ export default function LibraryDashboardClient({
                       </div>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 pl-5">
                         {borrow.deliveryMethod === "self_pickup"
-                          ? "লাইব্রেরি কাউন্টার থেকে সরাসরি সংগ্রহ"
+                          ? "গ্রন্থাগার কাউন্টার থেকে সরাসরি সংগ্রহ"
                           : `ঠিকানা: ${borrow.shippingAddress?.fullAddress}, ${borrow.shippingAddress?.villageOrArea}`}
                       </p>
                     </div>
@@ -717,12 +717,12 @@ export default function LibraryDashboardClient({
                   নতুন বইয়ের আবেদন (Book Request)
                 </h4>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  লাইব্রেরিতে পছন্দের নতুন বই যোগ করার প্রস্তাব পাঠান
+                  গ্রন্থাগারে পছন্দের নতুন বই যোগ করার প্রস্তাব পাঠান
                 </p>
               </div>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              লাইব্রেরিতে আপনার পছন্দের বইটি এখনো না থাকলে নাম ও লেখকের তথ্য দিয়ে আমাদের আবেদন জানান।
+              গ্রন্থাগারে আপনার পছন্দের বইটি এখনো না থাকলে নাম ও লেখকের তথ্য দিয়ে আমাদের আবেদন জানান।
             </p>
           </div>
 

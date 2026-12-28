@@ -265,7 +265,7 @@ export default function Navbar() {
                   className={navItemClass(isSectionActive("/granthagar") || activeDropdown === "library")}
                 >
                   <BookOpen className="w-3.5 h-3.5 opacity-70" />
-                  <span>লাইব্রেরি</span>
+                  <span>গ্রন্থাগার</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${
                       activeDropdown === "library" ? "rotate-180 text-blue-600 dark:text-blue-400" : ""
@@ -286,7 +286,7 @@ export default function Navbar() {
                         <div className="flex items-center gap-2.5">
                           <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                           <div>
-                            <div className="text-[13px] font-semibold">লাইব্রেরি হোম ভিজিট করুন</div>
+                            <div className="text-[13px] font-semibold">গ্রন্থাগার হোম ভিজিট করুন</div>
                             <div className="text-[11px] text-blue-600/70 dark:text-blue-400/70">৫০০+ বই, পাঠক সেবা ও তথ্যভাণ্ডার</div>
                           </div>
                         </div>
@@ -947,7 +947,7 @@ export default function Navbar() {
                 >
                   <div className="flex items-center gap-3">
                     <BookOpen className="w-4 h-4 opacity-75" />
-                    <span>লাইব্রেরি</span>
+                    <span>গ্রন্থাগার</span>
                   </div>
                   <ChevronDown
                     className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
@@ -963,7 +963,7 @@ export default function Navbar() {
                       onClick={() => setMobileOpen(false)}
                       className="block px-3 py-1.5 text-[13px] font-semibold text-blue-600 dark:text-blue-400 hover:underline"
                     >
-                      লাইব্রেরি হোম ভিজিট করুন
+                      গ্রন্থাগার হোম ভিজিট করুন
                     </Link>
                     <Link
                       href="/granthagar/books-catalog"

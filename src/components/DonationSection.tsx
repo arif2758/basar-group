@@ -563,7 +563,7 @@ const DonationSection = () => {
                         {Math.max(1, Math.floor(totalAmount / 200))}
                       </div>
                       <div className="text-xs text-amber-700 dark:text-amber-300 font-medium">
-                        বই লাইব্রেরিতে সংযোজন
+                        বই গ্রন্থাগারে সংযোজন
                       </div>
                     </div>
                   )}

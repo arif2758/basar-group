@@ -82,7 +82,7 @@ const ImpactSection = () => {
       image:
         "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face",
       story:
-        "লাইব্রেরির সাধারণ সদস্য থেকে IT পেশাজীবী, এখন Freelancing করে মাসে $500 উপার্জন করছেন",
+        "গ্রন্থাগারের সাধারণ সদস্য থেকে IT পেশাজীবী, এখন Freelancing করে মাসে $500 উপার্জন করছেন",
       department: "Library → IT Park",
       impact: "তার 5 সদস্যের পরিবারের প্রধান অবলম্বন",
       color: "#10B981",

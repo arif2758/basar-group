@@ -2,12 +2,20 @@ import type { Metadata } from "next";
 import { Providers } from "@/components/super-shop/providers/Providers";
 import Header from "@/components/super-shop/layout/Header";
 import Footer from "@/components/super-shop/layout/Footer";
+import { buildDepartmentMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "BASAR Super Shop | রেডি-টু-কুক · ফিশ ও শাক-সবজি",
-  description:
-    "পরিষ্কার, কাটা ও রান্নার জন্য প্রস্তুত ফিশ, কম্বো প্যাক এবং শাক-সবজি—সেম-ডে টাইম স্লট হোম ডেলিভারি।",
-};
+export const metadata: Metadata = buildDepartmentMetadata({
+  title: "বাছার সুপার শপ — রেডি-টু-কুক ফিশ, কম্বো ও শাক-সবজি",
+  path: "/super-shop",
+  keywords: [
+    "বাছার সুপার শপ",
+    "BASAR Super Shop",
+    "রেডি টু কুক ফিশ",
+    "রেডি টু কুক সবজি",
+    "শ্রীনগর",
+    "মুন্সীগঞ্জ",
+  ],
+});
 
 export default function SuperShopLayout({
   children,
