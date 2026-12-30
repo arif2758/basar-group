@@ -78,10 +78,10 @@ export const metadata: Metadata = {
     description: siteDescription,
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.png?v=2",
         width: 1200,
         height: 620,
-        alt: "বাছার — Learn. Earn. Empower.",
+        alt: "BASAR — Learn. Earn. Empower.",
         type: "image/png",
       },
     ],
@@ -90,7 +90,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/og-image.png"],
+    images: ["/og-image.png?v=2"],
   },
 };
 

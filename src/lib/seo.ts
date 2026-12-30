@@ -7,10 +7,10 @@ export const SITE_DESCRIPTION =
   "উত্তর বালাশুর, শ্রীনগর, মুন্সীগঞ্জের সবার জন্য সমন্বিত প্ল্যাটফর্ম";
 
 const DEFAULT_OG_IMAGE = {
-  url: "/og-image.png",
+  url: "/og-image.png?v=2",
   width: 1200,
   height: 620,
-  alt: "বাছার — Learn. Earn. Empower.",
+  alt: "BASAR — Learn. Earn. Empower.",
   type: "image/png",
 };
 
@@ -57,7 +57,7 @@ export function buildDepartmentMetadata({
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: ["/og-image.png"],
+      images: ["/og-image.png?v=2"],
     },
   };
 }
