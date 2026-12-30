@@ -6,7 +6,7 @@ import LiveBloodRequestsFeed from "./bloodComponents/LiveBloodRequestsFeed";
 import BloodCompatibilityGuide from "./bloodComponents/BloodCompatibilityGuide";
 
 export const metadata = {
-  title: "বাছার রক্তদান নেটওয়ার্ক | বাছার গ্রুপ (BASAR Group)",
+  title: "বাছার রক্তদান নেটওয়ার্ক | বাছার (Basar)",
   description: "সারা বাংলাদেশের ৬৪ জেলার রক্তদাতা ও মুমূর্ষু রোগীর মাঝে সেতুবন্ধন। ১ ক্লিকে রক্তদাতা খুঁজুন ও জরুরি রক্তের অনুরোধ পোস্ট করুন।",
 };
 

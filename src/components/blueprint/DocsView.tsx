@@ -158,7 +158,7 @@ export default function DocsView({ slug }: DocsViewProps) {
           <footer className="mt-16 pt-8 pb-12 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
             <div>
               <p className="font-semibold text-slate-700 dark:text-slate-300">
-                বাশার গ্রুপ (BASAR Group) — উন্মুক্ত জ্ঞান ও ব্লুপ্রিন্ট
+                বাছার (Basar) — উন্মুক্ত জ্ঞান ও ব্লুপ্রিন্ট
               </p>
               <p className="text-[11px] mt-0.5">
                 শিক্ষা, আত্মনির্ভরতা ও সামাজিক রূপান্তরের সমন্বিত দলিল।

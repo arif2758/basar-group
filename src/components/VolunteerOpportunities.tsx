@@ -362,7 +362,7 @@ export default function VolunteerOpportunities() {
             স্বেচ্ছাসেবক হিসেবে যোগ দিন
           </h2>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-            BASAR Group-এর অংশ হোন — আপনার সময়, মেধা ও দক্ষতাকে কাজে লাগিয়ে সমাজকে ক্ষমতায়িত করুন এবং স্থায়ী ইতিবাচক পরিবর্তন আনুন।
+            Basar-এর অংশ হোন — আপনার সময়, মেধা ও দক্ষতাকে কাজে লাগিয়ে সমাজকে ক্ষমতায়িত করুন এবং স্থায়ী ইতিবাচক পরিবর্তন আনুন।
           </p>
         </div>
 
@@ -479,7 +479,7 @@ export default function VolunteerOpportunities() {
               কেন স্বেচ্ছাসেবী হবেন?
             </h3>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-              BASAR Group-এ স্বেচ্ছাসেবী হওয়া কেবল সময় দেওয়ার বিষয় নয় — এটি শেখা, নিজেকে বিকশিত করা এবং মানুষের জীবনে বাস্তব ইতিবাচক অবদান রাখার সুবর্ণ সুযোগ।
+              Basar-এ স্বেচ্ছাসেবী হওয়া কেবল সময় দেওয়ার বিষয় নয় — এটি শেখা, নিজেকে বিকশিত করা এবং মানুষের জীবনে বাস্তব ইতিবাচক অবদান রাখার সুবর্ণ সুযোগ।
             </p>
           </div>
 
@@ -514,7 +514,7 @@ export default function VolunteerOpportunities() {
           <div className="rounded-2xl p-8 sm:p-12 text-white relative overflow-hidden bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900 border border-slate-200 dark:border-[#303030] shadow-lg">
             <div className="relative z-10 text-center max-w-3xl mx-auto">
               <blockquote className="text-lg sm:text-xl font-normal mb-6 leading-relaxed italic">
-                &ldquo;BASAR Group-এর সাথে স্বেচ্ছাসেবা আমার দৃষ্টিভঙ্গি বদলে দিয়েছে। আমি কাজের বাস্তব দক্ষতা অর্জন করেছি, অসাধারণ সহকর্মীদের সাথে সংযোগ তৈরি হয়েছে এবং নিজের এলাকার মানুষের কল্যাণে সরাসরি অবদান রাখতে পেরেছি।&rdquo;
+                &ldquo;Basar-এর সাথে স্বেচ্ছাসেবা আমার দৃষ্টিভঙ্গি বদলে দিয়েছে। আমি কাজের বাস্তব দক্ষতা অর্জন করেছি, অসাধারণ সহকর্মীদের সাথে সংযোগ তৈরি হয়েছে এবং নিজের এলাকার মানুষের কল্যাণে সরাসরি অবদান রাখতে পেরেছি।&rdquo;
               </blockquote>
               <div className="flex items-center justify-center space-x-3">
                 <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center font-bold text-sm">

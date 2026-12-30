@@ -20,7 +20,7 @@ export default function AdminLayoutClient({
 
       {/* Admin Minimal Footer */}
       <footer className="border-t border-slate-200 dark:border-[#2a2a2a] py-4 text-center text-xs text-slate-500 dark:text-slate-400">
-        © {new Date().getFullYear()} বাছার গ্রুপ (BASAR Group) | সেন্ট্রাল অ্যাডমিন কন্ট্রোল
+        © {new Date().getFullYear()} বাছার (Basar) | সেন্ট্রাল অ্যাডমিন কন্ট্রোল
       </footer>
     </div>
   );

@@ -10,7 +10,7 @@ const DEFAULT_OG_IMAGE = {
   url: "/og-image.png",
   width: 1200,
   height: 620,
-  alt: "বাছার গ্রুপ — Learn. Earn. Empower.",
+  alt: "বাছার — Learn. Earn. Empower.",
   type: "image/png",
 };
 
@@ -23,7 +23,7 @@ interface DepartmentMetadataInput {
 }
 
 /**
- * Shared metadata builder for BASAR Group departments.
+ * Shared metadata builder for Basar departments.
  * Always keeps the central site OG image (/og-image.png, 1200x620)
  * while setting dynamic title, description, canonical URL, and social tags.
  */
@@ -48,7 +48,7 @@ export function buildDepartmentMetadata({
       type: "website",
       locale: "bn_BD",
       url: canonicalUrl,
-      siteName: "বাছার গ্রুপ",
+      siteName: "বাছার",
       title: socialTitle,
       description,
       images: [DEFAULT_OG_IMAGE],

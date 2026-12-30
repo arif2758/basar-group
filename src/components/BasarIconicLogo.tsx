@@ -11,7 +11,7 @@ interface BasarIconicLogoProps {
 }
 
 /**
- * Ultra-Premium, Masterclass Iconic Vector Logo Mark for BASAR Group.
+ * Ultra-Premium, Masterclass Iconic Vector Logo Mark for Basar.
  * Mathematical Golden-Ratio Geometry combining:
  * 1. The stylized letter 'B' (BASAR)
  * 2. Open Pages of Wisdom & Knowledge (Learn)

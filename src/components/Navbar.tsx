@@ -232,8 +232,8 @@ export default function Navbar() {
               </div>
 
               <div className="leading-tight flex flex-col justify-center text-center">
-                <div className="text-[13.5px] font-semibold tracking-tight text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  BASAR Group
+                <div className="text-[14px] font-bold tracking-widest text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                  BASAR
                 </div>
                 <div className="text-[10px] text-slate-500 dark:text-slate-400 font-normal">
                   Learn. Earn. Empower.
@@ -903,8 +903,8 @@ export default function Navbar() {
                     B
                   </span>
                 </div>
-                <div className="text-left flex flex-col justify-center">
-                  <div className="font-semibold text-sm text-slate-900 dark:text-white">BASAR Group</div>
+                <div className="flex flex-col justify-center text-center leading-tight">
+                  <div className="font-bold text-sm tracking-widest text-slate-900 dark:text-white">BASAR</div>
                   <div className="text-[10px] text-slate-500 dark:text-slate-400">
                     Learn. Earn. Empower.
                   </div>

@@ -101,7 +101,7 @@ const CommunityWall = () => {
       image:
         "https://images.pexels.com/photos/1181519/pexels-photo-1181519.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop",
       quote:
-        "BASAR Group আমাদের সমাজের চিত্র বদলে দিয়েছে। শিক্ষা, প্রযুক্তি এবং বাণিজ্যের সমন্বিত প্রয়াস টেকসই উন্নয়নের সৃষ্টি করে।",
+        "Basar আমাদের সমাজের চিত্র বদলে দিয়েছে। শিক্ষা, প্রযুক্তি এবং বাণিজ্যের সমন্বিত প্রয়াস টেকসই উন্নয়নের সৃষ্টি করে।",
       rating: 5,
     },
     {

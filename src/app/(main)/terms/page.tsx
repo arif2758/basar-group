@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import PolicyLayout from "@/components/policy/PolicyLayout";
 
 export const metadata: Metadata = {
-  title: "শর্তাবলী (Terms & Conditions) | BASAR Group",
+  title: "শর্তাবলী (Terms & Conditions)",
   description:
-    "BASAR Group-এর ওয়েবসাইট, সুপার শপ, গ্রন্থাগার, ফাউন্ডেশন ও আইটি পার্ক ব্যবহারের শর্তাবলী।",
+    "Basar-এর ওয়েবসাইট, সুপার শপ, গ্রন্থাগার, ফাউন্ডেশন ও আইটি পার্ক ব্যবহারের শর্তাবলী।",
   robots: { index: true, follow: true },
 };
 
@@ -86,7 +86,7 @@ export default function TermsPage() {
         </h2>
         <div className="space-y-3 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
           <p>
-            📌 4.1 BASAR Group-এর অনুমতি ছাড়া ওয়েবসাইটের লেখা, ছবি, লোগো, ডিজাইন
+            📌 4.1 Basar-এর অনুমতি ছাড়া ওয়েবসাইটের লেখা, ছবি, লোগো, ডিজাইন
             বা প্রশিক্ষণ উপকরণ বাণিজ্যিকভাবে কপি বা পুনঃবিতরণ করা যাবে না।
           </p>
         </div>
@@ -100,7 +100,7 @@ export default function TermsPage() {
           <p>
             📌 5.1 আমাদের যেকোনো সেবা গ্রহণের মাধ্যমে আপনি উপরের শর্তাবলী মেনে
             নিচ্ছেন। প্রয়োজনে যেকোনো সময় এই শর্তাবলী সংশোধন বা হালনাগাদ করার
-            অধিকার BASAR Group রাখে।
+            অধিকার Basar রাখে।
           </p>
         </div>
       </section>

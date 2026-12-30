@@ -102,7 +102,7 @@ export default function AdminNavbar() {
 
                 <div className="leading-tight flex flex-col justify-center">
                   <div className="text-[13.5px] font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors flex items-center gap-1.5">
-                    <span>BASAR Group</span>
+                    <span>BASAR</span>
                     <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                       অ্যাডমিন
                     </span>
@@ -192,7 +192,7 @@ export default function AdminNavbar() {
             </div>
             <div>
               <p className="text-sm font-bold text-slate-900 dark:text-white leading-none">
-                BASAR Group
+                BASAR
               </p>
               <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
                 অ্যাডমিন কন্ট্রোল

@@ -23,7 +23,7 @@ export const revalidate = 0;
 
 export const metadata = {
   title: "সেন্ট্রাল অ্যাডমিন কন্ট্রোল",
-  description: "বাছার গ্রুপের ৪টি ডিপার্টমেন্ট ও ফ্যামিলি ট্রির সেন্ট্রাল অ্যাডমিন প্যানেল",
+  description: "বাছারের ৪টি ডিপার্টমেন্ট ও ফ্যামিলি ট্রির সেন্ট্রাল অ্যাডমিন প্যানেল",
 };
 
 export default async function AdminOverviewPage() {

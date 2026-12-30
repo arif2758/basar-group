@@ -264,13 +264,13 @@ export default async function DashboardPage() {
           <div className="space-y-2.5 flex flex-col items-center text-center">
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-[#1677ff] dark:bg-blue-950/40 dark:text-blue-400 border border-blue-200/60 dark:border-blue-900/40">
               <Sparkles className="size-3.5" />
-              <span>BASAR Group ইন্টিগ্রেটেড ড্যাশবোর্ড</span>
+              <span>Basar ইন্টিগ্রেটেড ড্যাশবোর্ড</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
               স্বাগতম, {displayName}!
             </h1>
             <p className="text-sm text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed mx-auto">
-              আপনার কেন্দ্রীয় ড্যাশবোর্ড থেকে বাছার গ্রুপের ৪টি ডিপার্টমেন্টের সার্ভিস, ট্র্যাকিং ও প্রোফাইল পরিচালনা করুন।
+              আপনার কেন্দ্রীয় ড্যাশবোর্ড থেকে বাছারের ৪টি ডিপার্টমেন্টের সার্ভিস, ট্র্যাকিং ও প্রোফাইল পরিচালনা করুন।
             </p>
           </div>
 

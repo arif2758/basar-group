@@ -40,7 +40,7 @@ export function buildInvoiceText(
 
   const header =
     `          BASAR SUPER SHOP\n` +
-    `         বাছার গ্রুপ সমাজকল্যাণ\n` +
+    `         বাছার\n` +
     `        শ্রীনগর, মুন্সীগঞ্জ, বাংলাদেশ\n` +
     `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`;
 
@@ -183,7 +183,7 @@ export function buildBookBorrowInvoiceText(borrow: any): string {
 
   const header =
     `          BASAR GRANTHAGAR\n` +
-    `         বাছার গ্রুপ সমাজকল্যাণ\n` +
+    `         বাছার\n` +
     `        শ্রীনগর, মুন্সীগঞ্জ, বাংলাদেশ\n` +
     `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`;
 

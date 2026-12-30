@@ -30,7 +30,7 @@ export default function AuthLayout({
           </span>
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0" />
           <span className="text-[11px] sm:text-xs tracking-tight">
-            <span className="hidden sm:inline text-slate-500 dark:text-slate-400">BASAR Group </span>
+            <span className="hidden sm:inline text-slate-500 dark:text-slate-400">Basar </span>
             সিকিউর সিস্টেম
           </span>
         </div>
@@ -43,7 +43,7 @@ export default function AuthLayout({
 
       {/* Minimal Footer */}
       <footer className="relative z-10 py-5 text-center text-xs text-slate-500 dark:text-slate-500">
-        © {new Date().getFullYear()} বাছার গ্রুপ (BASAR Group) | সর্বস্বত্ব সংরক্ষিত।
+        © {new Date().getFullYear()} বাছার (Basar) | সর্বস্বত্ব সংরক্ষিত।
       </footer>
     </div>
   );

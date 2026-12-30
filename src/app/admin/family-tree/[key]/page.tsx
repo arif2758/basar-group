@@ -568,7 +568,7 @@ export default function MemberProfileDetailPage() {
 
       {/* ── PRINT HEADER ONLY (Visible when printed) ── */}
       <div className="hidden print:block text-center border-b-2 border-slate-900 pb-4 mb-6">
-        <h2 className="text-2xl font-black">বসার গ্রুপ পরিবারবৃক্ষ (Basar Group Family Tree)</h2>
+        <h2 className="text-2xl font-black">বসার গ্রুপ পরিবারবৃক্ষ (Basar Family Tree)</h2>
         <p className="text-xs text-slate-600">সদস্য পরিচিতি ও বংশলতিকা বিবরণী</p>
         <p className="text-[10px] text-slate-400 mt-1">তারিখ: {new Date().toLocaleDateString("bn-BD")}</p>
       </div>

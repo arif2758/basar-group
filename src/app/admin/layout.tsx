@@ -3,7 +3,7 @@ import AdminLayoutClient from "./AdminLayoutClient";
 
 export const metadata = {
   title: "অ্যাডমিন প্যানেল",
-  description: "বাছার গ্রুপ সেন্ট্রাল অ্যাডমিন কন্ট্রোল প্যানেল",
+  description: "বাছার সেন্ট্রাল অ্যাডমিন কন্ট্রোল প্যানেল",
 };
 
 export default function AdminLayout({

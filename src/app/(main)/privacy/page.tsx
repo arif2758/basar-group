@@ -4,9 +4,9 @@ import Link from "next/link";
 import PolicyLayout from "@/components/policy/PolicyLayout";
 
 export const metadata: Metadata = {
-  title: "গোপনীয়তা নীতি (Privacy Policy) | BASAR Group",
+  title: "গোপনীয়তা নীতি (Privacy Policy)",
   description:
-    "BASAR Group কীভাবে আপনার ব্যক্তিগত তথ্য সংগ্রহ, ব্যবহার ও সুরক্ষিত রাখে তা জানুন।",
+    "Basar কীভাবে আপনার ব্যক্তিগত তথ্য সংগ্রহ, ব্যবহার ও সুরক্ষিত রাখে তা জানুন।",
   robots: { index: true, follow: true },
 };
 
@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
     >
       <section>
         <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
-          BASAR Group–এ আপনাকে স্বাগতম। আমাদের ওয়েবসাইট, সুপার শপ, গ্রন্থাগার,
+          Basar–এ আপনাকে স্বাগতম। আমাদের ওয়েবসাইট, সুপার শপ, গ্রন্থাগার,
           ফাউন্ডেশন অথবা আইটি পার্কের সেবা ব্যবহার করার মাধ্যমে আপনি এই গোপনীয়তা
           নীতির শর্তসমূহ মেনে নিচ্ছেন।
         </p>

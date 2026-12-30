@@ -67,7 +67,7 @@ export async function sendDiscordError(context: string, errorObj?: unknown) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        content: `🔥 **Error in BASAR Group Production**`,
+        content: `🔥 **Error in Basar Production**`,
         embeds: [
           {
             title: context,
@@ -132,7 +132,7 @@ export async function sendDiscordContactMessage(data: {
         title: `📩 নতুন যোগাযোগ বার্তা — ${data.subject.trim().slice(0, 200)}`,
         color: 0x10b981,
         fields,
-        footer: { text: "BASAR Group Contact" },
+        footer: { text: "Basar Contact" },
         timestamp: new Date().toISOString(),
       },
     ];

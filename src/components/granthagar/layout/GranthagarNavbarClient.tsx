@@ -111,7 +111,7 @@ function MobileNavLinks({ onClose }: { onClose: () => void }) {
         <div className="flex size-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-[#262626]">
           <ArrowLeft className="size-4" />
         </div>
-        <span>বাছার গ্রুপ মূল সাইট</span>
+        <span>বাছার মূল সাইট</span>
       </Link>
     </nav>
   );

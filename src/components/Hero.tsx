@@ -8,7 +8,7 @@ export default function Hero() {
     <HeroBannerCarousel
       slides={HOME_HERO_SLIDES}
       accent="emerald"
-      ariaLabel="BASAR Group মূল হিরো ব্যানার"
+      ariaLabel="Basar মূল হিরো ব্যানার"
     />
   );
 }

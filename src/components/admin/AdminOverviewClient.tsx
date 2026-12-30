@@ -205,7 +205,7 @@ export default function AdminOverviewClient({
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-[#1677ff] dark:bg-blue-950/50 dark:text-blue-400 border border-blue-200/60 dark:border-blue-900/40">
               <Sparkles className="size-3.5" />
-              <span>বাছার গ্রুপ সেন্ট্রাল অ্যাডমিন কন্ট্রোল</span>
+              <span>বাছার সেন্ট্রাল অ্যাডমিন কন্ট্রোল</span>
             </div>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
               স্বাগতম, {adminName || "সুপার অ্যাডমিন"}!

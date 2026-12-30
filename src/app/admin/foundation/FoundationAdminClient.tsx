@@ -1286,7 +1286,7 @@ export default function FoundationAdminClient({
               <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
                 <CheckCircle2 className="w-4 h-4" /> সিস্টেমে ভেরিফাইড
               </div>
-              <span>বাছার গ্রুপ অডিট সেল</span>
+              <span>বাছার অডিট সেল</span>
             </div>
 
             {/* Buttons */}

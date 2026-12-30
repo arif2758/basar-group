@@ -32,7 +32,7 @@ export const viewport: Viewport = {
 const siteUrl =
   process.env.NEXT_PUBLIC_APP_URL || "https://bachar.vercel.app";
 
-const siteTitle = "বাছার গ্রুপ — গ্রন্থাগার, ফাউন্ডেশন, সুপার শপ ও আইটি পার্ক";
+const siteTitle = "বাছার — গ্রন্থাগার, ফাউন্ডেশন, সুপার শপ ও আইটি পার্ক";
 const siteDescription =
   "উত্তর বালাশুর, শ্রীনগর, মুন্সীগঞ্জের সবার জন্য সমন্বিত প্ল্যাটফর্ম";
 
@@ -40,20 +40,23 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: siteTitle,
-    template: "%s | বাছার গ্রুপ",
+    template: "%s | বাছার",
   },
   description: siteDescription,
   keywords: [
-    "বাছার গ্রুপ",
-    "BASAR Group",
+    "বাছার",
+    "বাসার",
+    "Basar",
+    "Bachar",
+    "basarbd.com",
     "বাছার ফাউন্ডেশন",
-    "BASAR Foundation",
+    "Basar Foundation",
     "বাছার গ্রন্থাগার",
-    "BASAR Granthagar",
+    "Basar Granthagar",
     "বাছার আইটি পার্ক",
-    "BASAR IT Park",
+    "Basar IT Park",
     "বাছার সুপার শপ",
-    "BASAR Super Shop",
+    "Basar Super Shop",
     "উত্তর বালাশুর",
     "শ্রীনগর",
     "মুন্সীগঞ্জ",
@@ -70,7 +73,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "bn_BD",
     url: siteUrl,
-    siteName: "বাছার গ্রুপ",
+    siteName: "বাছার",
     title: siteTitle,
     description: siteDescription,
     images: [
@@ -78,7 +81,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 620,
-        alt: "বাছার গ্রুপ — Learn. Earn. Empower.",
+        alt: "বাছার — Learn. Earn. Empower.",
         type: "image/png",
       },
     ],

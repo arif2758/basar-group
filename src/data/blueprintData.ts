@@ -59,7 +59,7 @@ export const blueprintPillars: BlueprintPillar[] = [
     bgLight: "bg-sky-50 dark:bg-sky-950/30",
     textAccent: "text-sky-600 dark:text-sky-400",
     iconName: "ShieldCheck",
-    quickStory: "বাশার গ্রুপ কোনো ব্যক্তিমালিকানাধীন লাভজনক কোম্পানি নয়; এটি বাছার বংশের ঐক্য ও উত্তর বালাশুর সমাজের আত্মনির্ভরতা গড়ার একটি টেকসই ইকোসিস্টেম। এখানে ব্যবসা থেকে অর্জিত মুনাফায় শিক্ষা ও মানবসেবা পরিচালিত হয়।",
+    quickStory: "বাছার কোনো ব্যক্তিমালিকানাধীন লাভজনক কোম্পানি নয়; এটি বাছার বংশের ঐক্য ও উত্তর বালাশুর সমাজের আত্মনির্ভরতা গড়ার একটি টেকসই ইকোসিস্টেম। এখানে ব্যবসা থেকে অর্জিত মুনাফায় শিক্ষা ও মানবসেবা পরিচালিত হয়।",
     stats: [
       { label: "মূল স্লোগান", value: "৩টি ধাপ", subtext: "Learn • Earn • Empower", badge: "মৌলিক দর্শন" },
       { label: "কার্যনির্বাহী স্তম্ভ", value: "৪টি উইং", subtext: "গ্রন্থাগার • আইটি • শপ • ফাউন্ডেশন", badge: "ইকোসিস্টেম" },
@@ -273,7 +273,7 @@ export const blueprintPillars: BlueprintPillar[] = [
   {
     slug: "foundation",
     order: 5,
-    title: "বাসার ফাউন্ডেশন",
+    title: "বাছার ফাউন্ডেশন",
     englishTitle: "BASAR Foundation & Aid",
     tagline: "মানবিক সহায়তা, শিক্ষা বৃত্তি ও কেন্দ্রীয় রক্তদান নেটওয়ার্ক",
     category: "সমাজকল্যাণ",

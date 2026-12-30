@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import PolicyLayout from "@/components/policy/PolicyLayout";
 
 export const metadata: Metadata = {
-  title: "রিফান্ড ও রিটার্ন পলিসি (Refund Policy) | BASAR Group",
+  title: "রিফান্ড ও রিটার্ন পলিসি (Refund Policy)",
   description:
-    "BASAR Group-এর সুপার শপ পণ্য ফেরত, রিপ্লেসমেন্ট ও রিফান্ড সংক্রান্ত নীতিমালা।",
+    "Basar-এর সুপার শপ পণ্য ফেরত, রিপ্লেসমেন্ট ও রিফান্ড সংক্রান্ত নীতিমালা।",
   robots: { index: true, follow: true },
 };
 
@@ -18,7 +18,7 @@ export default function RefundPolicyPage() {
     >
       <section>
         <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
-          BASAR Group সবসময় গ্রাহকের সন্তুষ্টি ও স্বচ্ছতায় বিশ্বাসী। আমাদের
+          Basar সবসময় গ্রাহকের সন্তুষ্টি ও স্বচ্ছতায় বিশ্বাসী। আমাদের
           যেকোনো সেবা বা পণ্যের ক্ষেত্রে নিচের নিয়ম অনুযায়ী রিটার্ন, রিপ্লেসমেন্ট
           বা রিফান্ড প্রযোজ্য হবে।
         </p>

@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata = {
-  title: "ইউজার ম্যানেজমেন্ট | বাছার গ্রুপ অ্যাডমিন",
+  title: "ইউজার ম্যানেজমেন্ট",
   description: "সেন্ট্রাল ইউজার ডিরেক্টরি, রোল এবং ফ্যামিলি ট্রি পারমিশন নিয়ন্ত্রণ",
 };
 

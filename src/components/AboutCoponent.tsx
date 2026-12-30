@@ -295,7 +295,7 @@ export default function AboutComponent() {
 
             <a
               href={`https://wa.me/8801742413416?text=${encodeURIComponent(
-                "BASAR Group সম্পর্কে জানতে চাই।"
+                "Basar সম্পর্কে জানতে চাই।"
               )}`}
               target="_blank"
               rel="noopener noreferrer"

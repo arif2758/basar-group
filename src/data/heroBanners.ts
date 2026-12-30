@@ -1,7 +1,7 @@
 import type { HeroSlide } from "@/components/common/HeroBannerCarousel";
 
 /**
- * 1. MAIN HOME ("/") — 3 Slides: BASAR Group Ecosystem
+ * 1. MAIN HOME ("/") — 3 Slides: Basar Ecosystem
  * All icon values are plain string names so data is 100% RSC-serializable.
  */
 export const HOME_HERO_SLIDES: HeroSlide[] = [
@@ -9,8 +9,8 @@ export const HOME_HERO_SLIDES: HeroSlide[] = [
     id: "home-ecosystem",
     image:
       "https://images.pexels.com/photos/3184357/pexels-photo-3184357.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop",
-    alt: "BASAR Group - শিক্ষা, আত্মনির্ভরতা ও কমিউনিটি উন্নয়ন",
-    badge: "বাছার গ্রুপ সমাজকল্যাণ",
+    alt: "Basar - শিক্ষা, আত্মনির্ভরতা ও কমিউনিটি উন্নয়ন",
+    badge: "বাছার",
     badgeIcon: "Sparkles",
     badgeTag: "Learn · Earn · Empower",
     titlePrefix: "সবার জন্য শিক্ষা ও সেবার",

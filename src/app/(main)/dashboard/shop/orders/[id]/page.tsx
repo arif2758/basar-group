@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "অর্ডারের বিস্তারিত | BASAR Group Super Shop",
+  title: "অর্ডারের বিস্তারিত Super Shop",
   description: "অর্ডার ডিটেইলস ও ইনভয়েস সামারি",
 };
 

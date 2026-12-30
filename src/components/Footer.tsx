@@ -62,9 +62,9 @@ export default function Footer() {
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 flex items-center justify-center shadow-xs">
                   <span className="text-white font-bold text-lg select-none">B</span>
                 </div>
-                <div className="flex flex-col justify-center text-left">
-                  <h3 className="font-bold text-lg text-slate-900 dark:text-white tracking-tight">
-                    BASAR Group
+                <div className="flex flex-col justify-center text-center leading-tight">
+                  <h3 className="font-bold text-lg text-slate-900 dark:text-white tracking-widest">
+                    BASAR
                   </h3>
                   <p className="text-slate-500 dark:text-slate-400 text-xs">Learn. Earn. Empower.</p>
                 </div>
@@ -184,7 +184,7 @@ export default function Footer() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
             <div className="flex flex-col md:flex-row justify-between items-center gap-3 text-center md:text-left">
               <div className="text-slate-500 dark:text-slate-400 text-xs">
-                © {new Date().getFullYear()} BASAR Group. সর্বস্বত্ব সংরক্ষিত।
+                © {new Date().getFullYear()} BASAR. সর্বস্বত্ব সংরক্ষিত।
               </div>
 
               <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-4 text-xs text-slate-500 dark:text-slate-400">

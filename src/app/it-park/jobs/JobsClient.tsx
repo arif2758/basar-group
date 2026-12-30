@@ -215,7 +215,7 @@ export default function JobsClient({ initialJobs }: { initialJobs?: JobData[] })
               )}
             </div>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-              বাছার গ্রুপ ও সহযোগী প্রযুক্তি প্রতিষ্ঠানে ফুল-টাইম, পার্ট-টাইম ও রিমোট চাকরির সুযোগ
+              বাছার ও সহযোগী প্রযুক্তি প্রতিষ্ঠানে ফুল-টাইম, পার্ট-টাইম ও রিমোট চাকরির সুযোগ
             </p>
           </div>
 

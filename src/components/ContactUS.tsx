@@ -234,7 +234,7 @@ export default function ContactUS() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
               href={`https://wa.me/${WA_NUMBER_RAW}?text=${encodeURIComponent(
-                "BASAR Group সম্পর্কে জানতে চাই।"
+                "Basar সম্পর্কে জানতে চাই।"
               )}`}
               target="_blank"
               rel="noopener noreferrer"

@@ -49,7 +49,7 @@ export default function Footer() {
                     <span className="text-emerald-600 dark:text-emerald-400">Shop</span>
                   </span>
                   <span className="text-[10px] font-bold tracking-[0.2em] text-slate-400 dark:text-slate-500 uppercase mt-1">
-                    BASAR GROUP
+                    BASAR
                   </span>
                 </span>
               </LinkNext>
@@ -184,14 +184,14 @@ export default function Footer() {
         <div className="mt-10 pt-6 border-t border-slate-200 dark:border-[#303030] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-medium text-slate-500 dark:text-slate-400">
           <p className="text-center">
             © {new Date().getFullYear()}{" "}
-            Basar Group Super Shop. All rights reserved.
+            Basar Super Shop. All rights reserved.
           </p>
           <div className="flex gap-6 sm:gap-8">
             <LinkNext
               href="/"
               className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
             >
-              বাছার গ্রুপ মূল সাইট
+              বাছার মূল সাইট
             </LinkNext>
             <LinkNext
               href="/super-shop/privacy"
